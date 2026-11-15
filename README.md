@@ -159,7 +159,7 @@ Do not select a winner by repeatedly tuning on the final test results. This comm
 
 ## Deployment
 
-The working laptop application and trained models remain the reference version. The Render deployment packages the same application behind a password-protected reverse proxy (a small service that accepts web requests and forwards them to the local application). A persistent disk keeps SQLite data across restarts. See [DEPLOYMENT.md](DEPLOYMENT.md) for the exact setup, required account access, costs to approve and validation steps. Preparing files is not a claim that a public deployment is live.
+The full laptop application and trained models remain the reference version. The free Render package opens the real precomputed 100,500-review workspace behind password protection. New uploads are capped at 5,000 rows / 5 MiB; large-corpus reanalysis stays in the laptop app. Free-host changes may reset after a restart, so download reports to keep them. A reverse proxy forwards web requests to the local application; no models are retrained during deployment. See [DEPLOYMENT.md](DEPLOYMENT.md) for the $0 setup and its limits. Configuration files alone are not a claim that the website is live.
 
 ## Where to study the code
 

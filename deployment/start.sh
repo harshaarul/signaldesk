@@ -15,7 +15,11 @@ chmod 640 /tmp/signaldesk.htpasswd
 unset SIGNALDESK_ACCESS_PASSWORD
 envsubst '${PORT} ${RENDER_EXTERNAL_HOSTNAME}' < /app/deployment/nginx.conf.template > /tmp/signaldesk-nginx.conf
 nginx -t -c /tmp/signaldesk-nginx.conf
-python -m app.server &
+if [[ "${SIGNALDESK_MODE:-full}" == free ]]; then
+  python deployment/free_server.py &
+else
+  python -m app.server &
+fi
 app_pid=$!
 nginx -c /tmp/signaldesk-nginx.conf -g 'daemon off;' &
 proxy_pid=$!

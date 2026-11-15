@@ -13,6 +13,7 @@ ROOT_FILES=('README.md','USER_MANUAL.md','USER_MANUAL.html','DEPLOYMENT.md','run
 def include(p):
     r=p.relative_to(ROOT)
     if not p.is_file() or any(x in ('__pycache__','.pytest_cache','node_modules','training_runs') for x in r.parts):return False
+    if r.parts[:2]==('deployment','snapshot'):return p.name=='manifest.json' or p.name.startswith('public.part')
     if p.name in RETIRED or p.suffix in ('.pyc','.rar','.zip') or '.sqlite3' in p.name:return False
     if r.parts[0]=='artifacts':
         return len(r.parts)==2 and 'superseded' not in p.name and p.name not in {'bundle_verification.json','github-files.txt'}

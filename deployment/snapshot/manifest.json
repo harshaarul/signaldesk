@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "datasets": 1,
+    "feedback": 100500,
+    "issues": 13431,
+    "issue_evidence": 137331,
+    "workflow": 0,
+    "audit": 0,
+    "analysis_jobs": 0
+  },
+  "database_sha256": "e6003afdf96e090ecfc1258167ee4dcb0dd0a3d79e5562cdfe9650b659697091",
+  "parts": [
+    {
+      "name": "public.part000",
+      "sha256": "12c6e9ac99113f79fdef19a08c1225a1e8ac61185ac08ac16fac9910a0659e7e",
+      "bytes": 25165824
+    },
+    {
+      "name": "public.part001",
+      "sha256": "b55c7b7e91f01d9587a24ad729aee7715a2b0455b32e8ba50312c9d7e1d3ee94",
+      "bytes": 25165824
+    },
+    {
+      "name": "public.part002",
+      "sha256": "95bb4038bd9ff074898c31f861d56d5a859e25ca4b630e20ad2c435768b0becb",
+      "bytes": 25165824
+    },
+    {
+      "name": "public.part003",
+      "sha256": "869727f97bdf35f6946604c968b1efc500bb5fd8e700e946e90146ea66dabecd",
+      "bytes": 25165824
+    },
+    {
+      "name": "public.part004",
+      "sha256": "af211b97fe3a1bc79f8270f1e62c4bf98f4986047413f076fdc974c44cd70c22",
+      "bytes": 25042852
+    }
+  ],
+  "source": "Only the previously computed public Amazon corpus. No private uploads, workflow, audit or jobs."
+}

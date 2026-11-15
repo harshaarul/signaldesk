@@ -2,16 +2,14 @@ services:
   - type: web
     name: signaldesk
     runtime: docker
-    plan: standard
+    plan: free
     healthCheckPath: /healthz
     envVars:
+      - key: SIGNALDESK_MODE
+        value: free
       - key: SIGNALDESK_ACCESS_USER
         value: analyst
       - key: SIGNALDESK_ACCESS_PASSWORD
         sync: false
       - key: SIGNALDESK_DB
         value: /var/lib/signaldesk/signaldesk.sqlite3
-    disk:
-      name: workspace
-      mountPath: /var/lib/signaldesk
-      sizeGB: 5

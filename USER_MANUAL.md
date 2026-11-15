@@ -57,7 +57,7 @@ id,text,product_id,product_name,brand,source,created_at,customer_id,rating
 
 `text` is required. Use stable unique IDs, meaningful product identifiers, ISO dates such as `2026-11-15`, and a numerical rating when available. Keep CSV quotes around text containing commas or newlines. Missing enterprise information should remain missing rather than be invented. Avoid uploading customer names, email addresses, credentials or other unnecessary personal information.
 
-Choose the CSV and import it. The app validates the entire upload before saving; invalid rows reject the import. The HTTP limit is 250,000 rows and 128 MiB. A successful import creates a separate dataset and schedules analysis. It does not train a new sentiment model. For larger prepared JSONL corpora, use `scripts/load_corpus.py`; see README for the command and metadata checks.
+Choose the CSV and import it. The app validates the entire upload before saving; invalid rows reject the import. The local HTTP limit is 250,000 rows and 128 MiB. The free online deployment instead allows 5,000 rows and 5 MiB, may reset changes after a restart, and reserves large-corpus reanalysis for the laptop application. A successful import creates a separate dataset and schedules analysis. It does not train a new sentiment model. For larger prepared JSONL corpora, use `scripts/load_corpus.py`; see README for the command and metadata checks.
 
 ## 6. Training versus processing — what happens locally
 

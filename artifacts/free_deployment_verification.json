@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Local Linux ARM64 Docker verification; not a live Render deployment, cloud memory or concurrent-user test.",
+  "free_host_mode": true,
+  "memory_limit_mib": 512,
+  "checks": {
+    "anonymous_app_rejected": true,
+    "anonymous_api_rejected": true,
+    "wrong_password_rejected": true,
+    "cross_origin_post_rejected": true,
+    "authenticated_api_works": true,
+    "corpus_imported": true,
+    "configured_origin_accepted": true,
+    "free_limits_disclosed": true,
+    "full_precomputed_queue_available": true,
+    "full_reanalysis_explicitly_rejected": true,
+    "oversize_import_rejected": true,
+    "authenticated_import_works": true,
+    "import_persisted_after_restart": true
+  },
+  "image_id": "sha256:ddef3bce533c261dd1b36b67b22543cb82687966fa52aa2ae56689e168216076"
+}
