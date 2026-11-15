@@ -10,4 +10,5 @@ COPY data/public/amazon_100k/normalized_reviews.jsonl.gz data/public/amazon_100k
 COPY deployment deployment
 RUN python deployment/unpack_corpus.py && python deployment/unpack_snapshot.py
 ENV PYTHONUNBUFFERED=1 SIGNALDESK_DB=/var/lib/signaldesk/signaldesk.sqlite3
+EXPOSE 10000
 CMD ["bash", "deployment/start.sh"]

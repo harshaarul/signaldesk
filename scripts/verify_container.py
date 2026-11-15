@@ -40,7 +40,7 @@ def ready():
 started=False
 try:
     limits=['--memory','512m','--memory-swap','512m','--cpus','0.1','-e','SIGNALDESK_MODE=free'] if args.free else []
-    docker('run',*limits,'-d','--name',name,'-p','127.0.0.1:18766:10000','-v',name+':/var/lib/signaldesk','-e','PORT=10000','-e','RENDER_EXTERNAL_HOSTNAME=signaldesk-qa.onrender.com','-e','SIGNALDESK_ACCESS_PASSWORD','signaldesk:handover')
+    docker('run',*limits,'-d','--name',name,'-p','127.0.0.1:18766:10000','-v',name+':/var/lib/signaldesk','-e','PORT=10000','-e','SIGNALDESK_PUBLIC_HOST=signaldesk-qa.onrender.com','-e','SIGNALDESK_ACCESS_PASSWORD','signaldesk:handover')
     started=True
     ready()
     checks={'anonymous_app_rejected':request('/')[0]==401,'anonymous_api_rejected':request('/api/datasets')[0]==401,'wrong_password_rejected':request('/api/datasets',{'Authorization':'Basic YmFkOmJhZA=='})[0]==401,'cross_origin_post_rejected':request('/api/import',{'Authorization':auth,'Origin':'https://untrusted.example','Content-Type':'application/json'},b'{}')[0]==403}

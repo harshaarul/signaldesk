@@ -9,7 +9,7 @@ http {
   map $http_origin $origin_allowed {
     default 0;
     "" 1;
-    "https://${RENDER_EXTERNAL_HOSTNAME}" 1;
+    "https://${SIGNALDESK_PUBLIC_HOST}" 1;
   }
   server {
     listen ${PORT};

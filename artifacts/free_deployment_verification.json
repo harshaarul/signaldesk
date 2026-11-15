@@ -18,5 +18,5 @@
     "authenticated_import_works": true,
     "import_persisted_after_restart": true
   },
-  "image_id": "sha256:ddef3bce533c261dd1b36b67b22543cb82687966fa52aa2ae56689e168216076"
+  "image_id": "sha256:1d43e053e4e70d63ec0418beb86ada11e937e7621514b251fdc00b42b571cb51"
 }
