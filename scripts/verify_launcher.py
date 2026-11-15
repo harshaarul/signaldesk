@@ -25,7 +25,9 @@ with tempfile.TemporaryDirectory(prefix='signaldesk fresh Mac ') as temporary:
     shims=Path(temporary)/'tools';shims.mkdir()
     shim=shims/'python3';shim.write_text('#!/bin/sh\necho "simulated unsupported default Python 3.14" >&2\nexit 1\n');shim.chmod(0o755)
     env=dict(os.environ,PATH=str(shims)+':/usr/bin:/bin:/usr/sbin:/sbin',SIGNALDESK_DB=str(root/'data/qa.sqlite3'))
-    command=['/bin/bash',str(root/'Open_SignalDesk.command')]
+    update=Path(temporary)/'SignalDesk_Launcher_Update';update.mkdir()
+    shutil.copy2(ROOT/'Open_SignalDesk.command',update/'Open_SignalDesk.command')
+    command=['/bin/bash',str(update/'Open_SignalDesk.command')]
     log=Path(temporary)/'verification.log'
     with log.open('w') as output:
         result=subprocess.run(command+['--setup-only'],env=env,stdout=output,stderr=subprocess.STDOUT,timeout=600)
@@ -70,6 +72,6 @@ with tempfile.TemporaryDirectory(prefix='signaldesk fresh Mac ') as temporary:
     except Exception:checks['closing_launcher_stops_its_server']=True
     checks['models_not_retrained']=all(hashlib.sha256((root/'artifacts'/name).read_bytes()).digest()==hashlib.sha256((ROOT/'artifacts'/name).read_bytes()).digest() for name in ('model_sentiment.joblib','model_review_sentiment.joblib'))
     assert all(checks.values()),checks
-    receipt={'status':'passed','scenario':'Disposable project with spaces in its path; no venv or uv; unsupported default Python shim; real official downloads and pinned package installation. Browser opener callback verifies HTTP health before recording its URL.','python':version,'elapsed_seconds':round(time.monotonic()-started,2),'checks':checks,'launcher_sha256':hashlib.sha256((root/'Open_SignalDesk.command').read_bytes()).hexdigest()}
+    receipt={'status':'passed','scenario':'Disposable project with spaces in its path; launcher in a neighboring update folder; no venv or uv; unsupported default Python shim; real official downloads and pinned package installation. Browser opener callback verifies HTTP health before recording its URL.','python':version,'elapsed_seconds':round(time.monotonic()-started,2),'checks':checks,'launcher_sha256':hashlib.sha256((root/'Open_SignalDesk.command').read_bytes()).hexdigest()}
     (ROOT/'artifacts/launcher_verification.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt,indent=2))

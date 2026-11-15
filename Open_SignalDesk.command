@@ -5,7 +5,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_DIR="$SCRIPT_DIR"
 if [[ ! -f "$PROJECT_DIR/app/server.py" ]]; then
   for candidate in "$SCRIPT_DIR/SignalDesk" "$SCRIPT_DIR/signaldesk" "$SCRIPT_DIR/../SignalDesk" "$SCRIPT_DIR/../signaldesk"; do
-    if [[ -f "$candidate/app/server.py" ]]; then PROJECT_DIR="$candidate"; break; fi
+    if [[ -f "$candidate/app/server.py" ]]; then PROJECT_DIR=$(CDPATH= cd -- "$candidate" && pwd); break; fi
   done
 fi
 STATE="$PROJECT_DIR/.signaldesk"

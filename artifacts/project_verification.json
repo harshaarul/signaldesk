@@ -3,8 +3,8 @@
   "verified_at_utc": "2026-11-15T11:22:06.100085+00:00",
   "test_suite": {
     "command": ".venv/bin/python -m pytest tests -q",
-    "passed": 112,
-    "seconds": 13.02
+    "passed": 113,
+    "seconds": 12.78
   },
   "real_application": {
     "source_review_rows_verified": 100500,

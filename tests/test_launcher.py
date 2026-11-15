@@ -91,3 +91,12 @@ class LauncherTests(unittest.TestCase):
         self.assertIn('extracted project is incomplete',result.stdout)
         self.assertIn('Project: '+str(root),result.stdout)
         self.assertFalse((self.folder/'.signaldesk').exists())
+
+    def test_update_folder_resolves_project_without_a_dependency_on_update_path(self):
+        project=self.folder/'SignalDesk';(project/'app').mkdir(parents=True)
+        (project/'app/server.py').write_text('');(project/'requirements.txt').write_text('')
+        update=self.folder/'SignalDesk_Launcher_Update';update.mkdir()
+        shutil.copy2(self.script,update/self.script.name)
+        result=subprocess.run(['/bin/bash',str(update/self.script.name),'--setup-only'],capture_output=True,text=True,stdin=subprocess.DEVNULL,timeout=10)
+        self.assertIn('Project: '+str(project)+'\n',result.stdout)
+        self.assertNotIn('SignalDesk_Launcher_Update/../',result.stdout)

@@ -200,7 +200,7 @@ The full laptop application and trained models remain the reference version. The
 .venv/bin/python -m pytest tests -q
 ```
 
-The current regression run passed 112 tests, including launcher regressions. The separate fresh-machine verification downloads a private runtime and exercises dependency repair, data restoration and readiness before the browser-opening callback. Performance figures describe one local process, not concurrent enterprise capacity.
+The current regression run passed 113 tests, including launcher regressions. The separate fresh-machine verification downloads a private runtime and exercises dependency repair, data restoration and readiness before the browser-opening callback. Performance figures describe one local process, not concurrent enterprise capacity.
 
 ## Current limits
 
