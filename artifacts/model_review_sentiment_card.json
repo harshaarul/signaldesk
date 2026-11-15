@@ -1,0 +1,149 @@
+{
+  "schema_version": "signaldesk.review-sentiment-model.v1",
+  "task": "Whole-review electronics polarity under weak star-rating supervision",
+  "source": "data/public/amazon_100k/normalized_reviews.jsonl",
+  "source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+  "source_rows": 100500,
+  "label_mapping": "1\u20132 stars \u2192 negative; 3 stars \u2192 neutral; 4\u20135 stars \u2192 positive. These are weak proxy labels, not independent aspect annotations.",
+  "split": "Fixed GroupShuffleSplit,20% of ASIN groups held out,random_state42. No test tuning; no refit on held-out products.",
+  "train_reviews": 78049,
+  "test_reviews": 22451,
+  "train_products": 1958,
+  "test_products": 490,
+  "product_overlap_count": 0,
+  "normalized_text_overlap_count": 0,
+  "text_overlap_basis": "Input corpus has globally unique normalized review texts; dataset provenance and split manifest retained.",
+  "train_label_counts": {
+    "positive": 64536,
+    "neutral": 5667,
+    "negative": 7846
+  },
+  "test_label_counts": {
+    "neutral": 1689,
+    "positive": 18506,
+    "negative": 2256
+  },
+  "feature_inputs": "Review text only; rating, ASIN, brand, dates and reviewer IDs are excluded from input features.",
+  "model": "Word TF-IDF unigrams/bigrams + SGD logistic classifier (log_loss)",
+  "parameters": {
+    "max_features": 120000,
+    "min_df": 3,
+    "sublinear_tf": true,
+    "alpha": 1e-05,
+    "max_iter": 50,
+    "tol": 0.001,
+    "class_weight": "balanced",
+    "average": true,
+    "random_state": 42,
+    "hyperparameter_search": "None"
+  },
+  "training_seconds": 8.534548875,
+  "feature_count": 120000,
+  "methods": {
+    "majority_class": {
+      "accuracy": 0.8242839962585186,
+      "macro_precision": 0.27476133208617287,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.3012264895703624,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2256
+        ],
+        [
+          0,
+          0,
+          1689
+        ],
+        [
+          0,
+          0,
+          18506
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2256
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1689
+        },
+        "positive": {
+          "precision": 0.8242839962585186,
+          "recall": 1.0,
+          "f1": 0.9036794687110873,
+          "support": 18506
+        }
+      }
+    },
+    "electronics_review_tfidf": {
+      "accuracy": 0.8736359182219054,
+      "macro_precision": 0.6609581336388298,
+      "macro_recall": 0.6392126418621453,
+      "macro_f1": 0.6468519207860447,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          1561,
+          242,
+          453
+        ],
+        [
+          361,
+          465,
+          863
+        ],
+        [
+          422,
+          496,
+          17588
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.6659556313993175,
+          "recall": 0.6919326241134752,
+          "f1": 0.678695652173913,
+          "support": 2256
+        },
+        "neutral": {
+          "precision": 0.3865336658354115,
+          "recall": 0.2753108348134991,
+          "f1": 0.3215767634854772,
+          "support": 1689
+        },
+        "positive": {
+          "precision": 0.9303851036817605,
+          "recall": 0.9503944666594618,
+          "f1": 0.9402833466987437,
+          "support": 18506
+        }
+      }
+    }
+  },
+  "model_file": "artifacts/model_review_sentiment.joblib",
+  "model_sha256": "9d6d1924983a5d721d30ea2be2a725fcbc7b3bac157327433d31073d08bafd9c",
+  "runtime": {
+    "python": "3.9.6",
+    "scikit_learn": "1.6.1"
+  },
+  "deployment": "Used only for general_experience fallback when no taxonomy aspect is identified. Extracted aspects keep the separate SemEval-trained model.",
+  "claim_boundary": "Held-out metrics measure agreement with weak star-derived overall-review labels on unseen ASINs. They do not measure gold aspect extraction, business-priority accuracy, causal truth, or all100500reviews as an independent test set. Neutral is a three-star proxy, not necessarily linguistically neutral.",
+  "uncertainty": "Class probabilities are uncalibrated; no probability-of-defect interpretation."
+}

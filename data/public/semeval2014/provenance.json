@@ -1,0 +1,39 @@
+{
+  "dataset": "SemEval-2014 Task 4 laptops",
+  "retrieved_on": "2026-10-23",
+  "primary_source": "https://alt.qcri.org/semeval2014/task4/index.php?id=data-and-tools",
+  "paper": "https://aclanthology.org/S14-2004/",
+  "access_note": "Official host returned HTTP 403; original XML files obtained from public mirrors.",
+  "license_note": "Official task page says manually collected within fair use and provider terms; no blanket open-data/commercial license assumed.",
+  "splits": "Official train and gold test files preserved; derived JSONL retains sentence IDs, text, aspect spans, and polarity. No data resplitting or filtering.",
+  "files": [
+    {
+      "file": "Laptop_Train_v2.xml",
+      "source_url": "https://raw.githubusercontent.com/davidsbatista/Aspect-Based-Sentiment-Analysis/master/datasets/ABSA-SemEval2014/Laptop_Train_v2.xml",
+      "sha256": "efec2ed73b4efb83b47c697114d800149c558118884afa80362a6e975ba7248c",
+      "bytes": 687312,
+      "sentences": 3045,
+      "aspect_terms": 2358,
+      "polarities": {
+        "neutral": 460,
+        "positive": 987,
+        "negative": 866,
+        "conflict": 45
+      }
+    },
+    {
+      "file": "Laptops_Test_Gold.xml",
+      "source_url": "https://huggingface.co/datasets/alexcadillon/SemEval2014Task4/resolve/main/ABSA_Gold_TestData/Laptops_Test_Gold.xml",
+      "sha256": "aa3a30c9dd7e0eacf9b69e898eb4118a36c1b4f391a30a08dfc41a38d8b8745b",
+      "bytes": 178754,
+      "sentences": 800,
+      "aspect_terms": 654,
+      "polarities": {
+        "positive": 341,
+        "negative": 128,
+        "neutral": 169,
+        "conflict": 16
+      }
+    }
+  ]
+}

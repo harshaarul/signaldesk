@@ -1,0 +1,27 @@
+{
+  "dataset": "Accessibility Rank (author archive v3)",
+  "retrieved_on": "2026-10-23",
+  "source_url": "https://zenodo.org/records/14890324",
+  "api_url": "https://zenodo.org/api/records/14890324",
+  "download_url": "https://zenodo.org/api/records/14890324/files/2025_jounal%20(v3).rar/content",
+  "doi": "10.5281/zenodo.14890324",
+  "paper_doi": "10.1007/s10664-025-10677-3",
+  "license": "CC-BY-4.0",
+  "license_source": "Original Zenodo record metadata license.id=cc-by-4.0",
+  "archive_filename": "accessibility_rank_v3.rar",
+  "original_archive_filename": "2025_jounal (v3).rar",
+  "archive_md5": "4bfb9afbb962a34f56992acd020cbf8e",
+  "md5_verified": true,
+  "archive_sha256": "cd0a6e5324a37019570afc168cdba4f03eb2045136cac6ca22c59fbef779c169",
+  "csv_source_member": "2025_jounal (v3)/ML classification/datasets/con_accReviews_with_label_2024.csv",
+  "csv_sha256": "c48170e00a7a93067300c500cc014587db60505733f6890360d9039dca2b335e",
+  "records": 307,
+  "label_counts": {
+    "High": 30,
+    "Low": 196,
+    "Medium": 81
+  },
+  "unique_normalized_texts": 301,
+  "split_note": "No predefined train/test partition in the final consensus CSV. Any current experiment must declare its own split or cross-validation.",
+  "scope_note": "Human-coded accessibility/app-review priorities, not product safety or laptop priorities. This corpus cannot validate laptop business-rule weights."
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SignalDesk customer feedback analysis, issue prioritization and evidence-linked decisions">
+  <meta name="theme-color" content="#172233">
+  <title>SignalDesk | Customer intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview" aria-label="SignalDesk overview"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>SignalDesk<small>Customer intelligence</small></span></a>
+    <div class="nav-section">Workspace</div>
+    <nav id="main-navigation" aria-label="Main navigation">
+      <button data-page="overview" class="nav active"><span data-icon="grid"></span>Overview</button>
+      <button data-page="issues" class="nav"><span data-icon="list"></span>Issue queue <b id="nav-count">—</b></button>
+      <button data-page="evidence" class="nav"><span data-icon="file"></span>Review explorer</button>
+      <button data-page="actions" class="nav"><span data-icon="check"></span>Action tracker</button>
+      <button data-page="sources" class="nav"><span data-icon="database"></span>Data sources</button>
+      <div class="nav-section">Analysis & validation</div>
+      <button data-page="evaluation" class="nav"><span data-icon="chart"></span>Model evaluation</button>
+      <button data-page="method" class="nav"><span data-icon="sliders"></span>Scoring policy</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-status"><i></i>Local workspace</div><p>Your workspace data stays on this computer.</p><div class="profile"><span class="avatar">HA</span><div>Harsha A<small>22MID0111</small></div><span class="profile-label">Analyst</span></div></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div class="crumb">Customer intelligence <span>/</span> <strong id="page-crumb">Overview</strong></div><div class="topbar-right"><span class="system-status"><i></i><span id="system-state">Connecting</span></span><button class="icon-button" id="help-button" aria-label="Open scoring policy"><span data-icon="help"></span></button></div></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><h1 id="heading">Customer feedback intelligence</h1><p id="subheading">Identify recurring product issues and decide what to investigate next.</p></div><div class="heading-actions"><button class="button secondary" id="export-button"><span data-icon="download"></span>Export report</button><button class="button primary" id="import-button"><span data-icon="plus"></span>Import feedback</button></div></div>
+      <div class="dataset-bar"><div class="dataset-control"><span class="dataset-icon" data-icon="database"></span><div><label for="dataset-select">Active dataset</label><select id="dataset-select" aria-label="Active dataset"><option>Loading datasets…</option></select></div></div><div class="dataset-facts"><strong id="dataset-count">— records</strong><span id="analysis-time">Waiting for analysis</span></div><button class="text-button" id="source-details">Source details <span data-icon="chevron-right"></span></button></div>
+      <div id="provenance-banner" class="provenance"></div>
+      <div id="loading" class="loading" role="status"><div class="spinner"></div><div><strong id="loading-title">Opening your workspace</strong><span id="loading-detail">Loading datasets and analysis results.</span><div class="progress-track hidden" id="job-progress"><div></div></div></div></div>
+      <section id="view" aria-live="polite"></section>
+      <footer><span>SignalDesk customer intelligence</span><span>Evidence informs decisions. A person verifies and approves the action.</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status"></div>
+  <dialog id="issue-dialog" class="drawer" aria-labelledby="issue-title"><div id="issue-content"></div></dialog>
+  <dialog id="import-dialog" class="modal" aria-labelledby="import-title">
+    <div class="modal-header"><div><h2 id="import-title">Import customer feedback</h2><p>Bring reviews or support tickets into this workspace.</p></div><button class="close" data-close="import-dialog" aria-label="Close import">×</button></div>
+    <label class="field-label" for="import-name">Dataset name</label><input id="import-name" type="text" value="Enterprise feedback" maxlength="200">
+    <label class="upload-area" for="csv-file"><span data-icon="upload"></span><strong>Choose a CSV file</strong><span id="file-label">Up to 50,000 records · 25 MB</span><input id="csv-file" type="file" accept=".csv,text/csv"></label>
+    <div class="import-help"><p><strong>Required column:</strong> text</p><p><strong>Recommended:</strong> id, product_id, product_name, brand, source, created_at, customer_id, rating</p><p class="secondary-text">Use ISO dates such as 2026-10-22. Email addresses and phone-like numbers in feedback text are redacted automatically. Check sensitive free text before importing.</p></div>
+    <a href="/api/template" class="text-link">Download the CSV template</a><div id="import-error" class="form-error" role="alert"></div>
+    <div class="modal-footer"><button class="button secondary" data-close="import-dialog">Cancel</button><button class="button primary" id="confirm-import">Import & analyze</button></div>
+  </dialog>
+  <dialog id="export-dialog" class="modal" aria-labelledby="export-title">
+    <div class="modal-header"><div><h2 id="export-title">Export this analysis</h2><p>Create a report or download the underlying evidence.</p></div><button class="close" data-close="export-dialog" aria-label="Close export">×</button></div>
+    <label class="field-label" for="export-brand">Brand scope</label><select id="export-brand"></select>
+    <div class="export-options"><button class="export-option" data-format="html"><span data-icon="file"></span><span><b>Brand action report</b><small>HTML report with priorities, evidence and action status</small></span><span data-icon="chevron-right"></span></button><button class="export-option" data-format="csv"><span data-icon="list"></span><span><b>Issue priority table</b><small>CSV for analysis in Excel or an annotation workflow</small></span><span data-icon="chevron-right"></span></button><button class="export-option" data-format="json"><span data-icon="database"></span><span><b>Complete evidence bundle</b><small>JSON with all evidence, score factors and provenance</small></span><span data-icon="chevron-right"></span></button><button class="export-option" data-format="reviews"><span data-icon="download"></span><span><b>Original review records</b><small>CSV containing the current dataset’s review records</small></span><span data-icon="chevron-right"></span></button></div>
+    <p class="secondary-text">Files download locally. Reports are not emailed to brands automatically.</p>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

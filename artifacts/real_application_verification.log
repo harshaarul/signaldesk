@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "base_url": "http://127.0.0.1:8765",
+  "dataset_id": "amazon-100k",
+  "source_review_rows_verified": 100500,
+  "globally_unique_normalized_texts": 100500,
+  "issue_rows_verified": 13431,
+  "issue_pages_checked": 135,
+  "source_csv_export_bytes": 59541654,
+  "source_csv_export_seconds": 3.7368,
+  "evidence_issues_checked": 22,
+  "evidence_records_checked": 10792,
+  "review_search": {
+    "query": "battery",
+    "matching_rows": 2687
+  },
+  "assertions_passed": 437615,
+  "same_read_source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+  "brand_export_check": {
+    "brand": "ASA Staff",
+    "source_reviews": 2,
+    "issues": 1
+  },
+  "http_get_requests": 293,
+  "elapsed_seconds": 14.8095,
+  "dashboard_bytes": 210833,
+  "scope": "Actual local application HTTP responses. Every issue page and source CSV row; full evidence paging for selected issues. GET only; not a concurrent load test or a claim of model accuracy."
+}

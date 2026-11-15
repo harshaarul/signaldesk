@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "dataset": "Amazon Reviews 2018",
+  "category": "Electronics",
+  "subset": "5-core",
+  "requested_rows": 100500,
+  "retained_rows": 100500,
+  "real_public_reviews": true,
+  "synthetic_reviews": 0,
+  "acquired_at_utc": "2026-10-23T01:56:19.598992+00:00",
+  "source_page": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/index.html",
+  "original_source_page": "https://cseweb.ucsd.edu/~jmcauley/datasets/amazon_v2/index.html",
+  "citation": {
+    "authors": [
+      "Jianmo Ni",
+      "Jiacheng Li",
+      "Julian McAuley"
+    ],
+    "year": 2019,
+    "title": "Justifying Recommendations using Distantly-Labeled Reviews and Fine-Grained Aspects",
+    "venue": "EMNLP-IJCNLP",
+    "url": "https://aclanthology.org/D19-1018/",
+    "doi": "10.18653/v1/D19-1018"
+  },
+  "reviews_source": {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Electronics_5.json.gz",
+    "etag": "\"4a9d24db-62be0875e92b5\"",
+    "last_modified": "Fri, 17 Jan 2025 05:53:24 GMT",
+    "source_content_length": 1251812571,
+    "cached_bytes": 25165824,
+    "last_downloaded_at_utc": "2026-10-23T01:56:07.568334+00:00"
+  },
+  "metadata_source": {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Electronics.json.gz",
+    "etag": "\"47b5d8bf-62be31dc7e642\"",
+    "last_modified": "Fri, 17 Jan 2025 08:58:37 GMT",
+    "source_content_length": 1203099839,
+    "cached_bytes": 20971520,
+    "last_downloaded_at_utc": "2026-10-23T01:56:12.672163+00:00"
+  },
+  "source_rows_seen": 119624,
+  "exclusions": {
+    "duplicate_product_and_normalized_redacted_text": 244,
+    "duplicate_normalized_redacted_text_across_asins": 18847,
+    "empty_after_normalization": 19,
+    "empty_or_non_string_reviewText": 14
+  },
+  "deduplication": "Global text uniqueness: email/phone-redacted text casefolded, non-word runs collapsed to one space, stripped. Keep the first source occurrence of each resulting text across all ASINs. No fuzzy matching. This also removes independently written identical short reviews.",
+  "globally_unique_normalized_texts": 100500,
+  "rows_with_email_or_phone_redaction": 120,
+  "distinct_products": 2448,
+  "distinct_source_reviewers": 81795,
+  "rating_counts": {
+    "1": 6014,
+    "2": 4088,
+    "3": 7356,
+    "4": 18055,
+    "5": 64987
+  },
+  "earliest_review_at_utc": "1999-06-13T00:00:00+00:00",
+  "latest_review_at_utc": "2018-05-11T00:00:00+00:00",
+  "product_review_density": {
+    "minimum": 1,
+    "maximum": 3783,
+    "mean": 41.05392156862745,
+    "products_with_at_least_5_retained_reviews": 1721,
+    "products_with_at_least_20_retained_reviews": 750
+  },
+  "metadata": {
+    "source_rows_seen": 14039,
+    "invalid_json_rows": 0,
+    "stop_reason": "all_selected_asins_matched",
+    "matched_products": 2448,
+    "missing_products": [],
+    "products_with_source_title": 2448,
+    "products_with_source_brand": 2445,
+    "reviews_with_source_title": 100500,
+    "reviews_with_source_brand": 100463,
+    "review_title_coverage": 1.0,
+    "review_brand_coverage": 0.9996318407960199
+  },
+  "transformations": [
+    "Review text is original reviewText, stripped and email/phone patterns redacted.",
+    "Product titles and brand fields are HTML-unescaped publisher metadata; absent title falls back to ASIN and absent brand is explicitly unavailable.",
+    "Reviewer identifiers are deterministically SHA-256 pseudonymized; reviewerName is omitted from normalized records.",
+    "Dates are converted from the original unixReviewTime into UTC ISO timestamps.",
+    "No sales totals, revenue impact, complaint priorities, manufacturer identity, or other unsupported labels are fabricated."
+  ],
+  "selection": "Deterministic earliest eligible source-file rows, stopping at target. Product-ordered convenience prefix; not random and not population-representative.",
+  "limitations": [
+    "Historical reviews, not live enterprise data or current defect incidence.",
+    "Electronics taxonomy includes accessories and some non-electronic/catalog anomalies; not a laptop-only sample.",
+    "5-core density applies to the full publisher corpus; this filtered prefix does not inherit that guarantee.",
+    "Review star ratings are observed overall ratings, not gold aspect sentiment or business-priority labels.",
+    "Publisher brand fields are noisy catalog strings, not verified manufacturer identities.",
+    "Global text deduplication removes both copied variant reviews and independently written identical short reviews, changes product density, and is order-dependent.",
+    "The final product may be truncated when the target row count is reached.",
+    "Raw local research files preserve public source content and may contain identifiers; normalized application records omit reviewer names and redact email/phone patterns."
+  ],
+  "rights": {
+    "explicit_dataset_license_found": false,
+    "note": "The publisher makes this research dataset accessible and requests citation. No blanket permissive license for the underlying Amazon reviews or product metadata was verified. Public access and paper licensing do not imply unrestricted redistribution or commercial reuse. Keep this as local academic research data and review applicable source rights before redistribution."
+  },
+  "files": {
+    "normalized_reviews.jsonl": {
+      "bytes": 109970694,
+      "sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199"
+    },
+    "raw_reviews.jsonl": {
+      "bytes": 66346888,
+      "sha256": "51d784d86163ca7109003d6e0efc5da969e1ff3d897f8b2c42c8196718a336a0"
+    },
+    "review_index.jsonl": {
+      "bytes": 16388780,
+      "sha256": "464cd3796e84cff734507ad9554c5d23fc6d5858dc789538c6f64859913af589"
+    },
+    "products.jsonl": {
+      "bytes": 1020720,
+      "sha256": "03599d86e9119c8ac7a82b4189b8526fdc3e5a2701542d550bc5a96694545ab0"
+    },
+    "raw_metadata.jsonl": {
+      "bytes": 63623890,
+      "sha256": "058b5762df49d36a3e1aa81b844c1f16ec27867f88288bdf313e5a98a1f01af1"
+    },
+    "reviews_source.gz.part": {
+      "bytes": 25165824,
+      "sha256": "8bf96f9c64d1bbd4661c121700f59bdcb226476a49cc245b6dbc02380497c34d"
+    },
+    "metadata_source.gz.part": {
+      "bytes": 20971520,
+      "sha256": "c20fe8e6ab8fb33999998b6278e839ff3970aa621c0bfcebe0d489000a7789c9"
+    }
+  },
+  "cache_note": "The .gz.part files are exact contiguous byte prefixes downloaded with HTTP Range, not complete gzip files. The source total lengths refer to full remote files, not downloaded bytes.",
+  "acquisition_seconds": 25.087,
+  "validation": {
+    "normalized_rows": 100500,
+    "unique_record_ids": 100500,
+    "globally_unique_normalized_texts": 100500,
+    "application_validation_errors": 0,
+    "rows_changed_by_application_redaction": 0,
+    "method": "All normalized records passed app.server.validate_records in batches of 1,000; independent global ID and text uniqueness checks."
+  },
+  "cached_source_bytes_at_run_start": {
+    "reviews_source.gz.part": 20971520,
+    "metadata_source.gz.part": 16777216
+  },
+  "acquisition_timing_note": "Final globally deduplicated pass reused 36 MiB of source cache from the preceding within-ASIN-deduplicated acquisition. This is not a cold-download benchmark."
+}

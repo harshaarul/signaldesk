@@ -1,0 +1,33 @@
+{
+  "paragraphs": [
+    "The deployed review-fallback classifier reaches 87.36% accuracy and 0.647 macro-F1 on 22,451 held-out reviews from 490 unseen products. The majority baseline reaches 82.43% / 0.301. Neutral-class F1 is 0.322. These results measure star-derived weak labels, not independently annotated sentiment or issue priorities.",
+    "The aspect classifier reaches 66.93% accuracy / 0.605 macro-F1 on 638 nonconflict gold laptop aspects. Rules on gold-aspect windows reach 49.84% / 0.480; majority reaches 53.45% / 0.232. Frozen restaurant transfer reaches 59.64% / 0.462 on 1,120 aspects. The deployed system detects spans automatically, so these conditional benchmark scores do not establish complete extraction accuracy."
+  ],
+  "table": [
+    [
+      "Accessibility priority method",
+      "Accuracy",
+      "Macro-F1 / NDCG@10"
+    ],
+    [
+      "Majority class",
+      "63.79%",
+      "0.260 / 0.268"
+    ],
+    [
+      "Rating rule",
+      "78.07%",
+      "0.679 / 0.887"
+    ],
+    [
+      "TF-IDF logistic regression",
+      "70.10%",
+      "0.542 / 0.808"
+    ]
+  ],
+  "after": [
+    "The accessibility task uses 301 unique human-labeled reviews and five stratified folds. The rating baseline beats the text model. NDCG uses linear relevance in fold-specific held-out pools. This separate task does not validate the deployed electronics priority policy.",
+    "The full real-data run processes 100,500 reviews from 2,448 products into 13,431 issue groups and 137,331 evidence links. It performs 251,387 model inferences; 93.24% of sentiment decisions use a model directly. The 23 critical groups are candidate allegations requiring review, not confirmed incidents.",
+    "Parsing, model initialization, inference, aggregation and ranking took 129.65 seconds in one local run, peaking at 631.5 MiB process RSS. Output serialization, API and SQLite persistence are excluded. This is workload measurement, not held-out accuracy: it includes review-model training records. The complete application import, analysis and SQLite save took 142.210 seconds, peaking at 1016.66 MiB. All 106 automated checks passed; source records and every issue page were independently verified. Earlier generated scenarios provide policy checks, not real-corpus accuracy. See the separate engine, application and functional-verification artifacts for exact scope."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "sentiment": {
+    "majority_class": {
+      "accuracy": 0.5344827586206896,
+      "macro_f1": 0.23220973782771537
+    },
+    "domain_lexicon_rules": {
+      "accuracy": 0.49843260188087773,
+      "macro_f1": 0.4804884236996543
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.6692789968652038,
+      "macro_f1": 0.6050362498070828
+    }
+  },
+  "restaurant_transfer": {
+    "accuracy": 0.5964285714285714,
+    "macro_f1": 0.461722994696701,
+    "n_aspects": 1120
+  },
+  "external_priority": {
+    "majority_class": {
+      "accuracy": 0.6378737541528239,
+      "macro_f1": 0.25963488843813387
+    },
+    "rating_rule_baseline": {
+      "accuracy": 0.7807308970099668,
+      "macro_f1": 0.678513356562137
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.7009966777408638,
+      "macro_f1": 0.5416572814100465
+    }
+  },
+  "external_priority_ranking": {
+    "relevance": "Low=0, Medium=1, High=2; linear gains with sklearn ndcg_score; predicted expected ordinal class score",
+    "pool": "Each held-out fold is a separate review-ranking pool; NDCG@10 averaged across five folds.",
+    "tfidf_ndcg_at_10": {
+      "mean": 0.8078341634713853,
+      "sample_std": 0.07123199270263898
+    },
+    "rating_ndcg_at_10": {
+      "mean": 0.8868402196180629,
+      "sample_std": 0.057290235119597466
+    },
+    "tied_majority_ndcg_at_10": {
+      "mean": 0.26780669826278547,
+      "sample_std": 0.003394489237053136
+    },
+    "spearman_ordinal": {
+      "mean": 0.60476007178087,
+      "sample_std": 0.06956680203786574
+    }
+  },
+  "policy_sensitivity": {
+    "variants": 12,
+    "minimum_spearman": 0.9642857142857145,
+    "mean_top3_overlap": 1.0,
+    "safety_top1_all_variants": true
+  },
+  "performance": [
+    {
+      "records": 10000,
+      "unique_records": 10000,
+      "issues": 7,
+      "elapsed_seconds": 1.311147458,
+      "records_per_second": 7626.907209394903,
+      "peak_process_rss_mib": 66.15625,
+      "scope": "One local Python process; data generated in memory; analysis timed only. Peak RSS includes interpreter, input and result. Synthetic throughput, not production capacity."
+    },
+    {
+      "records": 50000,
+      "unique_records": 50000,
+      "issues": 7,
+      "elapsed_seconds": 5.000426459,
+      "records_per_second": 9999.147154740707,
+      "peak_process_rss_mib": 280.84375,
+      "scope": "One local Python process; data generated in memory; analysis timed only. Peak RSS includes interpreter, input and result. Synthetic throughput, not production capacity."
+    }
+  ],
+  "engine_tests": {
+    "returncode": 0,
+    "output": "...............................                                          [100%]\n31 passed in 0.02s"
+  }
+}

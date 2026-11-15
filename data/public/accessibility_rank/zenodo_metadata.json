@@ -1,0 +1,128 @@
+{
+  "created": "2025-02-19T03:22:26.161915+00:00",
+  "modified": "2025-02-19T03:22:26.334391+00:00",
+  "id": 14890324,
+  "conceptrecid": "10958412",
+  "doi": "10.5281/zenodo.14890324",
+  "conceptdoi": "10.5281/zenodo.10958412",
+  "doi_url": "https://doi.org/10.5281/zenodo.14890324",
+  "metadata": {
+    "title": "Accessibility Rank: A Machine Learning Approach for Prioritising Accessibility User Feedback",
+    "doi": "10.5281/zenodo.14890324",
+    "publication_date": "2025-02-18",
+    "description": "<p>This repository serves as a comprehensive collection of datasets, code scripts, and associated data used in my master's research conducted at the University of Auckland on accessibility-related reviews. The research findings and methodology are described in detail in our paper titled \"Accessibility Rank: A Machine Learning Approach for Prioritising Accessibility User Feedback\". By making these resources openly available, we aim to foster collaboration, reproducibility, and advancement in the field of accessibility research. Researchers and developers can leverage these datasets, associated data, and code scripts to gain insights, validate findings, and explore novel approaches to addressing accessibility challenges.</p>\n<p>We encourage users to refer to our paper for a comprehensive understanding of our research methodology, experimental setup, and results. Proper attribution and citation of our paper are appreciated when utilizing any part of this repository in further research or publications.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Chai, Xiaoqi",
+        "affiliation": null
+      }
+    ],
+    "keywords": [
+      "accessibility reviews",
+      "prioritisation",
+      "machine learning"
+    ],
+    "dates": [
+      {
+        "type": "updated"
+      }
+    ],
+    "language": "eng",
+    "custom": {
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ]
+    },
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 3,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "10958412"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Accessibility Rank: A Machine Learning Approach for Prioritising Accessibility User Feedback",
+  "links": {
+    "self": "https://zenodo.org/api/records/14890324",
+    "self_html": "https://zenodo.org/records/14890324",
+    "preview_html": "https://zenodo.org/records/14890324?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.14890324",
+    "self_doi": "https://doi.org/10.5281/zenodo.14890324",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14890324",
+    "reserve_doi": "https://zenodo.org/api/records/14890324/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/10958412",
+    "parent_html": "https://zenodo.org/records/10958412",
+    "parent_doi": "https://doi.org/10.5281/zenodo.10958412",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10958412",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14890324/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14890324/sequence/default",
+    "files": "https://zenodo.org/api/records/14890324/files",
+    "media_files": "https://zenodo.org/api/records/14890324/media-files",
+    "latest": "https://zenodo.org/api/records/14890324/versions/latest",
+    "latest_html": "https://zenodo.org/records/14890324/latest",
+    "versions": "https://zenodo.org/api/records/14890324/versions",
+    "draft": "https://zenodo.org/api/records/14890324/draft",
+    "access_links": "https://zenodo.org/api/records/14890324/access/links",
+    "access_grants": "https://zenodo.org/api/records/14890324/access/grants",
+    "access_users": "https://zenodo.org/api/records/14890324/access/users",
+    "access_request": "https://zenodo.org/api/records/14890324/access/request",
+    "access": "https://zenodo.org/api/records/14890324/access",
+    "communities": "https://zenodo.org/api/records/14890324/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/14890324/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/14890324/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/14890324/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/14890324/quota-increase",
+    "requests": "https://zenodo.org/api/records/14890324/requests"
+  },
+  "updated": "2025-02-19T03:22:26.334391+00:00",
+  "recid": "14890324",
+  "revision": 4,
+  "files": [
+    {
+      "id": "fb00ac51-85df-41c6-aba1-a534ec2920f7",
+      "key": "2025_jounal (v3).rar",
+      "size": 1488645,
+      "checksum": "md5:4bfb9afbb962a34f56992acd020cbf8e",
+      "links": {
+        "self": "https://zenodo.org/api/records/14890324/files/2025_jounal%20(v3).rar/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "574186"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 207,
+    "unique_downloads": 197,
+    "views": 432,
+    "unique_views": 418,
+    "version_downloads": 92,
+    "version_unique_downloads": 86,
+    "version_unique_views": 237,
+    "version_views": 241
+  },
+  "state": "done",
+  "submitted": true
+}

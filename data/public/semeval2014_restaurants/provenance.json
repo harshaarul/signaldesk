@@ -1,0 +1,39 @@
+{
+  "dataset": "SemEval-2014 Task 4 restaurants",
+  "retrieved_on": "2026-10-23",
+  "primary_source": "https://alt.qcri.org/semeval2014/task4/index.php?id=data-and-tools",
+  "paper": "https://aclanthology.org/S14-2004/",
+  "access_note": "Official host returned HTTP 403; original XML obtained from public mirrors.",
+  "license_note": "Official task page describes manual collection within fair use/provider terms. No blanket commercial license assumed.",
+  "splits": "Official train and gold test preserved. Derived JSONL retains sentence IDs/text/aspect term spans/polarity. XML also retains aspect categories.",
+  "files": [
+    {
+      "file": "Restaurants_Train_v2.xml",
+      "source_url": "https://raw.githubusercontent.com/davidsbatista/Aspect-Based-Sentiment-Analysis/master/datasets/ABSA-SemEval2014/Restaurants_Train_v2.xml",
+      "sha256": "223601da1bded6caa4ef9cf91a7007578141ca6d8ed50d5a5c217565f89d2fc5",
+      "bytes": 1235614,
+      "sentences": 3041,
+      "aspect_terms": 3693,
+      "polarities": {
+        "negative": 805,
+        "positive": 2164,
+        "neutral": 633,
+        "conflict": 91
+      }
+    },
+    {
+      "file": "Restaurants_Test_Gold.xml",
+      "source_url": "https://huggingface.co/datasets/alexcadillon/SemEval2014Task4/resolve/main/ABSA_Gold_TestData/Restaurants_Test_Gold.xml",
+      "sha256": "f21509cfa37e16534cd5b2da043be487355b64ef48fe8d6aaacaeca6b49cc0fb",
+      "bytes": 359021,
+      "sentences": 800,
+      "aspect_terms": 1134,
+      "polarities": {
+        "positive": 728,
+        "conflict": 14,
+        "neutral": 196,
+        "negative": 196
+      }
+    }
+  ]
+}

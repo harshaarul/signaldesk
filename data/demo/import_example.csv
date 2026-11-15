@@ -1,0 +1,7 @@
+id,text,product_id,product_name,brand,source,created_at,customer_id,rating
+EX-001,"The laptop battery drains in an hour during work.",EX-L14,Example Laptop 14,Example Brand (fictional),support_ticket,2026-10-01,example-01,1
+EX-002,"The battery will not hold a charge after two weeks.",EX-L14,Example Laptop 14,Example Brand (fictional),review,2026-10-14,example-02,2
+EX-003,"The screen is bright but the battery drains too fast.",EX-L14,Example Laptop 14,Example Brand (fictional),review,2026-10-18,example-03,2
+EX-004,"The battery life is excellent and lasts all day.",EX-L14,Example Laptop 14,Example Brand (fictional),review,2026-10-20,example-04,5
+EX-005,"The charger sparked and smoke came from the adapter.",EX-A65,Example Adapter,Example Brand (fictional),support_ticket,2026-10-21,example-05,1
+EX-006,"There is a small scratch on the case.",EX-L14,Example Laptop 14,Example Brand (fictional),review,2026-10-21,example-06,3

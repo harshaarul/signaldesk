@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-23T02:27:25.300096+00:00",
+  "test_suite": {
+    "command": ".venv/bin/python -m pytest tests -q",
+    "passed": 106,
+    "seconds": 6.78
+  },
+  "real_application": {
+    "source_review_rows_verified": 100500,
+    "globally_unique_normalized_texts": 100500,
+    "issue_rows_verified": 13431,
+    "issue_pages_checked": 135,
+    "evidence_issues_checked": 22,
+    "evidence_records_checked": 10792,
+    "assertions_passed": 437615,
+    "same_read_source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199"
+  },
+  "actual_run": {
+    "import_seconds": 5.683,
+    "analysis_and_save_seconds": 136.527,
+    "total_seconds": 142.21,
+    "evidence_rows_persisted": 137331,
+    "dashboard_bytes": 210894,
+    "peak_process_rss_mib": 1016.66
+  },
+  "references": [
+    "artifacts/real_application_verification.json",
+    "artifacts/real_corpus_benchmark.json",
+    "artifacts/metrics_v2_real_corpus.json",
+    "artifacts/metrics_review_sentiment.json",
+    "artifacts/portable_startup_verification.json",
+    "artifacts/build/deliverables-qa.json",
+    "artifacts/build/presentation-validation-v6.json"
+  ],
+  "ui_screenshot": "artifacts/screenshots/dashboard-v2.png",
+  "scope": "Tests and actual local corpus verification. No claim of end-to-end NLP accuracy, concurrent user load capacity or production availability.",
+  "portable_startup": {
+    "status": "passed",
+    "fresh_database": true,
+    "source_reviews": 100500,
+    "issue_groups": 13431,
+    "models_loaded": 2,
+    "no_project_virtualenv_copied": true,
+    "elapsed_seconds": 119.59,
+    "scope": "Fresh directory and fresh DB; bundled source and models; existing pinned Python environment reused."
+  },
+  "ui_checks": {
+    "desktop_and_mobile_layout": "passed",
+    "live_counts_and_two_model_metrics": "passed",
+    "evidence_pagination": "passed",
+    "workflow_and_audit_persistence_on_fictional_fixture": "passed",
+    "console_errors": 0,
+    "browser_file_picker": "Not automated: Chrome extension file URL access is disabled. Import request, atomicity and source rows are covered by backend tests."
+  }
+}

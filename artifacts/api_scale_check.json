@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "generated_at_utc": "2026-10-22T20:33:49.697827+00:00",
+  "benchmark_type": "Single-run end-to-end localhost HTTP integration scale smoke test",
+  "dataset": {
+    "provenance": "Synthetic benchmark fixture, not enterprise observations or a research-quality corpus",
+    "input_records": 50000,
+    "unique_records": 50000,
+    "duplicate_records_removed": 0,
+    "product_count": 1,
+    "issue_groups": 7,
+    "text_construction": "Seven complaint templates with unique case references; dates cycle across45 days; all supporting metadata synthetic"
+  },
+  "isolation": {
+    "temporary_database": true,
+    "temporary_database_removed_after_run": true,
+    "loopback_ephemeral_port": true,
+    "live_port_8765_used": false,
+    "seed_data_loaded": false
+  },
+  "timings_seconds": {
+    "fixture_generation_and_request_serialization": 0.106649,
+    "post_import_round_trip": 0.808654,
+    "import_start_to_job_complete": 5.395168,
+    "import_start_to_dashboard_decoded": 5.3975,
+    "get_dashboard_round_trip": 0.002054,
+    "get_records_page_round_trip": 0.024327,
+    "get_evidence_page_round_trip": 0.002185,
+    "get_full_json_export_round_trip": 0.448187,
+    "server_reported_analysis_seconds": 4.1263
+  },
+  "timing_notes": [
+    "Client HTTP round-trip timers end after response bytes are read; response JSON decoding excluded from individual HTTP timers.",
+    "End-to-end timer starts immediately before POST and ends after dashboard JSON decoding. Fixture generation/serialization and server startup are excluded.",
+    "Job completion polled every0.1seconds; import-to-completion includes up to a polling interval of delay.",
+    "server_reported_analysis_seconds is computed by server before its evidence SQLite write; use end-to-end time for the complete pipeline.",
+    "This is separate from artifacts/metrics.json performance engine-only timing; do not substitute either number for the other."
+  ],
+  "payload_bytes": {
+    "import_request": 14042898,
+    "import_response": 76,
+    "dashboard_response": 47651,
+    "records_page_response": 29740,
+    "evidence_page_response": 52758,
+    "full_json_export_response": 26939041
+  },
+  "evidence_storage": {
+    "sqlite_feedback_rows": 50000,
+    "sqlite_evidence_rows": 50000,
+    "dashboard_sampled_evidence_rows": 56,
+    "per_issue_dashboard_sample_limit": 8,
+    "dashboard_evidence_total": 50000,
+    "full_export_evidence_rows": 50000,
+    "full_export_unique_record_ids": 50000,
+    "sqlite_files_bytes_before_shutdown": {
+      "database.sqlite3-shm": 32768,
+      "database.sqlite3-wal": 0,
+      "database.sqlite3": 65646592
+    }
+  },
+  "paging_checks": {
+    "records_page_rows": 100,
+    "records_total": 50000,
+    "evidence_page_rows": 100,
+    "selected_issue_total": 7143,
+    "dashboard_remained_bounded_after_export": true
+  },
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "code_sha256": {
+    "app/server.py": "fa619b8182fd26bc63d51698ae8ceaba2bc8f8b667c68086e2fb83b2257c733b",
+    "engine/pipeline.py": "76db0e0b8166a1db1347ad1385579fdc20f3c5a10b3e877cb69cb57a82b8aad7",
+    "scripts/benchmark_api.py": "f3ce5917cfe6525fca022f77771476456e780ef0fd5ccbd0f2f08da8270ca90c"
+  },
+  "claim_limits": [
+    "One synthetic workload on this machine; no concurrent users, deployment guarantee, or accuracy claim.",
+    "Dashboard size is bounded per issue, not globally: more product/aspect groups increase its size.",
+    "Full JSON export intentionally contains all evidence and is substantially larger than the dashboard.",
+    "No metrics.json file changed by this script."
+  ],
+  "reproduction_command": "python3 scripts/benchmark_api.py --rows 50000"
+}

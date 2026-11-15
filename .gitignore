@@ -1,0 +1,17 @@
+.venv/
+.venv-eval/
+.chart-data-*/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/*.sqlite3*
+data/backups/
+data/public/amazon_100k/*.jsonl
+data/public/amazon_100k/*.part*
+artifacts/qa-*/
+artifacts/slides/
+artifacts/docx/
+artifacts/*render*
+deliverables/*.zip
+.DS_Store
+

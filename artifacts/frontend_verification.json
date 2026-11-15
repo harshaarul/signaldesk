@@ -1,0 +1,39 @@
+{
+  "status": "passed_with_browser_automation_boundary",
+  "application": "http://127.0.0.1:8765",
+  "browser": "Chrome",
+  "desktop_viewport": [
+    1600,
+    900
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "real_dataset": "amazon-100k",
+  "checks": [
+    "Real default selected with100500records2448products13431issues23critical",
+    "Exact issue-detail endpoint, score factors and safety adjustment visible",
+    "Evidence pagination advanced8to20of242records",
+    "Fictional fixture saved owner,due date,note and Reviewing status",
+    "Action tracker and audit history displayed saved fictional decision",
+    "Both trained model metrics and current engine/application timing rendered",
+    "No browser console errors observed",
+    "Missing-file validation displayed and live import limits250000rows128MB",
+    "Desktop and mobile layouts visually inspected",
+    "Earlier page/brand/priority/search and ordering controls verified on real corpus"
+  ],
+  "mutation_scope": "Only existing six-record fictional import fixture. QA owner/note explicitly identifies test; real review actions unchanged. Active dataset restored to amazon-100k.",
+  "upload_boundary": "Automated local file selection blocked by Chrome extension file-URL permission. No permission changed and no final import performed in this browser pass; backend import tests separately passed.",
+  "screenshots": [
+    "artifacts/screenshots/dashboard-v2.jpg",
+    "artifacts/screenshots/mobile-v2.jpg",
+    "artifacts/screenshots/evaluation-v2.jpg",
+    "artifacts/screenshots/workflow-v2-qa.jpg"
+  ],
+  "file_sha256": {
+    "app/static/index.html": "4d20d88358f0275d876aa65c2a5c3b0aad83f2bcd363ee41c4313fa454c7e010",
+    "app/static/style.css": "adc2292b40efa2133700f4cc8023452ab066afe955d18f1a79e1de48336a0e7d",
+    "app/static/app.js": "f81f87e3d41ef3bde9172542cf6c93e828a6461135a424e88d3ddd410756e800"
+  }
+}

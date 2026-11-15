@@ -1,0 +1,1005 @@
+{
+  "generated_at_utc": "2026-10-22T20:20:52.841048+00:00",
+  "random_seed": 42,
+  "runtime": {
+    "python": "3.9.6",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "sentiment": {
+    "task": "Gold aspect-term polarity classification",
+    "training_sentences_official": 3045,
+    "test_sentences_official": 800,
+    "train_aspects_used": 2312,
+    "test_aspects_used": 638,
+    "training_label_counts": {
+      "neutral": 459,
+      "positive": 987,
+      "negative": 866
+    },
+    "test_label_counts": {
+      "positive": 341,
+      "negative": 128,
+      "neutral": 169
+    },
+    "conflict_handling": "Conflict-labelled terms excluded from both train and test; three-class experiment, not directly comparable to official four-class score.",
+    "train_conflict_excluded": 45,
+    "test_conflict_excluded": 16,
+    "split_leakage_check": {
+      "normalized_exact_sentence_overlaps": 1,
+      "removed_from_training": 1,
+      "overlap_sentence_ids": [
+        "227"
+      ],
+      "test_sentences_removed": 0
+    },
+    "feature_extraction": "Gold target term plus eight tokens before/after its annotated span; word TF-IDF unigrams and bigrams.",
+    "parameters": {
+      "C": 2.0,
+      "class_weight": "balanced",
+      "max_iter": 1500,
+      "max_features": 50000,
+      "random_state": 42,
+      "hyperparameter_search": "None; fixed predeclared configuration"
+    },
+    "deployment": "Version2 deploys this classifier on automatically extracted aspect contexts. Its gold-aspect benchmark is conditional polarity evaluation, not end-to-end deployment accuracy. A separate weak-star-label electronics model handles general-review fallback.",
+    "methods": {
+      "majority_class": {
+        "accuracy": 0.5344827586206896,
+        "macro_precision": 0.17816091954022986,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.23220973782771537,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            128
+          ],
+          [
+            0,
+            0,
+            169
+          ],
+          [
+            0,
+            0,
+            341
+          ]
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 128
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 169
+          },
+          "positive": {
+            "precision": 0.5344827586206896,
+            "recall": 1.0,
+            "f1": 0.6966292134831461,
+            "support": 341
+          }
+        }
+      },
+      "domain_lexicon_rules": {
+        "accuracy": 0.49843260188087773,
+        "macro_precision": 0.6519817328640859,
+        "macro_recall": 0.5212617652715358,
+        "macro_f1": 0.4804884236996543,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            37,
+            86,
+            5
+          ],
+          [
+            9,
+            151,
+            9
+          ],
+          [
+            6,
+            205,
+            130
+          ]
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.7115384615384616,
+            "recall": 0.2890625,
+            "f1": 0.4111111111111111,
+            "support": 128
+          },
+          "neutral": {
+            "precision": 0.3416289592760181,
+            "recall": 0.893491124260355,
+            "f1": 0.49427168576104746,
+            "support": 169
+          },
+          "positive": {
+            "precision": 0.9027777777777778,
+            "recall": 0.3812316715542522,
+            "f1": 0.5360824742268041,
+            "support": 341
+          }
+        }
+      },
+      "tfidf_logistic_regression": {
+        "accuracy": 0.6692789968652038,
+        "macro_precision": 0.6238933587370044,
+        "macro_recall": 0.616715144863408,
+        "macro_f1": 0.6050362498070828,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            84,
+            12,
+            32
+          ],
+          [
+            60,
+            63,
+            46
+          ],
+          [
+            34,
+            27,
+            280
+          ]
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.47191011235955055,
+            "recall": 0.65625,
+            "f1": 0.5490196078431373,
+            "support": 128
+          },
+          "neutral": {
+            "precision": 0.6176470588235294,
+            "recall": 0.3727810650887574,
+            "f1": 0.46494464944649444,
+            "support": 169
+          },
+          "positive": {
+            "precision": 0.7821229050279329,
+            "recall": 0.8211143695014663,
+            "f1": 0.8011444921316166,
+            "support": 341
+          }
+        },
+        "bootstrap": {
+          "macro_f1_percentile_95": [
+            0.5606930779409186,
+            0.6542072457842504
+          ],
+          "resamples": 400,
+          "resampling_unit": "sentence (all aspect terms kept together)",
+          "seed": 42
+        }
+      }
+    },
+    "cross_domain_restaurants": {
+      "accuracy": 0.5964285714285714,
+      "macro_precision": 0.48811015390521845,
+      "macro_recall": 0.5059523809523809,
+      "macro_f1": 0.461722994696701,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          134,
+          15,
+          47
+        ],
+        [
+          90,
+          27,
+          79
+        ],
+        [
+          182,
+          39,
+          507
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.33004926108374383,
+          "recall": 0.6836734693877551,
+          "f1": 0.44518272425249167,
+          "support": 196
+        },
+        "neutral": {
+          "precision": 0.3333333333333333,
+          "recall": 0.1377551020408163,
+          "f1": 0.19494584837545126,
+          "support": 196
+        },
+        "positive": {
+          "precision": 0.8009478672985783,
+          "recall": 0.6964285714285714,
+          "f1": 0.7450404114621602,
+          "support": 728
+        }
+      },
+      "n_aspects": 1120,
+      "majority_class_baseline": {
+        "accuracy": 0.65,
+        "macro_precision": 0.21666666666666667,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.2626262626262626,
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            196
+          ],
+          [
+            0,
+            0,
+            196
+          ],
+          [
+            0,
+            0,
+            728
+          ]
+        ],
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 196
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 196
+          },
+          "positive": {
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.7878787878787878,
+            "support": 728
+          }
+        }
+      },
+      "claim_boundary": "Aspect-polarity transfer only. Does not demonstrate business-priority transfer; no restaurant training or adaptation."
+    },
+    "model_file": "artifacts/model_sentiment.joblib",
+    "model_sha256": "9ca53d7a88be954d86f1b1d6911bf8009ef4dc0fb4691074af0466238f1e9adf",
+    "scikit_learn_version": "1.6.1"
+  },
+  "external_priority": {
+    "dataset": "Accessibility Rank final consensus annotated app reviews",
+    "source": "https://zenodo.org/records/14890324",
+    "license": "CC BY 4.0 per author deposit",
+    "original_rows": 307,
+    "unique_normalized_texts": 301,
+    "duplicate_rows_removed": 6,
+    "class_counts": {
+      "High": 29,
+      "Low": 192,
+      "Medium": 80
+    },
+    "protocol": "Our deterministic stratified 5-fold cross-validation (seed42), after deduplicating normalized texts. Vectorizer and classifier fit inside each fold; no author split claimed.",
+    "target": "Author consensus Low/Medium/High accessibility-priority labels. Text-only classifier; ratings used solely for separately labelled simple baseline.",
+    "methods": {
+      "majority_class": {
+        "accuracy": 0.6378737541528239,
+        "macro_precision": 0.21262458471760795,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.25963488843813387,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            192,
+            0,
+            0
+          ],
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            29,
+            0,
+            0
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.6378737541528239,
+            "recall": 1.0,
+            "f1": 0.7789046653144016,
+            "support": 192
+          },
+          "Medium": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 80
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29
+          }
+        }
+      },
+      "rating_rule_baseline": {
+        "accuracy": 0.7807308970099668,
+        "macro_precision": 0.6954060163074921,
+        "macro_recall": 0.6955818965517242,
+        "macro_f1": 0.678513356562137,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            183,
+            9,
+            0
+          ],
+          [
+            35,
+            30,
+            15
+          ],
+          [
+            0,
+            7,
+            22
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.8394495412844036,
+            "recall": 0.953125,
+            "f1": 0.8926829268292683,
+            "support": 192
+          },
+          "Medium": {
+            "precision": 0.6521739130434783,
+            "recall": 0.375,
+            "f1": 0.47619047619047616,
+            "support": 80
+          },
+          "High": {
+            "precision": 0.5945945945945946,
+            "recall": 0.7586206896551724,
+            "f1": 0.6666666666666666,
+            "support": 29
+          }
+        }
+      },
+      "tfidf_logistic_regression": {
+        "accuracy": 0.7009966777408638,
+        "macro_precision": 0.6704621633345164,
+        "macro_recall": 0.5172294061302681,
+        "macro_f1": 0.5416572814100465,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            167,
+            25,
+            0
+          ],
+          [
+            40,
+            38,
+            2
+          ],
+          [
+            7,
+            16,
+            6
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.780373831775701,
+            "recall": 0.8697916666666666,
+            "f1": 0.8226600985221675,
+            "support": 192
+          },
+          "Medium": {
+            "precision": 0.4810126582278481,
+            "recall": 0.475,
+            "f1": 0.4779874213836478,
+            "support": 80
+          },
+          "High": {
+            "precision": 0.75,
+            "recall": 0.20689655172413793,
+            "f1": 0.32432432432432434,
+            "support": 29
+          }
+        }
+      }
+    },
+    "ranking": {
+      "relevance": "Low=0, Medium=1, High=2; linear gains with sklearn ndcg_score; predicted expected ordinal class score",
+      "pool": "Each held-out fold is a separate review-ranking pool; NDCG@10 averaged across five folds.",
+      "tfidf_ndcg_at_10": {
+        "mean": 0.8078341634713853,
+        "sample_std": 0.07123199270263898
+      },
+      "rating_ndcg_at_10": {
+        "mean": 0.8868402196180629,
+        "sample_std": 0.057290235119597466
+      },
+      "tied_majority_ndcg_at_10": {
+        "mean": 0.26780669826278547,
+        "sample_std": 0.003394489237053136
+      },
+      "spearman_ordinal": {
+        "mean": 0.60476007178087,
+        "sample_std": 0.06956680203786574
+      }
+    },
+    "folds": [
+      {
+        "accuracy": 0.6885245901639344,
+        "macro_precision": 0.4166666666666667,
+        "macro_recall": 0.4326923076923077,
+        "macro_f1": 0.4187192118226601,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            36,
+            3,
+            0
+          ],
+          [
+            9,
+            6,
+            1
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.75,
+            "recall": 0.9230769230769231,
+            "f1": 0.8275862068965517,
+            "support": 39
+          },
+          "Medium": {
+            "precision": 0.5,
+            "recall": 0.375,
+            "f1": 0.42857142857142855,
+            "support": 16
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          }
+        },
+        "fold": 1,
+        "train_n": 240,
+        "test_n": 61,
+        "ndcg_at_10": 0.7067721124913992,
+        "rating_ndcg_at_10": 0.826101852449235,
+        "tied_majority_ndcg_at_10": 0.26573754570068414,
+        "spearman_ordinal": 0.6670998064103987
+      },
+      {
+        "accuracy": 0.7333333333333333,
+        "macro_precision": 0.6999748617395677,
+        "macro_recall": 0.6348684210526315,
+        "macro_f1": 0.6588744588744588,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            32,
+            6,
+            0
+          ],
+          [
+            6,
+            9,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.8205128205128205,
+            "recall": 0.8421052631578947,
+            "f1": 0.8311688311688312,
+            "support": 38
+          },
+          "Medium": {
+            "precision": 0.5294117647058824,
+            "recall": 0.5625,
+            "f1": 0.5454545454545454,
+            "support": 16
+          },
+          "High": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          }
+        },
+        "fold": 2,
+        "train_n": 241,
+        "test_n": 60,
+        "ndcg_at_10": 0.7808751350454062,
+        "rating_ndcg_at_10": 0.8289282245622047,
+        "tied_majority_ndcg_at_10": 0.27016650479569554,
+        "spearman_ordinal": 0.6721929008299986
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "macro_precision": 0.38518518518518513,
+        "macro_recall": 0.42324561403508776,
+        "macro_f1": 0.4021246275424278,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            34,
+            4,
+            0
+          ],
+          [
+            10,
+            6,
+            0
+          ],
+          [
+            1,
+            5,
+            0
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.7555555555555555,
+            "recall": 0.8947368421052632,
+            "f1": 0.8192771084337349,
+            "support": 38
+          },
+          "Medium": {
+            "precision": 0.4,
+            "recall": 0.375,
+            "f1": 0.3870967741935484,
+            "support": 16
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          }
+        },
+        "fold": 3,
+        "train_n": 241,
+        "test_n": 60,
+        "ndcg_at_10": 0.8564670185035297,
+        "rating_ndcg_at_10": 0.8992081245181323,
+        "tied_majority_ndcg_at_10": 0.27016650479569554,
+        "spearman_ordinal": 0.5383803443201851
+      },
+      {
+        "accuracy": 0.7,
+        "macro_precision": 0.7427325581395349,
+        "macro_recall": 0.49963450292397665,
+        "macro_f1": 0.5209068195179306,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            34,
+            4,
+            0
+          ],
+          [
+            9,
+            7,
+            0
+          ],
+          [
+            0,
+            5,
+            1
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.7906976744186046,
+            "recall": 0.8947368421052632,
+            "f1": 0.8395061728395061,
+            "support": 38
+          },
+          "Medium": {
+            "precision": 0.4375,
+            "recall": 0.4375,
+            "f1": 0.4375,
+            "support": 16
+          },
+          "High": {
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "f1": 0.2857142857142857,
+            "support": 6
+          }
+        },
+        "fold": 4,
+        "train_n": 241,
+        "test_n": 60,
+        "ndcg_at_10": 0.8913418586115852,
+        "rating_ndcg_at_10": 0.928048504313074,
+        "tied_majority_ndcg_at_10": 0.27016650479569554,
+        "spearman_ordinal": 0.620545949194632
+      },
+      {
+        "accuracy": 0.7166666666666667,
+        "macro_precision": 0.7737291947818262,
+        "macro_recall": 0.6066239316239316,
+        "macro_f1": 0.645909645909646,
+        "labels": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "confusion_matrix": [
+          [
+            31,
+            8,
+            0
+          ],
+          [
+            6,
+            10,
+            0
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "per_class": {
+          "Low": {
+            "precision": 0.7948717948717948,
+            "recall": 0.7948717948717948,
+            "f1": 0.7948717948717948,
+            "support": 39
+          },
+          "Medium": {
+            "precision": 0.5263157894736842,
+            "recall": 0.625,
+            "f1": 0.5714285714285714,
+            "support": 16
+          },
+          "High": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "support": 5
+          }
+        },
+        "fold": 5,
+        "train_n": 241,
+        "test_n": 60,
+        "ndcg_at_10": 0.8037146927050065,
+        "rating_ndcg_at_10": 0.9519143922476684,
+        "tied_majority_ndcg_at_10": 0.2627964312261563,
+        "spearman_ordinal": 0.5255813581491355
+      }
+    ],
+    "claim_boundary": "Separate external priority classification/ranking benchmark. Not the deployed laptop policy score, not a validated enterprise priority model, and not evidence of laptop business-priority transfer."
+  },
+  "policy_checks": {
+    "data": "180 fictional deterministic demo rows; 172 after deduplication",
+    "not_ground_truth": "Scenario behavior and robustness checks only. No priority accuracy, MAP or NDCG asserted for this synthetic demonstration.",
+    "summary": {
+      "input_records": 180,
+      "accepted_records": 180,
+      "unique_records": 172,
+      "duplicates_removed": 8,
+      "rejected_records": 0,
+      "issue_count": 7,
+      "product_count": 3,
+      "critical_issues": 1,
+      "high_priority_issues": 1,
+      "complaint_records": 135,
+      "date_range": {
+        "start": "2026-09-01T00:00:00+00:00",
+        "end": "2026-10-10T00:00:00+00:00"
+      },
+      "source_counts": {
+        "support_ticket": 58,
+        "service_feedback": 57,
+        "review": 57
+      }
+    },
+    "baseline_rank_comparison": [
+      {
+        "id": "NOVA-A65:charging",
+        "title": "Charging and power",
+        "priority_score": 95.0,
+        "tier": "critical",
+        "complaint_count": 1,
+        "mention_count": 9,
+        "rank": 1,
+        "baseline_ranks": {
+          "frequency": 7,
+          "negative_sentiment": 7
+        },
+        "safety_override": true
+      },
+      {
+        "id": "NOVA-14:battery",
+        "title": "Battery reliability",
+        "priority_score": 62.217319,
+        "tier": "medium",
+        "complaint_count": 48,
+        "mention_count": 67,
+        "rank": 2,
+        "baseline_ranks": {
+          "frequency": 1,
+          "negative_sentiment": 5
+        },
+        "safety_override": false
+      },
+      {
+        "id": "ORBIT-15:performance",
+        "title": "Performance and stability",
+        "priority_score": 56.058824,
+        "tier": "medium",
+        "complaint_count": 24,
+        "mention_count": 34,
+        "rank": 3,
+        "baseline_ranks": {
+          "frequency": 3,
+          "negative_sentiment": 6
+        },
+        "safety_override": false
+      },
+      {
+        "id": "ORBIT-15:connectivity",
+        "title": "Connectivity",
+        "priority_score": 50.136905,
+        "tier": "medium",
+        "complaint_count": 14,
+        "mention_count": 14,
+        "rank": 4,
+        "baseline_ranks": {
+          "frequency": 4,
+          "negative_sentiment": 2
+        },
+        "safety_override": false
+      },
+      {
+        "id": "NOVA-14:build_quality",
+        "title": "Build and cosmetic quality",
+        "priority_score": 40.413043,
+        "tier": "medium",
+        "complaint_count": 26,
+        "mention_count": 26,
+        "rank": 5,
+        "baseline_ranks": {
+          "frequency": 2,
+          "negative_sentiment": 1
+        },
+        "safety_override": false
+      },
+      {
+        "id": "NOVA-14:keyboard",
+        "title": "Keyboard and input",
+        "priority_score": 40.043478,
+        "tier": "medium",
+        "complaint_count": 10,
+        "mention_count": 10,
+        "rank": 6,
+        "baseline_ranks": {
+          "frequency": 6,
+          "negative_sentiment": 4
+        },
+        "safety_override": false
+      },
+      {
+        "id": "NOVA-14:delivery",
+        "title": "Delivery and packaging",
+        "priority_score": 36.152174,
+        "tier": "low",
+        "complaint_count": 12,
+        "mention_count": 12,
+        "rank": 7,
+        "baseline_ranks": {
+          "frequency": 5,
+          "negative_sentiment": 3
+        },
+        "safety_override": false
+      }
+    ],
+    "sensitivity": [
+      {
+        "changed_weight": "severity",
+        "multiplier": 0.8,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "severity",
+        "multiplier": 1.2,
+        "spearman_to_default": 0.9642857142857145,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "frequency",
+        "multiplier": 0.8,
+        "spearman_to_default": 0.9642857142857145,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "frequency",
+        "multiplier": 1.2,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "trend",
+        "multiplier": 0.8,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "trend",
+        "multiplier": 1.2,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "negative_sentiment",
+        "multiplier": 0.8,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "negative_sentiment",
+        "multiplier": 1.2,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "evidence_completeness",
+        "multiplier": 0.8,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "evidence_completeness",
+        "multiplier": 1.2,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "customer_reach",
+        "multiplier": 0.8,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      },
+      {
+        "changed_weight": "customer_reach",
+        "multiplier": 1.2,
+        "spearman_to_default": 1.0,
+        "top3_overlap": 1.0,
+        "top_issue": "NOVA-A65:charging"
+      }
+    ],
+    "sensitivity_summary": {
+      "variants": 12,
+      "minimum_spearman": 0.9642857142857145,
+      "mean_top3_overlap": 1.0,
+      "safety_top1_all_variants": true
+    },
+    "interpretation": "Agreement under these local perturbations does not prove optimal weights. Frequency and sentiment rankings have no independently validated correctness on this demo."
+  },
+  "performance": [
+    {
+      "records": 10000,
+      "unique_records": 10000,
+      "issues": 7,
+      "elapsed_seconds": 1.311147458,
+      "records_per_second": 7626.907209394903,
+      "peak_process_rss_mib": 66.15625,
+      "scope": "One local Python process; data generated in memory; analysis timed only. Peak RSS includes interpreter, input and result. Synthetic throughput, not production capacity."
+    },
+    {
+      "records": 50000,
+      "unique_records": 50000,
+      "issues": 7,
+      "elapsed_seconds": 5.000426459,
+      "records_per_second": 9999.147154740707,
+      "peak_process_rss_mib": 280.84375,
+      "scope": "One local Python process; data generated in memory; analysis timed only. Peak RSS includes interpreter, input and result. Synthetic throughput, not production capacity."
+    }
+  ],
+  "engine_tests": {
+    "returncode": 0,
+    "output": "...............................                                          [100%]\n31 passed in 0.02s"
+  },
+  "operational_results_status": "Policy scenario checks, runtime and engine-test snapshot were measured on engine1.0.0. Current v2 real-corpus measurements are in metrics_v2_real_corpus.json and new whole-review weak-label evaluation is metrics_review_sentiment.json."
+}

@@ -1,0 +1,294 @@
+{
+  "task": "Gold aspect-term polarity classification",
+  "training_sentences_official": 3045,
+  "test_sentences_official": 800,
+  "train_aspects_used": 2312,
+  "test_aspects_used": 638,
+  "training_label_counts": {
+    "neutral": 459,
+    "positive": 987,
+    "negative": 866
+  },
+  "test_label_counts": {
+    "positive": 341,
+    "negative": 128,
+    "neutral": 169
+  },
+  "conflict_handling": "Conflict-labelled terms excluded from both train and test; three-class experiment, not directly comparable to official four-class score.",
+  "train_conflict_excluded": 45,
+  "test_conflict_excluded": 16,
+  "split_leakage_check": {
+    "normalized_exact_sentence_overlaps": 1,
+    "removed_from_training": 1,
+    "overlap_sentence_ids": [
+      "227"
+    ],
+    "test_sentences_removed": 0
+  },
+  "feature_extraction": "Gold target term plus eight tokens before/after its annotated span; word TF-IDF unigrams and bigrams.",
+  "parameters": {
+    "C": 2.0,
+    "class_weight": "balanced",
+    "max_iter": 1500,
+    "max_features": 50000,
+    "random_state": 42,
+    "hyperparameter_search": "None; fixed predeclared configuration"
+  },
+  "deployment": "Version2 deploys this classifier on automatically extracted aspect contexts. Its gold-aspect benchmark is conditional polarity evaluation, not end-to-end deployment accuracy. A separate weak-star-label electronics model handles general-review fallback.",
+  "methods": {
+    "majority_class": {
+      "accuracy": 0.5344827586206896,
+      "macro_precision": 0.17816091954022986,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.23220973782771537,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          128
+        ],
+        [
+          0,
+          0,
+          169
+        ],
+        [
+          0,
+          0,
+          341
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 128
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 169
+        },
+        "positive": {
+          "precision": 0.5344827586206896,
+          "recall": 1.0,
+          "f1": 0.6966292134831461,
+          "support": 341
+        }
+      }
+    },
+    "domain_lexicon_rules": {
+      "accuracy": 0.49843260188087773,
+      "macro_precision": 0.6519817328640859,
+      "macro_recall": 0.5212617652715358,
+      "macro_f1": 0.4804884236996543,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          37,
+          86,
+          5
+        ],
+        [
+          9,
+          151,
+          9
+        ],
+        [
+          6,
+          205,
+          130
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.7115384615384616,
+          "recall": 0.2890625,
+          "f1": 0.4111111111111111,
+          "support": 128
+        },
+        "neutral": {
+          "precision": 0.3416289592760181,
+          "recall": 0.893491124260355,
+          "f1": 0.49427168576104746,
+          "support": 169
+        },
+        "positive": {
+          "precision": 0.9027777777777778,
+          "recall": 0.3812316715542522,
+          "f1": 0.5360824742268041,
+          "support": 341
+        }
+      }
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.6692789968652038,
+      "macro_precision": 0.6238933587370044,
+      "macro_recall": 0.616715144863408,
+      "macro_f1": 0.6050362498070828,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          84,
+          12,
+          32
+        ],
+        [
+          60,
+          63,
+          46
+        ],
+        [
+          34,
+          27,
+          280
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.47191011235955055,
+          "recall": 0.65625,
+          "f1": 0.5490196078431373,
+          "support": 128
+        },
+        "neutral": {
+          "precision": 0.6176470588235294,
+          "recall": 0.3727810650887574,
+          "f1": 0.46494464944649444,
+          "support": 169
+        },
+        "positive": {
+          "precision": 0.7821229050279329,
+          "recall": 0.8211143695014663,
+          "f1": 0.8011444921316166,
+          "support": 341
+        }
+      },
+      "bootstrap": {
+        "macro_f1_percentile_95": [
+          0.5606930779409186,
+          0.6542072457842504
+        ],
+        "resamples": 400,
+        "resampling_unit": "sentence (all aspect terms kept together)",
+        "seed": 42
+      }
+    }
+  },
+  "cross_domain_restaurants": {
+    "accuracy": 0.5964285714285714,
+    "macro_precision": 0.48811015390521845,
+    "macro_recall": 0.5059523809523809,
+    "macro_f1": 0.461722994696701,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        134,
+        15,
+        47
+      ],
+      [
+        90,
+        27,
+        79
+      ],
+      [
+        182,
+        39,
+        507
+      ]
+    ],
+    "per_class": {
+      "negative": {
+        "precision": 0.33004926108374383,
+        "recall": 0.6836734693877551,
+        "f1": 0.44518272425249167,
+        "support": 196
+      },
+      "neutral": {
+        "precision": 0.3333333333333333,
+        "recall": 0.1377551020408163,
+        "f1": 0.19494584837545126,
+        "support": 196
+      },
+      "positive": {
+        "precision": 0.8009478672985783,
+        "recall": 0.6964285714285714,
+        "f1": 0.7450404114621602,
+        "support": 728
+      }
+    },
+    "n_aspects": 1120,
+    "majority_class_baseline": {
+      "accuracy": 0.65,
+      "macro_precision": 0.21666666666666667,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.2626262626262626,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          196
+        ],
+        [
+          0,
+          0,
+          196
+        ],
+        [
+          0,
+          0,
+          728
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 196
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 196
+        },
+        "positive": {
+          "precision": 0.65,
+          "recall": 1.0,
+          "f1": 0.7878787878787878,
+          "support": 728
+        }
+      }
+    },
+    "claim_boundary": "Aspect-polarity transfer only. Does not demonstrate business-priority transfer; no restaurant training or adaptation."
+  },
+  "model_file": "artifacts/model_sentiment.joblib",
+  "model_sha256": "9ca53d7a88be954d86f1b1d6911bf8009ef4dc0fb4691074af0466238f1e9adf",
+  "scikit_learn_version": "1.6.1"
+}

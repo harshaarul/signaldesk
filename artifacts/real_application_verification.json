@@ -1,0 +1,1623 @@
+{
+  "status": "passed",
+  "base_url": "http://127.0.0.1:8765",
+  "dataset_id": "amazon-100k",
+  "source_review_rows_verified": 100500,
+  "globally_unique_normalized_texts": 100500,
+  "issue_rows_verified": 13431,
+  "issue_pages_checked": 135,
+  "source_csv_export_bytes": 59541654,
+  "source_csv_export_seconds": 3.7368,
+  "evidence_issues_checked": 22,
+  "evidence_records_checked": 10792,
+  "evidence_checks": [
+    {
+      "issue_id": "B00006B9W1:audio",
+      "evidence_records": 242
+    },
+    {
+      "issue_id": "B00004SB92:connectivity",
+      "evidence_records": 160
+    },
+    {
+      "issue_id": "B00004Z8BC:battery",
+      "evidence_records": 88
+    },
+    {
+      "issue_id": "B00006HZ0L:battery",
+      "evidence_records": 48
+    },
+    {
+      "issue_id": "B00005JAD8:battery",
+      "evidence_records": 23
+    },
+    {
+      "issue_id": "B0000668YX:build_quality",
+      "evidence_records": 16
+    },
+    {
+      "issue_id": "B0000510R4:safety",
+      "evidence_records": 2
+    },
+    {
+      "issue_id": "106171327X:safety",
+      "evidence_records": 1
+    },
+    {
+      "issue_id": "B00000J3GR:safety",
+      "evidence_records": 1
+    },
+    {
+      "issue_id": "B00004SYO5:safety",
+      "evidence_records": 1
+    },
+    {
+      "issue_id": "B00004ZCJI:camera",
+      "evidence_records": 2317
+    },
+    {
+      "issue_id": "B00006B81E:general_experience",
+      "evidence_records": 1176
+    },
+    {
+      "issue_id": "B00004ZCJI:general_experience",
+      "evidence_records": 1008
+    },
+    {
+      "issue_id": "B00004ZCJI:pricing",
+      "evidence_records": 879
+    },
+    {
+      "issue_id": "B0000668YX:general_experience",
+      "evidence_records": 860
+    },
+    {
+      "issue_id": "B00001P4ZH:audio",
+      "evidence_records": 836
+    },
+    {
+      "issue_id": "B000067RC4:general_experience",
+      "evidence_records": 832
+    },
+    {
+      "issue_id": "B00004T8R2:audio",
+      "evidence_records": 784
+    },
+    {
+      "issue_id": "B00001WRSJ:audio",
+      "evidence_records": 765
+    },
+    {
+      "issue_id": "B00005LEN4:camera",
+      "evidence_records": 698
+    },
+    {
+      "issue_id": "B000067RM9:pricing",
+      "evidence_records": 23
+    },
+    {
+      "issue_id": "B000067SRA:pricing",
+      "evidence_records": 32
+    }
+  ],
+  "review_search": {
+    "query": "battery",
+    "matching_rows": 2687
+  },
+  "assertions_passed": 437615,
+  "assertion_counts": {
+    "Acquired input ID count matches the persisted dataset": 1,
+    "Actual exported corpus has the claimed number of globally unique texts": 1,
+    "Actual source export contains globally distinct normalized review texts": 100500,
+    "All persisted source rows were analyzed without deduplication loss": 1,
+    "Analysis matches the current dataset version without errors": 1,
+    "Brand filter returns only the requested source brand": 1,
+    "Complete evidence pagination reaches every claimed record": 22,
+    "Dashboard and engine issue totals agree": 1,
+    "Dashboard contains at most eight evidence snippets per issue": 1,
+    "Dashboard contains at most twenty issues": 1,
+    "Default issue pagination follows contiguous priority ranks": 1,
+    "Every exported review ID and normalized text matches the same-read acquired source": 100500,
+    "Every issue is reachable through pagination": 1,
+    "Every returned review matches the requested search text": 1,
+    "Evidence API total matches persisted issue count": 121,
+    "Evidence page after the last record is empty": 22,
+    "Evidence page has expected length": 121,
+    "Evidence pages do not repeat a source record within an issue": 10792,
+    "Evidence points to a real persisted source record": 10792,
+    "Frequency sort orders complaint counts descending": 1,
+    "Health endpoint reports ok": 1,
+    "Issue detail matches the issue index": 1,
+    "Issue page after the last result is empty": 1,
+    "Issue pages have the expected row count": 135,
+    "Issue pages preserve the dataset total": 135,
+    "Issue pagination does not repeat IDs": 13431,
+    "Loaded provenance records global normalized-text uniqueness for every source row": 1,
+    "Monthly historical review counts cover the corpus": 1,
+    "Paged reviews are present in complete source export": 4,
+    "Persisted source reviews meet the requested minimum": 1,
+    "Priority tier counts cover every issue": 1,
+    "Read-only verification leaves the dataset version unchanged": 1,
+    "Real review search returns battery mentions": 1,
+    "Review pages have the expected row count": 4,
+    "Review pages preserve the dataset total": 4,
+    "Same-read source checksum matches loaded provenance": 1,
+    "Scoped JSON export includes complete evidence rather than dashboard samples": 1,
+    "Scoped evidence export excludes other brands": 1,
+    "Scoped evidence export includes all issues of the selected brand": 1,
+    "Scoped source CSV contains every review of the selected brand": 1,
+    "Scoped source CSV contains existing review IDs": 2,
+    "Scoped source CSV export excludes all other brands": 2,
+    "Source CSV export contains every persisted review exactly once": 1,
+    "Source export contains nonempty review text": 100500,
+    "Source export does not repeat record IDs": 100500,
+    "Workflow counts cover every issue": 1
+  },
+  "same_read_source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+  "brand_export_check": {
+    "brand": "ASA Staff",
+    "source_reviews": 2,
+    "issues": 1
+  },
+  "http_get_requests": 293,
+  "elapsed_seconds": 14.8095,
+  "dashboard_bytes": 210833,
+  "http_measurements": [
+    {
+      "endpoint": "/api/health",
+      "seconds": 0.0087,
+      "bytes": 111
+    },
+    {
+      "endpoint": "/api/dashboard",
+      "seconds": 1.9247,
+      "bytes": 210833
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0495,
+      "bytes": 933978
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.024,
+      "bytes": 1117942
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0247,
+      "bytes": 811321
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0232,
+      "bytes": 1009617
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0369,
+      "bytes": 1249595
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0321,
+      "bytes": 1308450
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0371,
+      "bytes": 1204130
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.034,
+      "bytes": 1415332
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0331,
+      "bytes": 1204695
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0344,
+      "bytes": 1319002
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0292,
+      "bytes": 1096678
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0233,
+      "bytes": 957367
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.032,
+      "bytes": 1274439
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0396,
+      "bytes": 624466
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0265,
+      "bytes": 1022532
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0214,
+      "bytes": 824733
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0292,
+      "bytes": 1135218
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0301,
+      "bytes": 1190294
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.018,
+      "bytes": 608091
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0249,
+      "bytes": 958479
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0262,
+      "bytes": 999840
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0178,
+      "bytes": 602519
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0288,
+      "bytes": 976802
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.032,
+      "bytes": 995038
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0295,
+      "bytes": 1047593
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0208,
+      "bytes": 611946
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0182,
+      "bytes": 666921
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0274,
+      "bytes": 884322
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0237,
+      "bytes": 872702
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0305,
+      "bytes": 835444
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0215,
+      "bytes": 740264
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.026,
+      "bytes": 939307
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0256,
+      "bytes": 960438
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0429,
+      "bytes": 879771
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0408,
+      "bytes": 1039351
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0205,
+      "bytes": 609141
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0208,
+      "bytes": 665568
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0255,
+      "bytes": 841285
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.028,
+      "bytes": 975253
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0288,
+      "bytes": 1011712
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0256,
+      "bytes": 931557
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0258,
+      "bytes": 814374
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0229,
+      "bytes": 806670
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.024,
+      "bytes": 855022
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0303,
+      "bytes": 908414
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0201,
+      "bytes": 732320
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0286,
+      "bytes": 949232
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.023,
+      "bytes": 732009
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0352,
+      "bytes": 684180
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0227,
+      "bytes": 757258
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0267,
+      "bytes": 949507
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0242,
+      "bytes": 860913
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0247,
+      "bytes": 821161
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0238,
+      "bytes": 784321
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0355,
+      "bytes": 830232
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0382,
+      "bytes": 745161
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0271,
+      "bytes": 873457
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0295,
+      "bytes": 878187
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0248,
+      "bytes": 796853
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0235,
+      "bytes": 878771
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0362,
+      "bytes": 938899
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0309,
+      "bytes": 1054092
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0286,
+      "bytes": 984613
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0231,
+      "bytes": 776303
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0251,
+      "bytes": 862037
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0254,
+      "bytes": 838466
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0304,
+      "bytes": 988537
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.2558,
+      "bytes": 740814
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0253,
+      "bytes": 755383
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0279,
+      "bytes": 847380
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0309,
+      "bytes": 972395
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0242,
+      "bytes": 836146
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0304,
+      "bytes": 988228
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0298,
+      "bytes": 809666
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0271,
+      "bytes": 740462
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0342,
+      "bytes": 802445
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0281,
+      "bytes": 849934
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0243,
+      "bytes": 632341
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0288,
+      "bytes": 943107
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0244,
+      "bytes": 773183
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0303,
+      "bytes": 917079
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0264,
+      "bytes": 834102
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0353,
+      "bytes": 1029157
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0371,
+      "bytes": 1126374
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0273,
+      "bytes": 855938
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0348,
+      "bytes": 1239614
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0276,
+      "bytes": 778623
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0338,
+      "bytes": 1043724
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0445,
+      "bytes": 887355
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0336,
+      "bytes": 927733
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.04,
+      "bytes": 1121041
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0342,
+      "bytes": 981321
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0344,
+      "bytes": 989544
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0333,
+      "bytes": 930700
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0529,
+      "bytes": 1004389
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0301,
+      "bytes": 818947
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0362,
+      "bytes": 855164
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.034,
+      "bytes": 958156
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0284,
+      "bytes": 817530
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0409,
+      "bytes": 1043074
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0352,
+      "bytes": 1021737
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0335,
+      "bytes": 1012937
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0554,
+      "bytes": 978283
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0345,
+      "bytes": 960379
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0379,
+      "bytes": 1096111
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.036,
+      "bytes": 1029841
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0356,
+      "bytes": 986747
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0356,
+      "bytes": 1082571
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0366,
+      "bytes": 1064578
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0362,
+      "bytes": 1143378
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0405,
+      "bytes": 1036007
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0464,
+      "bytes": 1168808
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0391,
+      "bytes": 1141961
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0429,
+      "bytes": 1081336
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0444,
+      "bytes": 1189640
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0468,
+      "bytes": 1288936
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0361,
+      "bytes": 1180105
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0379,
+      "bytes": 1173612
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0363,
+      "bytes": 1160572
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0388,
+      "bytes": 1118942
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0429,
+      "bytes": 1091889
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0437,
+      "bytes": 1227853
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.043,
+      "bytes": 1241341
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0459,
+      "bytes": 1165780
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0405,
+      "bytes": 1168158
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0558,
+      "bytes": 1224560
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0415,
+      "bytes": 1229361
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0399,
+      "bytes": 1240250
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0395,
+      "bytes": 1288729
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0451,
+      "bytes": 1315746
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0434,
+      "bytes": 1389831
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0499,
+      "bytes": 1395687
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0587,
+      "bytes": 1402977
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0455,
+      "bytes": 1384546
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0296,
+      "bytes": 394161
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.013,
+      "bytes": 60
+    },
+    {
+      "endpoint": "/api/records",
+      "seconds": 0.0119,
+      "bytes": 118920
+    },
+    {
+      "endpoint": "/api/records",
+      "seconds": 0.2228,
+      "bytes": 138991
+    },
+    {
+      "endpoint": "/api/records",
+      "seconds": 0.4352,
+      "bytes": 82114
+    },
+    {
+      "endpoint": "/api/records",
+      "seconds": 0.3965,
+      "bytes": 64
+    },
+    {
+      "endpoint": "/api/records",
+      "seconds": 0.1561,
+      "bytes": 258171
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0178,
+      "bytes": 157407
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0102,
+      "bytes": 158217
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0029,
+      "bytes": 50190
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.001,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0054,
+      "bytes": 215093
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.003,
+      "bytes": 105286
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0009,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.004,
+      "bytes": 129344
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0007,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0029,
+      "bytes": 106581
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0007,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0014,
+      "bytes": 35050
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0016,
+      "bytes": 23522
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 3434
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 54
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 1312
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 54
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0011,
+      "bytes": 1113
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0007,
+      "bytes": 54
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0009,
+      "bytes": 1826
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0005,
+      "bytes": 54
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0072,
+      "bytes": 126157
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.005,
+      "bytes": 131567
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0046,
+      "bytes": 122444
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0053,
+      "bytes": 124095
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0047,
+      "bytes": 115495
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0043,
+      "bytes": 119754
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0048,
+      "bytes": 115146
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0044,
+      "bytes": 121203
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0052,
+      "bytes": 121051
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 122464
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0042,
+      "bytes": 134315
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0037,
+      "bytes": 119174
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0031,
+      "bytes": 102053
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0035,
+      "bytes": 102807
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.003,
+      "bytes": 105068
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0035,
+      "bytes": 104319
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0035,
+      "bytes": 105342
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0042,
+      "bytes": 102851
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.005,
+      "bytes": 105744
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0038,
+      "bytes": 104291
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0036,
+      "bytes": 104483
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0042,
+      "bytes": 102955
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0051,
+      "bytes": 103457
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0017,
+      "bytes": 18452
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0016,
+      "bytes": 60
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0079,
+      "bytes": 128996
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0039,
+      "bytes": 115455
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0049,
+      "bytes": 115449
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0063,
+      "bytes": 119788
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0216,
+      "bytes": 118096
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 118098
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0046,
+      "bytes": 117758
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 115866
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0049,
+      "bytes": 116755
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0052,
+      "bytes": 119531
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0043,
+      "bytes": 118729
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0038,
+      "bytes": 88397
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 60
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0051,
+      "bytes": 109676
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0036,
+      "bytes": 94368
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0032,
+      "bytes": 95129
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0036,
+      "bytes": 95705
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0038,
+      "bytes": 95473
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0048,
+      "bytes": 95973
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0031,
+      "bytes": 93237
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.004,
+      "bytes": 93614
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0047,
+      "bytes": 95438
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0033,
+      "bytes": 95239
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.001,
+      "bytes": 7126
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0011,
+      "bytes": 60
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0063,
+      "bytes": 128146
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0051,
+      "bytes": 126363
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0048,
+      "bytes": 110865
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0046,
+      "bytes": 105457
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0045,
+      "bytes": 104894
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0036,
+      "bytes": 104258
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0046,
+      "bytes": 108535
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0047,
+      "bytes": 110390
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.004,
+      "bytes": 82303
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0007,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0055,
+      "bytes": 132795
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0048,
+      "bytes": 113571
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0046,
+      "bytes": 114219
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0045,
+      "bytes": 111943
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 117823
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0037,
+      "bytes": 114398
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0029,
+      "bytes": 111930
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.003,
+      "bytes": 117923
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0029,
+      "bytes": 68752
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0076,
+      "bytes": 185268
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0074,
+      "bytes": 171371
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0074,
+      "bytes": 198207
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0057,
+      "bytes": 167940
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0053,
+      "bytes": 163199
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0055,
+      "bytes": 180095
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0054,
+      "bytes": 181238
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0044,
+      "bytes": 119845
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0023,
+      "bytes": 41353
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.005,
+      "bytes": 113673
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 102604
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0044,
+      "bytes": 105184
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 102998
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0044,
+      "bytes": 101973
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0037,
+      "bytes": 102884
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0033,
+      "bytes": 104585
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0041,
+      "bytes": 102981
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.002,
+      "bytes": 32636
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0063,
+      "bytes": 136190
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0042,
+      "bytes": 136264
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0035,
+      "bytes": 136264
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0045,
+      "bytes": 132970
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.006,
+      "bytes": 147785
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0049,
+      "bytes": 123617
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0034,
+      "bytes": 114261
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0036,
+      "bytes": 95727
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0065,
+      "bytes": 170965
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0063,
+      "bytes": 207008
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0065,
+      "bytes": 185363
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0071,
+      "bytes": 192227
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0057,
+      "bytes": 181842
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0053,
+      "bytes": 180424
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0055,
+      "bytes": 155606
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0044,
+      "bytes": 80609
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0011,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.008,
+      "bytes": 172901
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0072,
+      "bytes": 187409
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0063,
+      "bytes": 173496
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0054,
+      "bytes": 164717
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0051,
+      "bytes": 117453
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0061,
+      "bytes": 115945
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0048,
+      "bytes": 114485
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0008,
+      "bytes": 58
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0015,
+      "bytes": 23404
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0017,
+      "bytes": 32966
+    },
+    {
+      "endpoint": "/api/evidence",
+      "seconds": 0.0006,
+      "bytes": 56
+    },
+    {
+      "endpoint": "/api/issue",
+      "seconds": 0.0012,
+      "bytes": 15019
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.0263,
+      "bytes": 795509
+    },
+    {
+      "endpoint": "/api/export",
+      "seconds": 0.5952,
+      "bytes": 33499
+    },
+    {
+      "endpoint": "/api/issues",
+      "seconds": 0.1318,
+      "bytes": 1646456
+    },
+    {
+      "endpoint": "/api/dashboard",
+      "seconds": 0.1135,
+      "bytes": 210833
+    }
+  ],
+  "scope": "Actual local application HTTP responses. Every issue page and source CSV row; full evidence paging for selected issues. GET only; not a concurrent load test or a claim of model accuracy."
+}

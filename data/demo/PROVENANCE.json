@@ -1,0 +1,12 @@
+{
+  "title": "Fictional enterprise laptop feedback for functional demonstration",
+  "generation": "Deterministic Python templates, scripts/generate_demo.py, no personal or enterprise customer data",
+  "rows": 180,
+  "unique_rows_expected": 172,
+  "intentional_duplicate_rows": 8,
+  "date_range": "2026-09-01 to 2026-10-10",
+  "brands_and_products": "All fictional",
+  "purpose": "Demonstrate import, repeated-issue aggregation, mixed-aspect sentiment, negation, duplicate removal, rare safety escalation and transparent ranking.",
+  "prohibited_claim": "These scenarios are not independently annotated priority ground truth and do not establish model accuracy or enterprise business impact.",
+  "attachment_note": "A single illustrative attachment reference is metadata only; there is no associated image."
+}

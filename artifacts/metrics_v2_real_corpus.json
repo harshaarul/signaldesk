@@ -1,0 +1,1215 @@
+{
+  "schema_version": "signaldesk.deployment-evaluation.v2",
+  "engine_version": "2.0.0",
+  "source": "data/public/amazon_100k/normalized_reviews.jsonl",
+  "source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+  "source_rows": 100500,
+  "runtime": {
+    "python": "3.9.6",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "elapsed_seconds": 129.650177042,
+  "records_per_second": 775.162844300962,
+  "peak_process_rss_mib": 631.515625,
+  "timing_scope": "Single complete run: JSONL parsing and streaming checksum, cached-model initialization, taxonomy extraction, sparse batch inference, exact aggregation and ranking; full issue evidence retained. Output serialization excluded. The checksum is taken from the same open file stream consumed by inference.",
+  "model_metadata": {
+    "name": "TF-IDF + logistic regression",
+    "artifact": "artifacts/model_sentiment.joblib",
+    "sha256": "9ca53d7a88be954d86f1b1d6911bf8009ef4dc0fb4691074af0466238f1e9adf",
+    "training_source": "SemEval 2014 laptop training split; one exact train/test overlap removed",
+    "training_examples": 2312,
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "feature_schema": "target-term + 8-token left/right context; word unigrams/bigrams",
+    "deployment_spans": "Automatically detected electronics taxonomy spans; no gold labels required",
+    "heldout_gold_aspect_macro_f1": 0.6050362498070828,
+    "evaluation_boundary": "Gold-aspect benchmark accuracy is not end-to-end deployed extraction accuracy. Electronics outside the laptop domain represent domain shift.",
+    "probability_status": "Uncalibrated class probabilities; not allegation truth or business loss."
+  },
+  "review_model_metadata": {
+    "name": "Word TF-IDF unigrams/bigrams + SGD logistic classifier (log_loss)",
+    "artifact": "artifacts/model_review_sentiment.joblib",
+    "sha256": "9d6d1924983a5d721d30ea2be2a725fcbc7b3bac157327433d31073d08bafd9c",
+    "training_source": "Amazon Reviews 2018 Electronics; fixed ASIN-group training partition",
+    "training_examples": 78049,
+    "test_examples": 22451,
+    "training_products": 1958,
+    "test_products": 490,
+    "label_mapping": "1\u20132 stars \u2192 negative; 3 stars \u2192 neutral; 4\u20135 stars \u2192 positive. These are weak proxy labels, not independent aspect annotations.",
+    "source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+    "heldout_weak_label_macro_f1": 0.6468519207860447,
+    "heldout_weak_label_accuracy": 0.8736359182219054,
+    "deployment_scope": "General-experience whole-review fallback only; no replacement of aspect polarity model.",
+    "evaluation_boundary": "Held-out metrics measure agreement with weak star-derived overall-review labels on unseen ASINs. They do not measure gold aspect extraction, business-priority accuracy, causal truth, or all100500reviews as an independent test set. Neutral is a three-star proxy, not necessarily linguistically neutral.",
+    "probability_status": "Uncalibrated class probabilities; not defect probability."
+  },
+  "analysis_config": {
+    "weights": {
+      "severity": 0.3,
+      "frequency": 0.25,
+      "trend": 0.1,
+      "negative_sentiment": 0.1,
+      "evidence_completeness": 0.15,
+      "customer_reach": 0.1
+    },
+    "trend_window_days": 14,
+    "engine_version": "2.0.0",
+    "sentiment_backend": "hybrid_tfidf",
+    "sentiment_method": "Aspect TF-IDF logistic model + electronics whole-review TF-IDF logistic model, with explicit incident, failure and negation guards",
+    "aspect_method": "Electronics taxonomy spans, clause segmentation, explicit pronoun continuation and general-experience fallback",
+    "model_metadata": {
+      "name": "TF-IDF + logistic regression",
+      "artifact": "artifacts/model_sentiment.joblib",
+      "sha256": "9ca53d7a88be954d86f1b1d6911bf8009ef4dc0fb4691074af0466238f1e9adf",
+      "training_source": "SemEval 2014 laptop training split; one exact train/test overlap removed",
+      "training_examples": 2312,
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "feature_schema": "target-term + 8-token left/right context; word unigrams/bigrams",
+      "deployment_spans": "Automatically detected electronics taxonomy spans; no gold labels required",
+      "heldout_gold_aspect_macro_f1": 0.6050362498070828,
+      "evaluation_boundary": "Gold-aspect benchmark accuracy is not end-to-end deployed extraction accuracy. Electronics outside the laptop domain represent domain shift.",
+      "probability_status": "Uncalibrated class probabilities; not allegation truth or business loss."
+    },
+    "review_model_metadata": {
+      "name": "Word TF-IDF unigrams/bigrams + SGD logistic classifier (log_loss)",
+      "artifact": "artifacts/model_review_sentiment.joblib",
+      "sha256": "9d6d1924983a5d721d30ea2be2a725fcbc7b3bac157327433d31073d08bafd9c",
+      "training_source": "Amazon Reviews 2018 Electronics; fixed ASIN-group training partition",
+      "training_examples": 78049,
+      "test_examples": 22451,
+      "training_products": 1958,
+      "test_products": 490,
+      "label_mapping": "1\u20132 stars \u2192 negative; 3 stars \u2192 neutral; 4\u20135 stars \u2192 positive. These are weak proxy labels, not independent aspect annotations.",
+      "source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+      "heldout_weak_label_macro_f1": 0.6468519207860447,
+      "heldout_weak_label_accuracy": 0.8736359182219054,
+      "deployment_scope": "General-experience whole-review fallback only; no replacement of aspect polarity model.",
+      "evaluation_boundary": "Held-out metrics measure agreement with weak star-derived overall-review labels on unseen ASINs. They do not measure gold aspect extraction, business-priority accuracy, causal truth, or all100500reviews as an independent test set. Neutral is a three-star proxy, not necessarily linguistically neutral.",
+      "probability_status": "Uncalibrated class probabilities; not defect probability."
+    },
+    "batch_size": 1024,
+    "include_records": false,
+    "evidence_limit": null,
+    "priority_method": "Policy-weighted additive heuristic plus disclosed safety floor"
+  },
+  "summary": {
+    "input_records": 100500,
+    "accepted_records": 100500,
+    "unique_records": 100500,
+    "duplicates_removed": 0,
+    "rejected_records": 0,
+    "complaint_records": 44512,
+    "invalid_dates": 0,
+    "general_fallback_records": 39934,
+    "model_inference_aspects": 251387,
+    "aspect_model_inferences": 211453,
+    "review_model_inferences": 39934,
+    "issue_count": 13431,
+    "product_count": 2448,
+    "critical_issues": 23,
+    "high_priority_issues": 541,
+    "date_range": {
+      "start": "1999-06-13T00:00:00+00:00",
+      "end": "2018-05-11T00:00:00+00:00"
+    },
+    "source_counts": {
+      "Amazon Reviews 2018 / Electronics 5-core": 100500
+    },
+    "sentiment_decision_counts": {
+      "electronics_review_tfidf": 35316,
+      "tfidf_logistic_regression": 199066,
+      "explicit_negation_guard": 6365,
+      "explicit_failure_guard": 7687,
+      "explicit_positive_guard": 2933,
+      "safety_rule": 20
+    }
+  },
+  "returned_processed_records": 0,
+  "evidence_records": 137331,
+  "model_direct_decision_fraction": 0.9323552928353495,
+  "priority_tier_counts": {
+    "critical": 23,
+    "high": 518,
+    "medium": 5678,
+    "low": 7212
+  },
+  "top_issues": [
+    {
+      "id": "B00006B9W1:audio",
+      "product_name": "Cyber Acoustics 2.1 Subwoofer Speaker System with 18W of Power \u2013 Great for Music, Movies, Gaming, and Multimedia Computer Laptops (CA-3090)",
+      "brand": "Cyber Acoustics",
+      "aspect": "audio",
+      "rank": 1,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 211,
+      "mention_count": 242,
+      "evidence_count": 242,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 230,
+        "explicit_negation_guard": 12,
+        "explicit_failure_guard": 22,
+        "explicit_positive_guard": 3,
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00004SB92:connectivity",
+      "product_name": "Cisco-Linksys BEFSR41 EtherFast Cable/DSL Router with 4-Port 10/100 Switch",
+      "brand": "Linksys",
+      "aspect": "connectivity",
+      "rank": 2,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 109,
+      "mention_count": 160,
+      "evidence_count": 160,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 151,
+        "explicit_failure_guard": 9,
+        "explicit_negation_guard": 2,
+        "safety_rule": 1,
+        "explicit_positive_guard": 1
+      }
+    },
+    {
+      "id": "B00004Z8BC:battery",
+      "product_name": "APC UPS Battery Replacement for APC UPS Models SMT1000, SMC1500, SMT1000C, SMT1000US, SU1000, SU1000BX120, SUA1000US, SUA1000 (RBC6)",
+      "brand": "APC",
+      "aspect": "battery",
+      "rank": 3,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 78,
+      "mention_count": 88,
+      "evidence_count": 88,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 86,
+        "explicit_failure_guard": 6,
+        "explicit_negation_guard": 2,
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00006HZ0L:battery",
+      "product_name": "Logitech MX700 Cordless Optical Mouse (930754-0403)",
+      "brand": "Logitech",
+      "aspect": "battery",
+      "rank": 4,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 42,
+      "mention_count": 48,
+      "evidence_count": 48,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 44,
+        "explicit_failure_guard": 6,
+        "safety_rule": 1,
+        "explicit_negation_guard": 3
+      }
+    },
+    {
+      "id": "B00005JAD8:battery",
+      "product_name": "Canon NB-1LH Battery Pack for Canon S110, S200, S230, S300, S330, S400, S410 & S500",
+      "brand": "Canon",
+      "aspect": "battery",
+      "rank": 5,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 22,
+      "mention_count": 23,
+      "evidence_count": 23,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 23,
+        "explicit_negation_guard": 1,
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B0000668YX:build_quality",
+      "product_name": "Belkin Single Outlet MasterCube Wall-Mount Surge Protector, 1045 Joules (F9H120-CW)",
+      "brand": "Belkin",
+      "aspect": "build_quality",
+      "rank": 6,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 16,
+      "mention_count": 16,
+      "evidence_count": 16,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 13,
+        "safety_rule": 1,
+        "explicit_failure_guard": 2
+      }
+    },
+    {
+      "id": "B0000510R4:safety",
+      "product_name": "Tripp Lite Isobar 2 Outlet Surge Protector Power Strip, Direct Plug In, Metal, Lifetime Limited Warranty & $10,000 INSURANCE (ISOBLOK2-0)",
+      "brand": "Tripp Lite",
+      "aspect": "safety",
+      "rank": 7,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 2,
+      "mention_count": 2,
+      "evidence_count": 2,
+      "sentiment_method_counts": {
+        "safety_rule": 2
+      }
+    },
+    {
+      "id": "106171327X:safety",
+      "product_name": "Sandisk SDSDQUA-064G-A11 Professional Ultra 64GB MicroSDXC card is custom formatted for high speed, lossless recording! Includes Standard SD Adapter. (UHS-1 Class 10 Certified 30MB/sec) for GoPro HERO4 Black",
+      "brand": "SanDisk",
+      "aspect": "safety",
+      "rank": 8,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00000J3GR:safety",
+      "product_name": "Kensington SmartSockets 6-Outlet, 6-Foot Cord, & 670 Joules Basic Surge Protector (K62146NA)",
+      "brand": "Kensington",
+      "aspect": "safety",
+      "rank": 9,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00004SYO5:safety",
+      "product_name": "D-Link 16-Port 10/100 Unmanaged Desktop or Rackmount Switch (DSS-16+)",
+      "brand": "D-Link",
+      "aspect": "safety",
+      "rank": 10,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1,
+        "tfidf_logistic_regression": 1
+      }
+    },
+    {
+      "id": "B00005A9AV:safety",
+      "product_name": "Plantronics DSP-500 Digitally-Enhanced USB Gaming/Multimedia Stereo Headset and Software",
+      "brand": "Plantronics",
+      "aspect": "safety",
+      "rank": 11,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00005ATMK:safety",
+      "product_name": "Case Logic KSW-92 Koskin 100 Capacity CD/DVD Prosleeve Wallet (Black)",
+      "brand": "Case Logic",
+      "aspect": "safety",
+      "rank": 12,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00005LLY4:safety",
+      "product_name": "Western Digital WD800BB 80GB UDMA/100 7200RPM 2MB IDE Hard Drive",
+      "brand": "Western Digital",
+      "aspect": "safety",
+      "rank": 13,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00005N5WX:safety",
+      "product_name": "Cobra 29WXNWST Nightwatch 40 Channel CB Radio",
+      "brand": "Cobra",
+      "aspect": "safety",
+      "rank": 14,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00005RFD3:safety",
+      "product_name": "JBuds J3 Micro Atomic In-Ear Earbuds Style Headphones with Travel Case (Jet Black) (Discontinued by Manufacturer)",
+      "brand": "JLAB",
+      "aspect": "safety",
+      "rank": 15,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B000062VUQ:safety",
+      "product_name": "Klipsch ProMedia 2.1 THX Certified Computer Speaker System (Black)",
+      "brand": "Klipsch",
+      "aspect": "safety",
+      "rank": 16,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B00006343O:safety",
+      "product_name": "Monster Cable MP HTS850 Home Theater PowerCenter (Discontinued by Manufacturer)",
+      "brand": "Monster",
+      "aspect": "safety",
+      "rank": 17,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1,
+        "tfidf_logistic_regression": 1
+      }
+    },
+    {
+      "id": "B0000668YX:safety",
+      "product_name": "Belkin Single Outlet MasterCube Wall-Mount Surge Protector, 1045 Joules (F9H120-CW)",
+      "brand": "Belkin",
+      "aspect": "safety",
+      "rank": 18,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B000068CNM:safety",
+      "product_name": "Belkin 7-Outlet SurgeMaster Home Series Power Strip Surge Protector with 6-Foot Power Cord, 1045 Joules (F9H710-06)",
+      "brand": "Belkin",
+      "aspect": "safety",
+      "rank": 19,
+      "priority_score": 95.0,
+      "tier": "critical",
+      "complaint_count": 1,
+      "mention_count": 1,
+      "evidence_count": 1,
+      "sentiment_method_counts": {
+        "safety_rule": 1
+      }
+    },
+    {
+      "id": "B000056B2L:display",
+      "product_name": "NEC 1530V 15\" LCD Monitor (White)",
+      "brand": "NEC",
+      "aspect": "display",
+      "rank": 20,
+      "priority_score": 85.5,
+      "tier": "critical",
+      "complaint_count": 5,
+      "mention_count": 5,
+      "evidence_count": 5,
+      "sentiment_method_counts": {
+        "tfidf_logistic_regression": 5
+      }
+    }
+  ],
+  "example_evidence": [
+    {
+      "issue_id": "B00006B9W1:audio",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-36dea63861a98d47f2655f45dc8dda43",
+          "product_id": "B00006B9W1",
+          "product_name": "Cyber Acoustics 2.1 Subwoofer Speaker System with 18W of Power \u2013 Great for Music, Movies, Gaming, and Multimedia Computer Laptops (CA-3090)",
+          "brand": "Cyber Acoustics",
+          "text": "speakers were DOA  and  when i ran a line from my stereo to the Aux input it SPARKED like a power pole blowing up in a tornado  and  burned out my stereo's input permanently",
+          "full_text": "speakers were DOA and when i ran a line from my stereo to the Aux input it SPARKED like a power pole blowing up in a tornado and burned out my stereo's input permanently!! (i wish i could sue these people for damages, but i'm to poor for lawyers and courts)...i'll try Logitech next time.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2016-12-01T00:00:00+00:00",
+          "customer_id": "amazon-user-b44e9ea4cd1d0cdb079d9a0c",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "it SPARKED"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.5951967426153598,
+            "neutral": 0.23174627855993715,
+            "positive": 0.17305697882470308
+          },
+          "aspect_terms": [
+            "speakers"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-01bae19f8b10639966c6ace7827242f4",
+          "product_id": "B00006B9W1",
+          "product_name": "Cyber Acoustics 2.1 Subwoofer Speaker System with 18W of Power \u2013 Great for Music, Movies, Gaming, and Multimedia Computer Laptops (CA-3090)",
+          "brand": "Cyber Acoustics",
+          "text": "The speakers are fine / I wish the volume control was on the speaker itself",
+          "full_text": "The speakers are fine. I regret not spending like $10 more on a set of Logitech with a sub-woofer, but these are acceptable.\nThe bass is weak and I wish the volume control was on the speaker itself.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2016-10-19T00:00:00+00:00",
+          "customer_id": "amazon-user-996cdeb2ccc6812e50a62930",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.7436090480139492,
+            "neutral": 0.07558661004437803,
+            "positive": 0.18080434194167277
+          },
+          "aspect_terms": [
+            "speaker",
+            "speakers"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B00004SB92:connectivity",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-fa447a515460ca3287c16fd3dcb7df05",
+          "product_id": "B00004SB92",
+          "product_name": "Cisco-Linksys BEFSR41 EtherFast Cable/DSL Router with 4-Port 10/100 Switch",
+          "brand": "Linksys",
+          "text": "set up  and  running in under 10 minutes,  including installing 2 network cards / The computers on my home network consist of Redhat Linux  and  Microsoft Windows 2000 pro driven machines though at times we've had XP Pro Machines,   and  windows ME machines / we had been downloading at 1500k  and  uploading at 256k  and  sharing mp3s over the network with each other at 100 mbps for a couple of hours  and  by the time we noticed that the magazine had been left on the router it was so hot that it nearly burned my hand to touch it",
+          "full_text": "I bought this router from amazon, it was at my door within 4 days of ordering and set up and running in under 10 minutes, including installing 2 network cards.\nThe computers on my home network consist of Redhat Linux and Microsoft Windows 2000 pro driven machines though at times we've had XP Pro Machines, and windows ME machines.  Obviously we had the least difficulty with The linux Operating systems since it's much better and networking and security than windows is, and I'm a linux sysadmin myself and can't figure out window's networking and IIS settings for the life of me, but the cd included with the router did all the work for me on the windows machines in about 5 seconds. The linux machines automatically detected and configured everything on their own.\nWe are constantly downloading and uploading things at the max rate that our cable internet provider allows us and I have an FTP server set up on one of my computers that the Router forwards one port to (which was easily set up in the browser based configuration menu that it has) so this router gets pretty hot considering that it has no fan whatsoever.  We also had a big scare one night when someone had laid a magazine down on top of the router blocking it's ventilation holes while we had been downloading at 1500k and uploading at 256k and sharing mp3s over the network with each other at 100 mbps for a couple of hours and by the time we noticed that the magazine had been left on the router it was so hot that it nearly burned my hand to touch it.\nHowever I easily took a CPU fan off of an old computer that I had laying around and I screwed it down into the ventilation holes on top of the box and wired the fan into the 9v ac (the fan was for 12v ac but works fine, just doesn't spin as fast) power line for the router and now it always runs completely cool and it even performs better since it's not getting so over heated.\nI really love this router though and the lack of a fan shouldn't be a problem for the average user however adding one on is a cinch and I would reccomend doing so to anyone who uses this router for long time (more than a half hour at a time) high bandwidth downloading/uploading/LAN transferring.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2002-12-02T00:00:00+00:00",
+          "customer_id": "amazon-user-c9743c471b70d8ed654301cf",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "burned my hand"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.3621713043433821,
+            "neutral": 0.3286450354776451,
+            "positive": 0.30918366017897275
+          },
+          "aspect_terms": [
+            "internet",
+            "network"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-0090195d7b8686d357297fe86a14d069",
+          "product_id": "B00004SB92",
+          "product_name": "Cisco-Linksys BEFSR41 EtherFast Cable/DSL Router with 4-Port 10/100 Switch",
+          "brand": "Linksys",
+          "text": "This did the trick / This is a hassle-free way to network your cable modem",
+          "full_text": "This router/switch works great!  I have a cable modem with the @home service, and decided that I wanted to hook up the Internet to multiple computers.  This did the trick!  I had two computers up and running with Internet access in practically no time.  I added two additional computers and a five-port switch (I'm planning on adding more computers).  So far, I am running two Windows 98 computers, a Red Hat Linux 7.1 computer, and a Windows NT 4 computer, all on this one router.  This is a hassle-free way to network your cable modem!  It has a nice instruction manual (along with a quickstart guide!), and the web-based setup is very easy to use.  I gave it five stars because it fits my needs perfectly and it WORKS!  Thank you for a great product, Linksys!",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2001-09-14T00:00:00+00:00",
+          "customer_id": "amazon-user-1fdc8c01d9908ba0c1c2a354",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.49138953744891334,
+            "neutral": 0.19602738213106322,
+            "positive": 0.31258308042002336
+          },
+          "aspect_terms": [
+            "Internet",
+            "connectivity",
+            "network"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy",
+            "explicit_pronoun_previous_aspect"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B00004Z8BC:battery",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-3cd0d6792924cb161635abbcf9edf846",
+          "product_id": "B00004Z8BC",
+          "product_name": "APC UPS Battery Replacement for APC UPS Models SMT1000, SMC1500, SMT1000C, SMT1000US, SU1000, SU1000BX120, SUA1000US, SUA1000 (RBC6)",
+          "brand": "APC",
+          "text": "Battery was received in short order - replaced old battery in about 45 minutes - old battery had swelled from being bad for over a week until replacement arrived / Required partially disassembling smart UPS to dislodge old battery  and  reassembling before sliding in new battery",
+          "full_text": "Battery was received in short order - replaced old battery in about 45 minutes - old battery had swelled from being bad for over a week until replacement arrived.  Required partially disassembling smart UPS to dislodge old battery and reassembling before sliding in new battery.\nWill probably have to replace again in 2-3 years - normal.\nBTW - price at Amazon was less money than at APC.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2011-07-24T00:00:00+00:00",
+          "customer_id": "amazon-user-3d759b9b0c45722e0725a801",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "battery had swelled"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [
+                "short"
+              ],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.6174080250990243,
+            "neutral": 0.24219122858876307,
+            "positive": 0.1404007463122127
+          },
+          "aspect_terms": [
+            "Battery",
+            "battery"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-01305e015a281d1193f2892b5eac04ca",
+          "product_id": "B00004Z8BC",
+          "product_name": "APC UPS Battery Replacement for APC UPS Models SMT1000, SMC1500, SMT1000C, SMT1000US, SU1000, SU1000BX120, SUA1000US, SUA1000 (RBC6)",
+          "brand": "APC",
+          "text": "In the past I had purchased just the replacement batteries  and  moved the wiring circuit from the old batt to the new / This time around I ordered this cartridge complete with the wiring harness from the supplier / Replacement took less than 5 minutes  and  what I thought to be a defective battery back-up unit turned out to be a faulty wiring harness / Highly recommend this replacement cartridge if you have a failing battery in your power supply",
+          "full_text": "In the past I had purchased just the replacement batteries and moved the wiring circuit from the old batt to the new. I have only had 50% success doing that. This time around I ordered this cartridge complete with the wiring harness from the supplier.\n\nReplacement took less than 5 minutes and what I thought to be a defective battery back-up unit turned out to be a faulty wiring harness. The replacement pack connected and tested out the following day. I have since ordered another and replaced our second one. Highly recommend this replacement cartridge if you have a failing battery in your power supply. Can't be any easier to replace. Highly recommend.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2012-08-17T00:00:00+00:00",
+          "customer_id": "amazon-user-bf3f70865f33a2878d8da347",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "defective",
+                "faulty"
+              ],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "failing"
+              ],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "explicit_failure_guard",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.7197202787999322,
+            "neutral": 0.13696130324576164,
+            "positive": 0.14331841795430622
+          },
+          "aspect_terms": [
+            "batteries",
+            "battery"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy",
+            "explicit_pronoun_previous_aspect"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B00006HZ0L:battery",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-e044ce5717d8e1d6a643111f83a8b862",
+          "product_id": "B00006HZ0L",
+          "product_name": "Logitech MX700 Cordless Optical Mouse (930754-0403)",
+          "brand": "Logitech",
+          "text": "As for battery life,  the batteries that come with it (with anything for that matter) are cheap  and  won't last long per-session or in the long run / the batteries STILL work / I've noticed it) that sometimes batteries may not charge or fully charge / Some battery types don't have an \"extended\" enough positive tip therefore it will not make good contact with the + terminals in the mouse / This will eliminate that problem / UPDATE: I MUST add,  that about a year ago (yes,  it's still going strong) I put some Expocell 2600mAh batteries in it that turned out to be SERIOUSLY defective / When I finally got around to checking the mouse,  I was shocked at what I saw in the battery compartment: The batteries \"exploded\" / the heat was so incredible that they melted the mouse's battery compartment / burned my fingers when I touched the batteries,   and  HOURS LATER / one of the batteries was STILL too hot to touch  and  melted the table it was on",
+          "full_text": "This is one GREAT mouse.  I own an online computer business so I'm at my PC for at least 12hrs a day, 7 days a week, and I been using mine for over FIVE YEARS and it still works flawlessly.  That is A LOT of use!  Plus I am very hard on mice (have a habit of \"abusing\" them when I get PO'd while at the PC, LoL).  This is one incredibly well built mouse.\n\nAs for battery life, the batteries that come with it (with anything for that matter) are cheap and won't last long per-session or in the long run.  BUT, I replaced mine with 2500mAh NiMh and even after 12hrs of hard use, I have forgotten to put it back in the charger and the batteries STILL work!  So it's great on batteries if you use the right type.\n\nErgonomics could be better, one of the previous mice I used was a Logitech that was shaped sort of a \"quarter of a softball\", that when holding it, it made your hand and wrist assume a TOTALLY natural non-carpel-tunnel position (thumb up, more supinated).  The morons at Logitech thought they would go a step backwards and make this mouse in a non-ergo shape that causes your forearm and wrist to be more turned IN (thumb pointing more left and palm down, more pronated), which is really bad for your wrist and forearm.\n\nThe only negatives are cosmetic, and one slight mechanical problem: The silver color is just cheap paint and it wears off in a matter of days.  The arrows on the thumb buttons, and the area of the mouse that contacts the charger while sitting in it will wear quickly.  They could have fixed this by simply using painted indentations for the thumb buttons, and some kind of a plastic or rubber bumper guard on the top where it contacts the charger.  This is no big deal though because it has nothing to do with the functioning of the mouse.\n\nMany have said (and I've noticed it) that sometimes batteries may not charge or fully charge, and you may see a red light on the mouse when putting it in the charger.  Some battery types don't have an \"extended\" enough positive tip therefore it will not make good contact with the + terminals in the mouse.  So it's best to use a tiny screwdriver or similar and bend out the positive contact area in the mouse a bit.  This will eliminate that problem.\n\nAs far as the software goes, there could be problems there with some.  The \"geniuses\" at Logitech also felt the \"need\" to REMOVE needed useful features on versions of their MouseWare after v9.76.  I have one of the thumb buttons programmed for [Enter] (VERY useful) and that was one of the features they removed.\n\nEven more serious, is they removed the \"Disable acceleration in games\" checkbox in the features.  Depending on the PC, software on it, OS, etc., having this checked OR unchecked (usually checked), can cause some serious motion issues.  When I first tried a newer MouseWare version, all hell broke lose with spastic motion and it took a while to nail down the culprit and this was it.  Going back to v9.76 gave the option back and unchecking it gets rid of the motions issues on most setups.\n\nSince this is such a valuable and rare software/driver version, I uploaded it if anyone needs it: [...]\n\nFor some fixes (registry tweaks) I found for other motion-related software issues see these posts:\n- [...]-\n[...]\nHTH\n\nUPDATE: I MUST add, that about a year ago (yes, it's still going strong) I put some Expocell 2600mAh batteries in it that turned out to be SERIOUSLY defective.  I started hearing a strange sound that was actually coming from my speakers, then my cursor froze and wouldn't move.  When I finally got around to checking the mouse, I was shocked at what I saw in the battery compartment: The batteries \"exploded\"!  Not only did they leak, but the heat was so incredible that they melted the mouse's battery compartment, burned my fingers when I touched the batteries, and HOURS LATER, one of the batteries was STILL too hot to touch and melted the table it was on!!!  What's hilarious is, the mouse STILL WORKS FINE!  LoL.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2010-08-21T00:00:00+00:00",
+          "customer_id": "amazon-user-089b1e82697e0fb44ea4039d",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "burned my fingers"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "not charge"
+              ],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "problem"
+              ],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "too hot"
+              ],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "explicit_failure_guard",
+            "safety_rule",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.5972213553614231,
+            "neutral": 0.2369731349868319,
+            "positive": 0.16580550965174504
+          },
+          "aspect_terms": [
+            "batteries",
+            "battery"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy",
+            "explicit_pronoun_previous_aspect"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-0b7843139e6fc90152b92befc6532af9",
+          "product_id": "B00006HZ0L",
+          "product_name": "Logitech MX700 Cordless Optical Mouse (930754-0403)",
+          "brand": "Logitech",
+          "text": "this has two advantages: the charging base station (never have to change the batteries)",
+          "full_text": "I have one of Logitech's earlier mice, and this has two advantages: the charging base station (never have to change the batteries) and enough buttons to do internet back/forward. It's precise and good enough that I forget I'm using it. Best mouse I've had.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2003-03-02T00:00:00+00:00",
+          "customer_id": "amazon-user-9417dfed778ec16b27ea4646",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.5038351725534447,
+            "neutral": 0.34690550924577823,
+            "positive": 0.14925931820077704
+          },
+          "aspect_terms": [
+            "batteries"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B00005JAD8:battery",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-91d62e55962af2fe7e375f0446ea532f",
+          "product_id": "B00005JAD8",
+          "product_name": "Canon NB-1LH Battery Pack for Canon S110, S200, S230, S300, S330, S400, S410 & S500",
+          "brand": "Canon",
+          "text": "I bought this battery after 3 of the cheaper (generic) batteries ran down after only a few pictures,  one of those batteries swelled up / I'll not buy another generic battery for anything",
+          "full_text": "I bought this battery after 3 of the cheaper (generic) batteries ran down after only a few pictures, one of those batteries swelled up and wouldn't come out of my camera. I'll not buy another generic battery for anything.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2008-10-07T00:00:00+00:00",
+          "customer_id": "amazon-user-a8c351a6eec98dc1ed82c926",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "batteries swelled"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.6118315461201391,
+            "neutral": 0.23328986236348548,
+            "positive": 0.15487859151637537
+          },
+          "aspect_terms": [
+            "battery"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-21101b1a6c22e4c4e4ea8c017569b5c4",
+          "product_id": "B00005JAD8",
+          "product_name": "Canon NB-1LH Battery Pack for Canon S110, S200, S230, S300, S330, S400, S410 & S500",
+          "brand": "Canon",
+          "text": "I got the NB-1L battery when I bought my Canon Powershot S200,   and  I've since bought two extra batteries,  one Canon (the battery reviewed),   and  one DigiPower equivalent / The original Canon batteries perform noticably better than the DigiPower battery,   and  they also stay fairly cool,  as opposed to the DigiPower battery that gets dangerously hot during operation / the capacity is not all that impressive - hence the 3 batteries / On my S200 with the LCS screen on,  I can get somewhere between 75  and  150 pictures out of one fully charged battery / With the LCD screen off (only a 2 second preview after each picture),  I can get around 200 (sometimes a few more) pictures out of one fully charged battery / I would probably have given it a 2 star rating if I took the general battery capacity into consideration / since you don't have any real options to this general battery type,  I'll give it an overall 5 star rating / I would also recommend that you to buy this battery  and  not a Canon equivalent from another manufacturer / This battery's worth the extra money",
+          "full_text": "I got the NB-1L battery when I bought my Canon Powershot S200, and I've since bought two extra batteries, one Canon (the battery reviewed), and one DigiPower equivalent.\nThe original Canon batteries perform noticably better than the DigiPower battery, and they also stay fairly cool, as opposed to the DigiPower battery that gets dangerously hot during operation.\nI've had no problems running my Canon batteries, but the capacity is not all that impressive - hence the 3 batteries. An absolute minimum here would be two batteries for your camera.\nOn my S200 with the LCS screen on, I can get somewhere between 75 and 150 pictures out of one fully charged battery. With the LCD screen off (only a 2 second preview after each picture), I can get around 200 (sometimes a few more) pictures out of one fully charged battery.\nI've been using my newest battery for about 10 months, and so far I haven't noticed any decrease in capacity. It appears to hold its charge very well for weeks at a time.\nI would probably have given it a 2 star rating if I took the general battery capacity into consideration, but since you don't have any real options to this general battery type, I'll give it an overall 5 star rating. It performs better than other brands for my camera, and I've been very happy with it in all aspects.\nI would also recommend that you to buy this battery and not a Canon equivalent from another manufacturer. This battery's worth the extra money!!!",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2004-03-07T00:00:00+00:00",
+          "customer_id": "amazon-user-5b45ee06254500a81b05afe0",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [
+                "negated impressive"
+              ],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            },
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "explicit_negation_guard",
+            "tfidf_logistic_regression"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.5675718613857307,
+            "neutral": 0.20833834195305728,
+            "positive": 0.22408979666121207
+          },
+          "aspect_terms": [
+            "batteries",
+            "battery"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy",
+            "explicit_pronoun_previous_aspect"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B0000668YX:build_quality",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-b3d3da1f6e52110c41103538d0416d2f",
+          "product_id": "B0000668YX",
+          "product_name": "Belkin Single Outlet MasterCube Wall-Mount Surge Protector, 1045 Joules (F9H120-CW)",
+          "brand": "Belkin",
+          "text": "Luckily I smelled the melted plastic before it ignited",
+          "full_text": "Product malfunctioned and melted, and also melted the electrical outlet.  Luckily I smelled the melted plastic before it ignited!",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2016-08-25T00:00:00+00:00",
+          "customer_id": "amazon-user-ddb5f1f503570da691814522",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "melted plastic"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.697014100246054,
+            "neutral": 0.18396158637302876,
+            "positive": 0.11902431338091725
+          },
+          "aspect_terms": [
+            "plastic"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-110974eb9e36950f57fdebfeb7ca9fd6",
+          "product_id": "B0000668YX",
+          "product_name": "Belkin Single Outlet MasterCube Wall-Mount Surge Protector, 1045 Joules (F9H120-CW)",
+          "brand": "Belkin",
+          "text": "Your TV  and  Computer arn't the only item that put a dent in the checking account",
+          "full_text": "Inexpensive surge protection at last! These single surge protector units are an amazing deal. After losing an expensive item to a surge, I realized that we have many items that are not cheap and are not protected. After doing a quick inventory, the number of items needing protection were staggering and almost all only needed one outlet.\n\nWe protect the big items or do we? Your TV and Computer arn't the only item that put a dent in the checking account. We all pay a lot of money for new washing machines/dryers, coffee makers, electric razors, portable fans, cell phones (Chargers), etc. Do you protect them from surges? I didn't and it cost me. However, thanks to the cost effectiveness of this product, I have everything protected now.\n\nBonus tip, these stack really well. Just plug them in back to back for storage.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2014-07-20T00:00:00+00:00",
+          "customer_id": "amazon-user-2a549ed844ba9f09c39ca402",
+          "sentiment": "negative",
+          "safety": false,
+          "safety_cues": [],
+          "sentiment_cues": [
+            {
+              "negative_cues": [
+                "dent"
+              ],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "explicit_failure_guard"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.7165473972452225,
+            "neutral": 0.14999509101048988,
+            "positive": 0.1334575117442875
+          },
+          "aspect_terms": [
+            "dent"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "B0000510R4:safety",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-9d51f38ab701ffa2d1aced631b4d3be8",
+          "product_id": "B0000510R4",
+          "product_name": "Tripp Lite Isobar 2 Outlet Surge Protector Power Strip, Direct Plug In, Metal, Lifetime Limited Warranty & $10,000 INSURANCE (ISOBLOK2-0)",
+          "brand": "Tripp Lite",
+          "text": "getting out of bed one morning  and  it literally caught on fire",
+          "full_text": "Worked really well, but accidentally bumped it while getting out of bed one morning and it literally caught on fire. Scared the heck out of me... Wife was scared too. Just letting everyone know. Not exactly sure why it popped out like that, but the wires definitely started to touch one another and could have burned my house down.\n\nHere is a picture of what happened: http://imgur.com/a/U3Gqt\n\nI love Tripp Lite's products, I'm actually in the process of buying another ISOBAR, but I will never ever buy this particular product ever again.\n\nHappy Buying,\nEmerson",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2017-05-28T00:00:00+00:00",
+          "customer_id": "amazon-user-2345b79512e1b0fc79bfb56e",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "it literally caught on fire"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule"
+          ],
+          "model_prediction": "negative",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.3810580010272408,
+            "neutral": 0.3346420721277555,
+            "positive": 0.2842999268450037
+          },
+          "aspect_terms": [
+            "product"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        },
+        {
+          "record_id": "amz18-a70a95d40936e32ec9e2a471e223d94b",
+          "product_id": "B0000510R4",
+          "product_name": "Tripp Lite Isobar 2 Outlet Surge Protector Power Strip, Direct Plug In, Metal, Lifetime Limited Warranty & $10,000 INSURANCE (ISOBLOK2-0)",
+          "brand": "Tripp Lite",
+          "text": "This happened to me,  the unit caught fire  and  luckily didn't take the whole house with it",
+          "full_text": "The design of this unit is such that if a surge does come through, it may damage the protection circuit without you knowing it, yet it will still pass current UNPROTECTED to any attached equipment.\nThis happened to me, the unit caught fire and luckily didn't take the whole house with it.  All attached equipment was destroyed. The \"warranty\" and \"insurance\" are too difficult to collect on. I'd have to mail all my equipment to them and they choose what to do, yet if they elect not to pay out I need that equipment to make an insurance claim under my homeowner's insurance. And yeah, I don't have a receipt from a few years ago to prove I'm the original owner.\nDon't let the metal enclosure fool you, it's a cheap surge protector in a nice case.  A good surge protector will disconnect power to your equipment if it fails... this one will not.",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2014-06-22T00:00:00+00:00",
+          "customer_id": "amazon-user-b4f900c52a9c8db23db6fd7f",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "unit caught fire"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule"
+          ],
+          "model_prediction": "positive",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.3617375535783887,
+            "neutral": 0.2274421952257298,
+            "positive": 0.4108202511958814
+          },
+          "aspect_terms": [
+            "product"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    },
+    {
+      "issue_id": "106171327X:safety",
+      "priority_score": 95.0,
+      "evidence": [
+        {
+          "record_id": "amz18-ab8faf92a30e109afb8d0bdc5a34dc17",
+          "product_id": "106171327X",
+          "product_name": "Sandisk SDSDQUA-064G-A11 Professional Ultra 64GB MicroSDXC card is custom formatted for high speed, lossless recording! Includes Standard SD Adapter. (UHS-1 Class 10 Certified 30MB/sec) for GoPro HERO4 Black",
+          "brand": "SanDisk",
+          "text": "was awesome untill it caught on fire",
+          "full_text": "was awesome untill it caught on fire,... probably cuz the raspberry pi caught on fire, .. there was a lot on fire.. always check the power supply before connecting devices,,.on a side note, raspberry pis will NOT handle 120v AC at either the input or USB.. trust me",
+          "source": "Amazon Reviews 2018 / Electronics 5-core",
+          "created_at": "2018-02-28T00:00:00+00:00",
+          "customer_id": "amazon-user-8642ab85064242beaabd69b5",
+          "sentiment": "negative",
+          "safety": true,
+          "safety_cues": [
+            "it caught on fire"
+          ],
+          "sentiment_cues": [
+            {
+              "negative_cues": [],
+              "positive_cues": []
+            }
+          ],
+          "sentiment_methods": [
+            "safety_rule"
+          ],
+          "model_prediction": "positive",
+          "uncalibrated_class_probabilities": {
+            "negative": 0.41921980078721216,
+            "neutral": 0.1455267079488111,
+            "positive": 0.4352534912639767
+          },
+          "aspect_terms": [
+            "product"
+          ],
+          "aspect_detection_methods": [
+            "electronics_taxonomy"
+          ],
+          "attachment_count": 0
+        }
+      ]
+    }
+  ],
+  "claim_boundary": "Real-corpus operational measurement. No gold aspect input, no fabricated reviews, no priority ground truth. Gold-aspect benchmark accuracy remains a separate conditional experiment; extracted issues and safety allegations require review."
+}

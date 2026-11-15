@@ -1,0 +1,30 @@
+{
+  "revision": "v6-real-data",
+  "pptx_sha256": "7c309b651670722b14da2d231540cc6958b34ca2258b96d4a064bf1810898e35",
+  "presentation_pages": 22,
+  "report_pages": 14,
+  "all_slide_render_montage_reviewed": true,
+  "report_pages_rendered": true,
+  "native_tables": 6,
+  "native_chart": 1,
+  "native_office_math": 1,
+  "speaker_note_slides": 22,
+  "final_counts": {
+    "reviews": 100500,
+    "products": 2448,
+    "issues": 13431,
+    "critical": 23,
+    "evidence_links": 137331
+  },
+  "sources": [
+    "artifacts/metrics_v2_real_corpus.json",
+    "artifacts/metrics_review_sentiment.json",
+    "artifacts/real_corpus_benchmark.json"
+  ],
+  "native_powerpoint_app_tested": false,
+  "final_pdf_slide_render_reviewed": true,
+  "all_14_report_pages_visually_reviewed": true,
+  "artifact_tool_rendered": true,
+  "libreoffice_rendered": true,
+  "pending_approval_and_publication_retained": true
+}

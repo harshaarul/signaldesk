@@ -1,0 +1,2410 @@
+[
+  {
+    "fold": 1,
+    "row_index": 1,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4994512172424672,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 3,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6230722204531524,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 5,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7563660242628738,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 16,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8997794949627012,
+    "rating": 1.0
+  },
+  {
+    "fold": 1,
+    "row_index": 19,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6664867988686904,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 26,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.46678104569150547,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 29,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6042227935183266,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 30,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4054828720866702,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 31,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5724942627475631,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 32,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6624587238516207,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 34,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6076643196368603,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 58,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5396402375231798,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 59,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6248456007333149,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 67,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5316963645916055,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 68,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9047362857483428,
+    "rating": 2.0
+  },
+  {
+    "fold": 1,
+    "row_index": 74,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7545408797812232,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 77,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8135294597017528,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 83,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7267788806902014,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 106,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.702484358992453,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 109,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7243597738866259,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 113,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.31259613022862914,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 114,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7653070215952018,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 115,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7814316938743364,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 117,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4222438735665649,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 125,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4659969795449956,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 126,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8502149133516845,
+    "rating": 2.0
+  },
+  {
+    "fold": 1,
+    "row_index": 137,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4038538853424686,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 138,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.576833652075589,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 140,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7553611723772778,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 141,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8479533188805769,
+    "rating": 2.0
+  },
+  {
+    "fold": 1,
+    "row_index": 143,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6212168717995077,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 144,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7375116464397631,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 148,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9242958088701421,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 156,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7995303337020445,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 159,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.136455840738674,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 166,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.98161280800206,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 172,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4684510151206987,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 177,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.49099954479069957,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 179,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5688165654095483,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 191,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6343166833540277,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 194,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6460847033322856,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 197,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7962788630969196,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 198,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5615613119126291,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 203,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5567085582654074,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 204,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5031192950253212,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 209,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6527310784690689,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 211,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.49109351382973476,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 218,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.656601871339829,
+    "rating": 3.0
+  },
+  {
+    "fold": 1,
+    "row_index": 227,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4869089187504551,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 239,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4197473440667431,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 242,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7001349407137104,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 244,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5042898332734147,
+    "rating": 4.0
+  },
+  {
+    "fold": 1,
+    "row_index": 250,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.48463299092036793,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 251,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.43900321620124716,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 261,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5139914933739024,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 263,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4223387991870692,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 268,
+    "gold": "Medium",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0755629915029652,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 269,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8504967235123582,
+    "rating": 2.0
+  },
+  {
+    "fold": 1,
+    "row_index": 272,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6932657899283647,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 278,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6199681262296286,
+    "rating": 5.0
+  },
+  {
+    "fold": 1,
+    "row_index": 294,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.414028385450147,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 10,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8352947022079968,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 11,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0128037522998488,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 12,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.44215858568202543,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 14,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9202347534944069,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 15,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9618832898995093,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 20,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7412446199707659,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 23,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.539122961778662,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 48,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.6729068252459155,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 49,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6020072349536457,
+    "rating": 2.0
+  },
+  {
+    "fold": 2,
+    "row_index": 52,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0552543481370833,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 53,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.47641034294857953,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 64,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7068044419370771,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 71,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7137618767166074,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 72,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9437415880927055,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 78,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7562051719307175,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 79,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7468249089186718,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 91,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5003315517392231,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 92,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8382453635924968,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 95,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.602274602823795,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 97,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.553071961770971,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 110,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.836560911808409,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 112,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.45714655562712064,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 119,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5711704456497249,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 122,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5999726885978884,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 124,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6304892647143457,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 127,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.682594980657696,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 132,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8047763515780857,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 147,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8420599864776308,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 151,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7859454430206727,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 155,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9122203816930796,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 162,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.3567091372143688,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 163,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.564831367508547,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 181,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5452956648556682,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 193,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5465345200001424,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 199,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6880380174178579,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 202,
+    "gold": "Medium",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0655026459598795,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 214,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.47757846875269344,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 219,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.48551608079425224,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 221,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.47150737851704017,
+    "rating": 3.0
+  },
+  {
+    "fold": 2,
+    "row_index": 222,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.44492163848022753,
+    "rating": 4.0
+  },
+  {
+    "fold": 2,
+    "row_index": 224,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.73804725903992,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 231,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6368449259583491,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 233,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.45237993573625246,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 236,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5768131362494964,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 241,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7506838704005347,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 247,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5051868505806872,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 257,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.536336663098679,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 258,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.0502438442405906,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 259,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7844081047733436,
+    "rating": 2.0
+  },
+  {
+    "fold": 2,
+    "row_index": 265,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7433766228959227,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 273,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7510164263346363,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 275,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.785297835788789,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 276,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0538194097241314,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 286,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5860217792649481,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 287,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7001616705321076,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 288,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7165226017646036,
+    "rating": 1.0
+  },
+  {
+    "fold": 2,
+    "row_index": 291,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.41643274128203495,
+    "rating": 5.0
+  },
+  {
+    "fold": 2,
+    "row_index": 297,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.96996399475486,
+    "rating": 2.0
+  },
+  {
+    "fold": 2,
+    "row_index": 298,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8221343824234237,
+    "rating": 2.0
+  },
+  {
+    "fold": 2,
+    "row_index": 300,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5534576540657759,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 4,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.0690999572206152,
+    "rating": 1.0
+  },
+  {
+    "fold": 3,
+    "row_index": 6,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.9522780617268222,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 22,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6819381438402025,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 27,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6060721288042485,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 33,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7147152433710997,
+    "rating": 1.0
+  },
+  {
+    "fold": 3,
+    "row_index": 35,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6506860139960233,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 37,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4826866270706405,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 38,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8371965683833624,
+    "rating": 2.0
+  },
+  {
+    "fold": 3,
+    "row_index": 44,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.0912302258240922,
+    "rating": 1.0
+  },
+  {
+    "fold": 3,
+    "row_index": 47,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5296445761083562,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 51,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.6663887509220323,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 61,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8474628083039383,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 62,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8587138823293318,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 63,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.431601680557012,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 65,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7635626511538584,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 69,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7639776530506792,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 73,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6585691127924058,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 80,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7829093120043095,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 87,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8674360218921303,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 88,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.482191608605565,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 93,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.3844282557377916,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 94,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7343185303661993,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 99,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7860339461698449,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 101,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7062345796282061,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 104,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6880396942386244,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 108,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7271510990254025,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 118,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5083457976085782,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 121,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.0808165434967048,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 128,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6530133939014652,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 131,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7163747338640747,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 146,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8049244210099394,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 152,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6851682030046935,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 153,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6273957757630151,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 165,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6220818378923427,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 169,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5248336097746427,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 180,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7007634637586546,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 182,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8865244432532086,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 186,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5838566346174991,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 187,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6900151406538857,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 190,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.537145001182413,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 201,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6210435003805143,
+    "rating": 3.0
+  },
+  {
+    "fold": 3,
+    "row_index": 207,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5134131622991895,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 216,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7201184516933428,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 230,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8297691264160635,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 234,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.549177314821045,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 240,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7213318702507474,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 246,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7976978262904042,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 248,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5147100383556223,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 249,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7630727507560853,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 252,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6887438987791694,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 253,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5076417811542776,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 254,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6458767295386955,
+    "rating": 4.0
+  },
+  {
+    "fold": 3,
+    "row_index": 255,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6575321490320877,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 260,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6412564184904836,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 267,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6716013819377363,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 270,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7939105721210199,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 277,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7544897306795466,
+    "rating": 5.0
+  },
+  {
+    "fold": 3,
+    "row_index": 279,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.796870579683342,
+    "rating": 1.0
+  },
+  {
+    "fold": 3,
+    "row_index": 284,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8649967214187896,
+    "rating": 1.0
+  },
+  {
+    "fold": 3,
+    "row_index": 290,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6517222078805438,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 2,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5144829437593791,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 7,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4389200601614142,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 8,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8853643931892411,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 13,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5398409192506689,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 17,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7870200945494994,
+    "rating": 1.0
+  },
+  {
+    "fold": 4,
+    "row_index": 18,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6858435656462312,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 25,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8637959518039351,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 36,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7651873877899771,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 39,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6248539960805296,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 40,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.696803455966218,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 41,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6309620735540726,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 46,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5732673486933743,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 54,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5347323121812315,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 56,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6392820134582342,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 60,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7030289790335256,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 75,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9387177655798464,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 82,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.44692658763215565,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 84,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7327612078980821,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 85,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5351856633518023,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 86,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7886472965558308,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 89,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7658931863054157,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 90,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.3193610851853934,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 100,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.33035864995098807,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 103,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6137752395892722,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 105,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4858775688799649,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 116,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5627918636765248,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 130,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5468258495522638,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 133,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5523577549851851,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 136,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.41423182001964376,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 139,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6023073696812553,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 145,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6974148541832297,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 150,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8610807540406638,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 161,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8796132800310104,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 167,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8739245358466106,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 168,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7211557287590366,
+    "rating": 3.0
+  },
+  {
+    "fold": 4,
+    "row_index": 171,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8351937886198074,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 173,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8216928141363063,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 175,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5254608882303794,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 183,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6070406475352098,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 184,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8101117981058819,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 189,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4297044326067695,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 195,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7860614797073926,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 205,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.48839348432097796,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 206,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5949205938371084,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 210,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6068553088801247,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 215,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6138870057573649,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 223,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.31465137251509767,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 225,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5281153468513791,
+    "rating": 4.0
+  },
+  {
+    "fold": 4,
+    "row_index": 226,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.819338852333768,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 237,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4931845775249021,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 243,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5057689113997631,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 256,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5077446459082724,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 262,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4896835226554524,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 264,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7347138617565272,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 266,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.918712218276654,
+    "rating": 2.0
+  },
+  {
+    "fold": 4,
+    "row_index": 271,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7360689545789267,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 280,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7970628951779646,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 282,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9308741827867386,
+    "rating": 1.0
+  },
+  {
+    "fold": 4,
+    "row_index": 283,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7484310902627535,
+    "rating": 5.0
+  },
+  {
+    "fold": 4,
+    "row_index": 289,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.1790542465456095,
+    "rating": 1.0
+  },
+  {
+    "fold": 5,
+    "row_index": 0,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.9326183292704844,
+    "rating": 2.0
+  },
+  {
+    "fold": 5,
+    "row_index": 9,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.435381579443567,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 21,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.681199203633254,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 24,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.1619346427537875,
+    "rating": 2.0
+  },
+  {
+    "fold": 5,
+    "row_index": 28,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.26931873155873276,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 42,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6401118028956774,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 43,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9157046321759228,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 45,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.8236749892319659,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 50,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8624892308512568,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 55,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.49429770334924106,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 57,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6104558078249813,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 66,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6100062287333905,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 70,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7053886497616252,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 76,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5361039649875429,
+    "rating": 2.0
+  },
+  {
+    "fold": 5,
+    "row_index": 81,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8209764911151265,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 96,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8069722068340788,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 98,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7675680859351085,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 102,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5526574560427642,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 107,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6405879356823634,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 111,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9239804321125991,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 120,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5229813116138085,
+    "rating": 2.0
+  },
+  {
+    "fold": 5,
+    "row_index": 123,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8640002267526985,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 129,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8684528654501092,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 134,
+    "gold": "High",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.0184427292985787,
+    "rating": 1.0
+  },
+  {
+    "fold": 5,
+    "row_index": 135,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6860957038178632,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 142,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9005585628722796,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 149,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7080517465874461,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 154,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.553344028902967,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 157,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8793162116681055,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 158,
+    "gold": "High",
+    "prediction": "High",
+    "expected_ordinal_score": 1.0162554939340298,
+    "rating": 2.0
+  },
+  {
+    "fold": 5,
+    "row_index": 160,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.9443393167443119,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 164,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8658957252603983,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 170,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5921723921653564,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 174,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.2759165297509834,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 176,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7956821950436019,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 178,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 1.000180617054987,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 185,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6597539158877472,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 188,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.70140251482456,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 192,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4969161214906005,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 196,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5635661141167674,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 200,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.4680560142881574,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 208,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5684890460229,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 212,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8214338485865786,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 213,
+    "gold": "High",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7658467239190635,
+    "rating": 1.0
+  },
+  {
+    "fold": 5,
+    "row_index": 217,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5526272463689925,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 220,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.42426091151148226,
+    "rating": 4.0
+  },
+  {
+    "fold": 5,
+    "row_index": 228,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.49927904225175646,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 229,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5715525522933496,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 232,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.42774600876645474,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 235,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.827513618853114,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 238,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6195636251476782,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 245,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.35064985991003284,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 274,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.47159933340232774,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 281,
+    "gold": "Low",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.7961087337857807,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 285,
+    "gold": "Medium",
+    "prediction": "Medium",
+    "expected_ordinal_score": 0.8093339138270303,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 292,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.609110805395797,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 293,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6968442076656287,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 295,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.5902129454354352,
+    "rating": 5.0
+  },
+  {
+    "fold": 5,
+    "row_index": 296,
+    "gold": "Medium",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.6868818392418593,
+    "rating": 3.0
+  },
+  {
+    "fold": 5,
+    "row_index": 299,
+    "gold": "Low",
+    "prediction": "Low",
+    "expected_ordinal_score": 0.7309223373119076,
+    "rating": 5.0
+  }
+]

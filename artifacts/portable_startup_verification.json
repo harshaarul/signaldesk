@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "fresh_database": true,
+  "source_reviews": 100500,
+  "issue_groups": 13431,
+  "models_loaded": 2,
+  "no_project_virtualenv_copied": true,
+  "elapsed_seconds": 119.59,
+  "scope": "Fresh directory and fresh DB; bundled source and models; existing pinned Python environment reused."
+}

@@ -1,0 +1,15 @@
+{
+  "dataset": "Amazon Reviews 2023 Electronics",
+  "retrieved_on": "2026-10-23",
+  "source_url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Electronics.jsonl",
+  "publisher_docs": "https://amazon-reviews-2023.github.io/",
+  "requested_byte_range": "0-4194303",
+  "received_bytes_read": 4194304,
+  "source_prefix_sha256": "07f2474242d8029005b1c5f3efbe2234c6abf81ba4a2e7658a777fff7e8429e8",
+  "complete_json_records": 5386,
+  "distinct_parent_asin": 4838,
+  "selection": "First4MiB prefix, all complete JSON lines retained. Convenience sample; not representative, random, laptop-only or evaluation-labeled.",
+  "transformations": "Dropped user_id and image URLs; retained rating/title/text/asin/parent_asin/timestamp/helpful_vote/verified_purchase if present. No raw text editing.",
+  "license": "No explicit license found in publisher documentation/card. Use as local academic research sample and check terms before redistribution/commercial deployment.",
+  "splits": "No train/test split defined for this convenience sample. Not used as a labeled quality benchmark."
+}

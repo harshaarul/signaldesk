@@ -1,0 +1,7 @@
+import path from 'node:path';
+import {finalizePresentation} from '/Users/harik/.codex/plugins/cache/openai-primary-runtime/presentations/26.1017.22136/skills/presentations/container_tools/artifact_tool_utils.mjs';
+process.env.RUNTIME_NODE_MODULES='/Users/harik/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+const root='/Users/harik/Documents/ChatGPT/Harsha major project';
+const skill='/Users/harik/.codex/plugins/cache/openai-primary-runtime/presentations/26.1017.22136/skills/presentations';
+const r=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'artifacts/build/review2-native-math.pptx'),finalPath:path.join(root,'deliverables/Review_II_Presentation_v6.pptx'),pythonExecutable:'/Users/harik/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit', ...[4,9,12,15,17,20].flatMap(n=>['--require-native-table-slide',String(n)])],explicitTotalSlideCount:22,requiredNativeTableOwnerSlides:[4,9,12,15,17,20],requiredNativeChartOwnerSlides:[16],materializeLiteralChartWorkbooks:true,fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(root,'artifacts/build/presentation-validation-v6.json')});
+console.log(JSON.stringify(r));

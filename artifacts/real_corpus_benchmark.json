@@ -1,0 +1,272 @@
+{
+  "dataset": {
+    "id": "amazon-100k",
+    "name": "Amazon Electronics · 100,000+ real reviews",
+    "kind": "public_research",
+    "created_at": "2026-10-23T02:21:00+00:00",
+    "row_count": 100500,
+    "version": 1,
+    "analyzed_version": 1,
+    "error": null,
+    "metadata": {
+      "status": "complete",
+      "dataset": "Amazon Reviews 2018",
+      "category": "Electronics",
+      "subset": "5-core",
+      "requested_rows": 100500,
+      "retained_rows": 100500,
+      "real_public_reviews": true,
+      "synthetic_reviews": 0,
+      "acquired_at_utc": "2026-10-23T01:56:19.598992+00:00",
+      "source_page": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/index.html",
+      "original_source_page": "https://cseweb.ucsd.edu/~jmcauley/datasets/amazon_v2/index.html",
+      "citation": {
+        "authors": [
+          "Jianmo Ni",
+          "Jiacheng Li",
+          "Julian McAuley"
+        ],
+        "year": 2019,
+        "title": "Justifying Recommendations using Distantly-Labeled Reviews and Fine-Grained Aspects",
+        "venue": "EMNLP-IJCNLP",
+        "url": "https://aclanthology.org/D19-1018/",
+        "doi": "10.18653/v1/D19-1018"
+      },
+      "reviews_source": {
+        "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFilesSmall/Electronics_5.json.gz",
+        "etag": "\"4a9d24db-62be0875e92b5\"",
+        "last_modified": "Fri, 17 Jan 2025 05:53:24 GMT",
+        "source_content_length": 1251812571,
+        "cached_bytes": 25165824,
+        "last_downloaded_at_utc": "2026-10-23T01:56:07.568334+00:00"
+      },
+      "metadata_source": {
+        "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Electronics.json.gz",
+        "etag": "\"47b5d8bf-62be31dc7e642\"",
+        "last_modified": "Fri, 17 Jan 2025 08:58:37 GMT",
+        "source_content_length": 1203099839,
+        "cached_bytes": 20971520,
+        "last_downloaded_at_utc": "2026-10-23T01:56:12.672163+00:00"
+      },
+      "source_rows_seen": 119624,
+      "exclusions": {
+        "duplicate_product_and_normalized_redacted_text": 244,
+        "duplicate_normalized_redacted_text_across_asins": 18847,
+        "empty_after_normalization": 19,
+        "empty_or_non_string_reviewText": 14
+      },
+      "deduplication": "Global text uniqueness: email/phone-redacted text casefolded, non-word runs collapsed to one space, stripped. Keep the first source occurrence of each resulting text across all ASINs. No fuzzy matching. This also removes independently written identical short reviews.",
+      "globally_unique_normalized_texts": 100500,
+      "rows_with_email_or_phone_redaction": 120,
+      "distinct_products": 2448,
+      "distinct_source_reviewers": 81795,
+      "rating_counts": {
+        "1": 6014,
+        "2": 4088,
+        "3": 7356,
+        "4": 18055,
+        "5": 64987
+      },
+      "earliest_review_at_utc": "1999-06-13T00:00:00+00:00",
+      "latest_review_at_utc": "2018-05-11T00:00:00+00:00",
+      "product_review_density": {
+        "minimum": 1,
+        "maximum": 3783,
+        "mean": 41.05392156862745,
+        "products_with_at_least_5_retained_reviews": 1721,
+        "products_with_at_least_20_retained_reviews": 750
+      },
+      "metadata": {
+        "source_rows_seen": 14039,
+        "invalid_json_rows": 0,
+        "stop_reason": "all_selected_asins_matched",
+        "matched_products": 2448,
+        "missing_products": [],
+        "products_with_source_title": 2448,
+        "products_with_source_brand": 2445,
+        "reviews_with_source_title": 100500,
+        "reviews_with_source_brand": 100463,
+        "review_title_coverage": 1.0,
+        "review_brand_coverage": 0.9996318407960199
+      },
+      "transformations": [
+        "Review text is original reviewText, stripped and email/phone patterns redacted.",
+        "Product titles and brand fields are HTML-unescaped publisher metadata; absent title falls back to ASIN and absent brand is explicitly unavailable.",
+        "Reviewer identifiers are deterministically SHA-256 pseudonymized; reviewerName is omitted from normalized records.",
+        "Dates are converted from the original unixReviewTime into UTC ISO timestamps.",
+        "No sales totals, revenue impact, complaint priorities, manufacturer identity, or other unsupported labels are fabricated."
+      ],
+      "selection": "Deterministic earliest eligible source-file rows, stopping at target. Product-ordered convenience prefix; not random and not population-representative.",
+      "limitations": [
+        "Historical reviews, not live enterprise data or current defect incidence.",
+        "Electronics taxonomy includes accessories and some non-electronic/catalog anomalies; not a laptop-only sample.",
+        "5-core density applies to the full publisher corpus; this filtered prefix does not inherit that guarantee.",
+        "Review star ratings are observed overall ratings, not gold aspect sentiment or business-priority labels.",
+        "Publisher brand fields are noisy catalog strings, not verified manufacturer identities.",
+        "Global text deduplication removes both copied variant reviews and independently written identical short reviews, changes product density, and is order-dependent.",
+        "The final product may be truncated when the target row count is reached.",
+        "Raw local research files preserve public source content and may contain identifiers; normalized application records omit reviewer names and redact email/phone patterns."
+      ],
+      "rights": {
+        "explicit_dataset_license_found": false,
+        "note": "The publisher makes this research dataset accessible and requests citation. No blanket permissive license for the underlying Amazon reviews or product metadata was verified. Public access and paper licensing do not imply unrestricted redistribution or commercial reuse. Keep this as local academic research data and review applicable source rights before redistribution."
+      },
+      "files": {
+        "normalized_reviews.jsonl": {
+          "bytes": 109970694,
+          "sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199"
+        },
+        "raw_reviews.jsonl": {
+          "bytes": 66346888,
+          "sha256": "51d784d86163ca7109003d6e0efc5da969e1ff3d897f8b2c42c8196718a336a0"
+        },
+        "review_index.jsonl": {
+          "bytes": 16388780,
+          "sha256": "464cd3796e84cff734507ad9554c5d23fc6d5858dc789538c6f64859913af589"
+        },
+        "products.jsonl": {
+          "bytes": 1020720,
+          "sha256": "03599d86e9119c8ac7a82b4189b8526fdc3e5a2701542d550bc5a96694545ab0"
+        },
+        "raw_metadata.jsonl": {
+          "bytes": 63623890,
+          "sha256": "058b5762df49d36a3e1aa81b844c1f16ec27867f88288bdf313e5a98a1f01af1"
+        },
+        "reviews_source.gz.part": {
+          "bytes": 25165824,
+          "sha256": "8bf96f9c64d1bbd4661c121700f59bdcb226476a49cc245b6dbc02380497c34d"
+        },
+        "metadata_source.gz.part": {
+          "bytes": 20971520,
+          "sha256": "c20fe8e6ab8fb33999998b6278e839ff3970aa621c0bfcebe0d489000a7789c9"
+        }
+      },
+      "cache_note": "The .gz.part files are exact contiguous byte prefixes downloaded with HTTP Range, not complete gzip files. The source total lengths refer to full remote files, not downloaded bytes.",
+      "acquisition_seconds": 25.087,
+      "validation": {
+        "normalized_rows": 100500,
+        "unique_record_ids": 100500,
+        "globally_unique_normalized_texts": 100500,
+        "application_validation_errors": 0,
+        "rows_changed_by_application_redaction": 0,
+        "method": "All normalized records passed app.server.validate_records in batches of 1,000; independent global ID and text uniqueness checks."
+      },
+      "cached_source_bytes_at_run_start": {
+        "reviews_source.gz.part": 20971520,
+        "metadata_source.gz.part": 16777216
+      },
+      "acquisition_timing_note": "Final globally deduplicated pass reused 36 MiB of source cache from the preceding within-ASIN-deduplicated acquisition. This is not a cold-download benchmark."
+    }
+  },
+  "summary": {
+    "input_records": 100500,
+    "accepted_records": 100500,
+    "unique_records": 100500,
+    "duplicates_removed": 0,
+    "rejected_records": 0,
+    "complaint_records": 44512,
+    "invalid_dates": 0,
+    "general_fallback_records": 39934,
+    "model_inference_aspects": 251387,
+    "aspect_model_inferences": 211453,
+    "review_model_inferences": 39934,
+    "issue_count": 13431,
+    "product_count": 2448,
+    "critical_issues": 23,
+    "high_priority_issues": 541,
+    "date_range": {
+      "start": "1999-06-13T00:00:00+00:00",
+      "end": "2018-05-11T00:00:00+00:00"
+    },
+    "source_counts": {
+      "Amazon Reviews 2018 / Electronics 5-core": 100500
+    },
+    "sentiment_decision_counts": {
+      "electronics_review_tfidf": 35316,
+      "tfidf_logistic_regression": 199066,
+      "explicit_negation_guard": 6365,
+      "explicit_failure_guard": 7687,
+      "explicit_positive_guard": 2933,
+      "safety_rule": 20
+    }
+  },
+  "pipeline": {
+    "weights": {
+      "severity": 0.3,
+      "frequency": 0.25,
+      "trend": 0.1,
+      "negative_sentiment": 0.1,
+      "evidence_completeness": 0.15,
+      "customer_reach": 0.1
+    },
+    "trend_window_days": 14,
+    "engine_version": "2.0.0",
+    "sentiment_backend": "hybrid_tfidf",
+    "sentiment_method": "Aspect TF-IDF logistic model + electronics whole-review TF-IDF logistic model, with explicit incident, failure and negation guards",
+    "aspect_method": "Electronics taxonomy spans, clause segmentation, explicit pronoun continuation and general-experience fallback",
+    "model_metadata": {
+      "name": "TF-IDF + logistic regression",
+      "artifact": "artifacts/model_sentiment.joblib",
+      "sha256": "9ca53d7a88be954d86f1b1d6911bf8009ef4dc0fb4691074af0466238f1e9adf",
+      "training_source": "SemEval 2014 laptop training split; one exact train/test overlap removed",
+      "training_examples": 2312,
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "feature_schema": "target-term + 8-token left/right context; word unigrams/bigrams",
+      "deployment_spans": "Automatically detected electronics taxonomy spans; no gold labels required",
+      "heldout_gold_aspect_macro_f1": 0.6050362498070828,
+      "evaluation_boundary": "Gold-aspect benchmark accuracy is not end-to-end deployed extraction accuracy. Electronics outside the laptop domain represent domain shift.",
+      "probability_status": "Uncalibrated class probabilities; not allegation truth or business loss."
+    },
+    "review_model_metadata": {
+      "name": "Word TF-IDF unigrams/bigrams + SGD logistic classifier (log_loss)",
+      "artifact": "artifacts/model_review_sentiment.joblib",
+      "sha256": "9d6d1924983a5d721d30ea2be2a725fcbc7b3bac157327433d31073d08bafd9c",
+      "training_source": "Amazon Reviews 2018 Electronics; fixed ASIN-group training partition",
+      "training_examples": 78049,
+      "test_examples": 22451,
+      "training_products": 1958,
+      "test_products": 490,
+      "label_mapping": "1–2 stars → negative; 3 stars → neutral; 4–5 stars → positive. These are weak proxy labels, not independent aspect annotations.",
+      "source_sha256": "52b19d06ac487d290bf22b7464249b0cc55cf06f4a8f7649a0a3b315292c0199",
+      "heldout_weak_label_macro_f1": 0.6468519207860447,
+      "heldout_weak_label_accuracy": 0.8736359182219054,
+      "deployment_scope": "General-experience whole-review fallback only; no replacement of aspect polarity model.",
+      "evaluation_boundary": "Held-out metrics measure agreement with weak star-derived overall-review labels on unseen ASINs. They do not measure gold aspect extraction, business-priority accuracy, causal truth, or all100500reviews as an independent test set. Neutral is a three-star proxy, not necessarily linguistically neutral.",
+      "probability_status": "Uncalibrated class probabilities; not defect probability."
+    },
+    "batch_size": 1024,
+    "include_records": false,
+    "evidence_limit": null,
+    "priority_method": "Policy-weighted additive heuristic plus disclosed safety floor"
+  },
+  "import_seconds": 5.683,
+  "analysis_and_save_seconds": 136.527,
+  "total_seconds": 142.21,
+  "evidence_rows_persisted": 137331,
+  "dashboard_bytes": 210894,
+  "job": {
+    "id": "32e49559c3624080bfccd0f2ca25467c",
+    "dataset_id": "amazon-100k",
+    "status": "complete",
+    "started_at": "2026-10-23T02:21:05+00:00",
+    "stage": "Analysis complete",
+    "processed": 100500,
+    "total": 100500,
+    "config": null,
+    "owner_pid": 72964,
+    "completed_at": "2026-10-23T02:23:22+00:00",
+    "seconds": 136.4262
+  },
+  "reanalysis": false,
+  "peak_process_rss_mib": 1016.66,
+  "runtime": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "engine_file_sha256": "c7f6530bc7f6d076cf2965044599647fa94a0c72f93fec573b6a6d4b28731e87"
+  },
+  "environment": "Local Mac; source review text is real public research data. Historical observations, not live store monitoring."
+}

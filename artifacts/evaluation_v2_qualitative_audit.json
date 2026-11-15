@@ -1,0 +1,216 @@
+{
+  "selection": "Top25 critical/high issue-queue entries in the persisted pre-final-fix run; a diagnostic qualitative review, not a statistically representative labelled benchmark.",
+  "fixes": [
+    "Predicate-aware comma separation prevents cross-aspect polarity contamination.",
+    "Standalone unplugged removed from battery taxonomy.",
+    "Simple unnegated positive copula statements receive a disclosed positive guard.",
+    "Safety escalation targets the component named by the incident phrase; ambiguous multi-aspect incidents use a generic safety issue."
+  ],
+  "unchanged_limits": [
+    "Learned polarity can misclassify positive/neutral excerpts.",
+    "A review can refer to old/alternative products or misuse. Product attribution requires verification.",
+    "Business priority weights are policy settings, not learned expert labels."
+  ],
+  "entries": [
+    {
+      "selection_rank": 1,
+      "issue_id": "B00006B9W1:audio",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-36dea63861a98d47f2655f45dc8dda43",
+      "excerpt": "speakers were DOA  and  when i ran a line from my stereo to the Aux input it SPARKED like a power pole blowing up in a tornado  and  burned out my stereo's input permanently",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 2,
+      "issue_id": "B00004SB92:connectivity",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-fa447a515460ca3287c16fd3dcb7df05",
+      "excerpt": "set up  and  running in under 10 minutes, including installing 2 network cards / The computers on my home network consist of Redhat Linux  and  Microsoft Windows 2000 pro driven machines though at times we've had XP Pro Machines,  and  windows ME machines / we had been downloading at 1500k  and  uploading at 256k  and  sharing mp3s over the network with each other at 100 mbps for a couple of hours  and  by the time we noticed that the magazine had been left on the router it was so hot that it nearly burned my hand to touch it",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 3,
+      "issue_id": "B00004Z8BC:battery",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-3cd0d6792924cb161635abbcf9edf846",
+      "excerpt": "Battery was received in short order - replaced old battery in about 45 minutes - old battery had swelled from being bad for over a week until replacement arrived / Required partially disassembling smart UPS to dislodge old battery  and  reassembling before sliding in new battery",
+      "finding": "Review discusses an old, generic, alternative or externally damaged item. Attribution to the listed product is uncertain and requires human review; no new attribution model is claimed."
+    },
+    {
+      "selection_rank": 4,
+      "issue_id": "B00006HZ0L:battery",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-e044ce5717d8e1d6a643111f83a8b862",
+      "excerpt": "As for battery life, the batteries that come with it (with anything for that matter) are cheap  and  won't last long per-session or in the long run / the batteries STILL work / I've noticed it) that sometimes batteries may not charge or fully charge / Some battery types don't have an \"extended\" enough positive tip therefore it will not make good contact with the + terminals in the mouse / This will eliminate that problem / UPDATE: I MUST add, that about a year ago (yes, it's still going strong) I put some Expocell 2600mAh batteries in it that turned out to be SERIOUSLY defective / When I finally got around to checking the mouse, I was shocked at what I saw in the battery compartment: The batteries \"exploded\" / the heat was so incredible that they melted the mouse's battery compartment, burned my fingers when I touched the batteries",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 5,
+      "issue_id": "B00005JAD8:battery",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-91d62e55962af2fe7e375f0446ea532f",
+      "excerpt": "I bought this battery after 3 of the cheaper (generic) batteries ran down after only a few pictures, one of those batteries swelled up / I'll not buy another generic battery for anything",
+      "finding": "Review discusses an old, generic, alternative or externally damaged item. Attribution to the listed product is uncertain and requires human review; no new attribution model is claimed."
+    },
+    {
+      "selection_rank": 6,
+      "issue_id": "B0000668YX:build_quality",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-b3d3da1f6e52110c41103538d0416d2f",
+      "excerpt": "Luckily I smelled the melted plastic before it ignited",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 7,
+      "issue_id": "B00005JAD8:camera",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-91d62e55962af2fe7e375f0446ea532f",
+      "excerpt": "I bought this battery after 3 of the cheaper (generic) batteries ran down after only a few pictures, one of those batteries swelled up",
+      "finding": "Review discusses an old, generic, alternative or externally damaged item. Attribution to the listed product is uncertain and requires human review; no new attribution model is claimed. Fixed deterministic propagation of a battery incident into camera safety priority."
+    },
+    {
+      "selection_rank": 8,
+      "issue_id": "B000062VUQ:battery",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-6ad89abea1b33c00048a46e09cb0ed42",
+      "excerpt": "I unplugged it for about 12 hours  and  let it cool down since the back of the sub was nearly burning my hand off / It worked the next day  and  sounded fine, I'm assuming I just blew a fuse",
+      "finding": "Fixed deterministic aspect bug: standalone unplugged no longer creates a battery aspect for a speaker review."
+    },
+    {
+      "selection_rank": 9,
+      "issue_id": "B00006HZ0L:thermal",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-e044ce5717d8e1d6a643111f83a8b862",
+      "excerpt": "the heat was so incredible that they melted the mouse's battery compartment, burned my fingers when I touched the batteries / HOURS LATER, one of the batteries was STILL too hot to touch  and  melted the table it was on",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 10,
+      "issue_id": "B0000510R4:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-9d51f38ab701ffa2d1aced631b4d3be8",
+      "excerpt": "getting out of bed one morning  and  it literally caught on fire",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 11,
+      "issue_id": "106171327X:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-ab8faf92a30e109afb8d0bdc5a34dc17",
+      "excerpt": "was awesome untill it caught on fire",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 12,
+      "issue_id": "B00000J3GR:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-f168727baf1224875d4b78f5702e91f5",
+      "excerpt": "One day it started to spark  and  smoke up so I through it out",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 13,
+      "issue_id": "B00004SYO5:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-16ec1b7335136e036dea7a5f18cae9c2",
+      "excerpt": "Went to the wiring closet  and  found the DGS-1024D hot to the touch, all lights lit up  and  a thin veil of smoke coming from it",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 14,
+      "issue_id": "B00005A9AV:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-4df547f1e10363b4ef4abbd2ca64af9b",
+      "excerpt": "It worked for a few months before one day it started to smoke",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 15,
+      "issue_id": "B00005ATMK:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-09d77378d7a7c5c9cfa1854504e8123e",
+      "excerpt": "BURNED our HANDS & EYES",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 16,
+      "issue_id": "B00005LLY4:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-2284c3e07eda8a07c8a68df7ed6832de",
+      "excerpt": "I was appalled when I saw that it started to smoke within a second of being plugged in",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 17,
+      "issue_id": "B00005N5WX:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-75fc18e8bd2584bbd628c5115c0a1f14",
+      "excerpt": "Used for about 10 times in 6 months before it smoked",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 18,
+      "issue_id": "B00005RFD3:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-c0df074f001d77c268d3a25b3723116f",
+      "excerpt": "they still WORK PERFECTLY even with melted cable sheaths :D",
+      "finding": "Review discusses an old, generic, alternative or externally damaged item. Attribution to the listed product is uncertain and requires human review; no new attribution model is claimed."
+    },
+    {
+      "selection_rank": 19,
+      "issue_id": "B00006343O:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-6560db889e8868de3976c691f3ae896b",
+      "excerpt": "This item was only plugged in for about 3 minutes with only my TV connected before it started smoking / It also caused my TV to stop working for awhile after I took it out",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 20,
+      "issue_id": "B0000668YX:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-004b240a2b635d496de6a792a256cab2",
+      "excerpt": "* \"The first time I traveled internationally I  lugged it in  and  it popped  and  smoke came out of it",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 21,
+      "issue_id": "B000068CNM:safety",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-feb7f860984d57fd6213b5602aa5e531",
+      "excerpt": "I had one of these surge master units that when I hooked up my generator to it, it started to smoke",
+      "finding": "Physical-incident wording is visible; actual event and reviewed-product attribution remain unverified."
+    },
+    {
+      "selection_rank": 22,
+      "issue_id": "B000056B2L:display",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-1e68b7adce788f7e9a6e9b739fcaa24c",
+      "excerpt": "Had this monitor 2 weeks now  and  will probably never go back to a crt type / I really gave this monitor a work out the first week I had it to make sure it was what I wanted thinking I could always return it if I didn't like it",
+      "finding": "Possible learned polarity error: excerpt contains positive or neutral commentary. This is a known model-quality limitation, not ground truth; raw model prediction and probabilities remain exposed."
+    },
+    {
+      "selection_rank": 23,
+      "issue_id": "B00006D2L7:keyboard",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-28d64aef30b5fa977b02ab3ace74e7ff",
+      "excerpt": "when I hit the music key, Jukebox popped up with my last play list / The volume  and  play keys worked without a hitch / Neither were disrupted by this system, or had an effect on the performance of the mouse/keyboard / For instance, the \"B\" key says BOLD, the \"C\" key says COPY  and  so on / liked the programmable thumb keys that I used for Forward/Back / Unfortunately, the wireless keyboard/mouse combo comes with only a 30 day warranty",
+      "finding": "Possible learned polarity error: excerpt contains positive or neutral commentary. This is a known model-quality limitation, not ground truth; raw model prediction and probabilities remain exposed."
+    },
+    {
+      "selection_rank": 24,
+      "issue_id": "B00004U0CQ:camera",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-75f00da0b341db1963e0eed4e5c3d1c0",
+      "excerpt": "you rarely would want one, the pictures are much nicer than the flat \"flash face\" you get from most inexpensive cameras",
+      "finding": "Possible learned polarity error: excerpt contains positive or neutral commentary. This is a known model-quality limitation, not ground truth; raw model prediction and probabilities remain exposed."
+    },
+    {
+      "selection_rank": 25,
+      "issue_id": "B00005219F:battery",
+      "tier_before_final_fixes": "critical",
+      "record_id": "amz18-25f3fc845e4c8c426f79296ca0f446c3",
+      "excerpt": "the included battery dead",
+      "finding": "Explicit dead-battery failure; critical tier follows disclosed numerical policy threshold rather than a physical hazard assertion."
+    }
+  ]
+}
