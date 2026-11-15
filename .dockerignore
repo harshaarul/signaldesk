@@ -5,3 +5,5 @@ artifacts/training_runs
 data/*.sqlite3*
 data/backups
 *.zip
+
+.signaldesk

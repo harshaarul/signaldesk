@@ -28,3 +28,5 @@ scripts/build_report.py
 scripts/export_speaker_notes.py
 scripts/patch_pptx_equation.py
 scripts/prepare_deliverable_results.py
+
+.signaldesk/

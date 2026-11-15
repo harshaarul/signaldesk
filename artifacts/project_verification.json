@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-23T02:27:25.300096+00:00",
+  "verified_at_utc": "2026-11-15T11:22:06.100085+00:00",
   "test_suite": {
     "command": ".venv/bin/python -m pytest tests -q",
-    "passed": 106,
-    "seconds": 6.78
+    "passed": 112,
+    "seconds": 13.02
   },
   "real_application": {
     "source_review_rows_verified": 100500,
@@ -29,7 +29,8 @@
     "artifacts/real_corpus_benchmark.json",
     "artifacts/metrics_v2_real_corpus.json",
     "artifacts/metrics_review_sentiment.json",
-    "artifacts/portable_startup_verification.json"
+    "artifacts/portable_startup_verification.json",
+    "artifacts/launcher_verification.json"
   ],
   "scope": "Tests and actual local corpus verification. No claim of end-to-end NLP accuracy, concurrent user load capacity or production availability.",
   "portable_startup": {
@@ -49,5 +50,12 @@
     "workflow_and_audit_persistence_on_fictional_fixture": "passed",
     "console_errors": 0,
     "browser_file_picker": "Not automated: Chrome extension file URL access is disabled. Import request, atomicity and source rows are covered by backend tests."
+  },
+  "launcher_verification": {
+    "status": "passed",
+    "fresh_unsupported_default_python": true,
+    "private_python_downloaded": "3.12.15",
+    "dependency_repair_and_readiness_callback": "passed",
+    "models_unchanged": true
   }
 }

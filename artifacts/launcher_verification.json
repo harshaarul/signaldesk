@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scenario": "Disposable project with spaces in its path; no venv or uv; unsupported default Python shim; real official downloads and pinned package installation. Browser opener callback verifies HTTP health before recording its URL.",
+  "python": "3.12.15",
+  "elapsed_seconds": 179.43,
+  "checks": {
+    "unsupported_default_python_bootstrapped": true,
+    "private_python_312_installed": true,
+    "compressed_data_restored": true,
+    "broken_dependency_repaired_from_cache": true,
+    "browser_opened_only_after_http_ready": true,
+    "requested_port_used": true,
+    "second_click_reuses_running_server": true,
+    "closing_launcher_stops_its_server": true,
+    "models_not_retrained": true
+  },
+  "launcher_sha256": "8dbb85ce44eed11b31455b81bbbe021b35674bc7b34d7b210ca8a018f31cbd22"
+}

@@ -32,19 +32,15 @@ A manager has hundreds of reviews describing battery problems, delivery complain
 
 **Use the complete ZIP for the easiest setup.** Download `SignalDesk_Complete.zip` from the [latest release](https://github.com/harshaarul/signaldesk/releases/latest), then extract it. It includes the review dataset and trained models. Do not run inside the ZIP preview.
 
-On macOS with **Python 3.9–3.12**, open Terminal in the extracted `SignalDesk` folder:
+On macOS, **double-click `Open_SignalDesk.command`** in the extracted folder. It checks the project, finds a compatible Python, downloads a private Python 3.12 if needed, creates the application environment, installs the pinned packages, verifies the data and both models, and opens the browser when the server is ready. No Homebrew, administrator password or separate Python setup is needed. First setup needs internet; later launches reuse the installed software.
 
-```sh
-chmod +x Setup_Project.command Start_Project.command run.sh
-./Setup_Project.command
-./Start_Project.command
-```
+If you already downloaded an older copy, get `SignalDesk_Launcher_Update.zip` from the same release. Extract it beside the existing `SignalDesk` folder and double-click its `Open_SignalDesk.command`, or copy that file into the existing project folder.
 
-Open **http://127.0.0.1:8765**. Keep the Terminal window open; stop the application with **Control+C**. Setup downloads the pinned Python packages once. Later launches only need `Start_Project.command`. No API key is needed for local operation.
+Keep the Terminal window open while using the application. Stop with **Control+C**. `Setup_Project.command` and `Start_Project.command` now use the same automatic launcher, so the older shortcuts remain usable. Command-line users can run `./run.sh`; it performs the same checks without opening a browser.
 
-The first launch imports the bundled reviews into a local database and analyzes them. Later launches reopen the saved workspace. Wait for the dataset to show Ready. A recorded local import-and-analysis run took 142 seconds; laptop performance varies.
+The first app launch imports the bundled reviews into a local database and analyzes them. Later launches reopen the saved workspace. Initial analysis may continue after the browser opens; wait for the dataset to show Ready. It applies the existing models and does not retrain them.
 
-On Linux, create `.venv` with a supported Python, install `requirements.txt` and run `./run.sh`. Native Windows is not supported by the current Unix file-lock implementation; use Windows Subsystem for Linux (WSL). Do not transfer a virtual environment between operating systems.
+On Linux, run `bash Open_SignalDesk.command`; a browser opens through `xdg-open` if available. Native Windows is not supported by the Unix file-lock implementation; use Windows Subsystem for Linux (WSL). Do not transfer a virtual environment between operating systems.
 
 <details>
 <summary><strong>Prefer a Git clone?</strong></summary>
@@ -52,15 +48,13 @@ On Linux, create `.venv` with a supported Python, install `requirements.txt` and
 ```sh
 git clone https://github.com/harshaarul/signaldesk.git
 cd signaldesk
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+bash Open_SignalDesk.command --setup-only
 ```
 
-The repository includes a compressed copy of the normalized corpus for deployment. Extract it before the first local start:
+The launcher automatically extracts and checksum-verifies the compressed corpus included in a Git clone. Start it with:
 
 ```sh
-.venv/bin/python -c "import gzip,shutil; from pathlib import Path; p=Path('data/public/amazon_100k'); shutil.copyfileobj(gzip.open(p/'normalized_reviews.jsonl.gz','rb'),(p/'normalized_reviews.jsonl').open('wb'))"
-./run.sh
+bash Open_SignalDesk.command
 ```
 
 The complete ZIP already contains the extracted file. Dataset provenance and upstream terms remain in `data/public/amazon_100k/`.
@@ -206,7 +200,7 @@ The full laptop application and trained models remain the reference version. The
 .venv/bin/python -m pytest tests -q
 ```
 
-The current regression run passed 106 tests. Performance figures describe one local process, not concurrent enterprise capacity.
+The current regression run passed 112 tests, including launcher regressions. The separate fresh-machine verification downloads a private runtime and exercises dependency repair, data restoration and readiness before the browser-opening callback. Performance figures describe one local process, not concurrent enterprise capacity.
 
 ## Current limits
 

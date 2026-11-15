@@ -8,34 +8,27 @@ The corpus contains 100,500 historical public reviews across 2,448 products. Sou
 
 ## 2. First-time setup on macOS
 
-1. Extract `SignalDesk_Complete.zip` to a normal writable folder, such as Documents. Open the extracted `SignalDesk` folder. Keep its files together.
-2. Install Python 3.9–3.12 if you do not have a supported interpreter. Python 3.11 or 3.12 is suitable. The pinned packages do not support Python 3.13 or later.
-3. In Terminal, type `cd `, drag the extracted SignalDesk folder onto the Terminal window, and press Return. The space after `cd` matters.
-4. Run the following commands in that folder:
+1. Extract `SignalDesk_Complete.zip` into a writable folder, such as Downloads or Documents. Open the extracted `SignalDesk` folder. Keep its contents together.
+2. Double-click **Open_SignalDesk.command**.
+3. Leave the Terminal window open. The launcher checks the folder, downloads a private supported Python if needed, creates its own environment, installs the required packages and checks the model/data files. It opens the browser once the application is ready.
 
-```sh
-chmod +x Setup_Project.command Start_Project.command run.sh
-./Setup_Project.command
-./Start_Project.command
-```
+The first setup needs internet. You do not need to install Python, Homebrew, a database server or a paid AI service yourself. The app uses Python 3.9-3.12; if the Mac's default Python is newer or older, the launcher downloads a private Python 3.12 inside `.signaldesk/runtime/`. It leaves the Mac's existing Python and shell profiles unchanged. Runtime downloads use Astral's official uv installer and Python distributions; package versions are pinned in `requirements.txt`.
 
-Setup creates a `.venv` environment and downloads the pinned Python packages. Internet access is needed for setup. No paid API, API key, or database account is needed. If `python3` selects an unsupported version, create the environment with your supported interpreter first (for example `python3.12 -m venv .venv`), then run `.venv/bin/python -m pip install -r requirements.txt` and start the project.
+If you already have the older project, extract `SignalDesk_Launcher_Update.zip` beside the existing `SignalDesk` folder and double-click its launcher. It searches the current folder and neighboring `SignalDesk` folder. You can also copy `Open_SignalDesk.command` into the existing project folder. Keep your existing `data/signaldesk.sqlite3` so saved work is retained.
 
-The browser opens at **http://127.0.0.1:8765**. Keep the server Terminal window open. If the browser has not opened automatically, enter that address manually. The service is accessible on this computer only.
+The launcher automatically extracts the compressed public review file when needed and verifies its checksum. Missing or corrupted project code/models are reported as an incomplete download; extract the complete project ZIP again rather than substituting different model files. Existing imported feedback and saved investigation decisions are not deleted by setup.
 
-On first launch, the app imports the included corpus and runs analysis in the background. Keep it open until the dataset is ready; progress appears in the interface. Subsequent launches use the saved database. The original local run recorded about 142 seconds for import, analysis and saving; another computer can take longer.
+Initial review analysis can continue after the browser opens. Wait for the workspace to show Ready. This is processing with existing models, not training.
 
 ## 3. Start and stop after setup
 
-Double-click `Start_Project.command` on macOS, or open Terminal in the project folder and run:
+Double-click **Open_SignalDesk.command** each time. It reuses the installed environment and repairs missing packages when necessary. If this project is already running, it opens the existing server. If the usual port is occupied by another application, it chooses another port automatically and opens the correct address.
 
-```sh
-./run.sh
-```
+Keep the Terminal window open while working. Stop with **Control+C** in that window. Closing the browser alone does not stop the server. No training is required.
 
-Open http://127.0.0.1:8765. Stop the server with **Control+C** in its Terminal window. Closing the browser alone does not stop the server. Setup and model training are not needed on every start.
+The older `Setup_Project.command` performs automatic setup only; `Start_Project.command` performs automatic setup and launch. Both now call the same launcher. Terminal users can use `./run.sh` to set up and run without opening a browser, or `./run.sh --port 8766` for a specific port. Setup/server logs are saved in `.signaldesk/logs/`.
 
-For Linux, use Python 3.9–3.12 to create `.venv`, install `requirements.txt`, then run `./run.sh` and open the URL manually. The `.command` browser launcher is specific to macOS. Native Windows is not supported by the current process-lock implementation; use a Linux environment such as WSL with a Linux Python environment. Do not copy a macOS `.venv` to another machine.
+On Linux, run `bash Open_SignalDesk.command` and use `xdg-open` or the printed browser address. Native Windows is not supported by the current file-lock implementation; use Windows Subsystem for Linux (WSL). Do not copy `.venv` or `.signaldesk` from another operating system.
 
 ## 4. Use the application
 
@@ -95,11 +88,11 @@ The normalized corpus is intentionally ignored by Git: it is about 105 MiB and r
 
 | Symptom | Action |
 |---|---|
-| “Permission denied” for a launcher | Run the `chmod +x` command in section 2, then launch from Terminal. |
-| macOS prevents opening a downloaded launcher | Use Terminal in the extracted folder and run `sh Setup_Project.command`, then `sh Start_Project.command`. Keep the project from a trusted source. |
-| Model packages missing | Run setup once using a supported Python version. Check that `.venv/bin/python` exists in this extracted folder. |
-| Python 3.13+ / package installation fails | Create `.venv` with Python 3.11 or 3.12 and install `requirements.txt`. |
-| Address already in use | An existing server may be running. Otherwise use `./run.sh --port 8766` and open http://127.0.0.1:8766. |
+| “Permission denied” for a launcher | In Terminal in the project folder, run `bash Open_SignalDesk.command`. |
+| macOS prevents opening a downloaded launcher | Use Terminal in the extracted folder and run `bash Open_SignalDesk.command`. Keep the project from a trusted source. |
+| Model packages missing | Run Open_SignalDesk.command; it installs or repairs the pinned packages automatically. |
+| Python 3.13+ / package installation fails | Use the new automatic launcher. It downloads a supported private Python instead of using an incompatible default. |
+| Address already in use | The new launcher reuses a healthy SignalDesk server or chooses another free port. |
 | Browser cannot connect | Check that the server Terminal is still running and use its actual port. Start the server before refreshing. |
 | Only supplemental datasets appear | Check that `data/public/amazon_100k/normalized_reviews.jsonl` and `provenance.json` were extracted; Git alone omits the large corpus. Restart after restoring them. |
 | Analysis still running | Inspect progress and the server Terminal. Leave the process running. Interrupted jobs can be retried on the next normal startup. |

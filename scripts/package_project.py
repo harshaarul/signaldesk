@@ -8,7 +8,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'deliverables/SignalDesk_Complete.zip'
 RETIRED={'README_DELIVERABLES.md','build_report.py','export_speaker_notes.py','patch_pptx_equation.py','prepare_deliverable_results.py'}
-ROOT_FILES=('README.md','USER_MANUAL.md','USER_MANUAL.html','DEPLOYMENT.md','run.sh','Train_Project.command','Start_Project.command','Setup_Project.command','requirements.txt','.gitignore','.gitattributes','Dockerfile','.dockerignore','render.yaml')
+ROOT_FILES=('README.md','USER_MANUAL.md','USER_MANUAL.html','DEPLOYMENT.md','run.sh','Open_SignalDesk.command','Train_Project.command','Start_Project.command','Setup_Project.command','requirements.txt','.gitignore','.gitattributes','Dockerfile','.dockerignore','render.yaml')
 
 def include(p):
     r=p.relative_to(ROOT)
