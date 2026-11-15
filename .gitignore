@@ -15,3 +15,16 @@ artifacts/*render*
 deliverables/*.zip
 .DS_Store
 
+
+artifacts/training_runs/
+artifacts/build/
+artifacts/screenshots/
+artifacts/docx-v2-*/
+artifacts/bundle_verification.json
+artifacts/github-files.txt
+deliverables/Review_II*
+scripts/README_DELIVERABLES.md
+scripts/build_report.py
+scripts/export_speaker_notes.py
+scripts/patch_pptx_equation.py
+scripts/prepare_deliverable_results.py

@@ -1,3 +1,9 @@
+# Safe candidate training
+
+For normal use, run `./Train_Project.command --check` and optionally `./Train_Project.command`. This creates separate candidate models and a before/after report without replacing the active models. A repeated same-data run is for reproducibility and is not expected to improve metrics. No training is required for startup or deployment.
+
+# Legacy full evaluation (overwrites active artifacts)
+
 # Reproduce the evaluation
 
 The deployed v2 analysis engine uses two locally trained TF-IDF models through scikit-learn. The HTTP server itself uses Python's standard library. The application runtime dependencies are pinned in the root `requirements.txt` and installed by `Setup_Project.command`. The evaluation environment additionally requires the test packages pinned in `scripts/requirements-eval.txt`.

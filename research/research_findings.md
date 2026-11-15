@@ -1,20 +1,20 @@
-# Review II research findings
+# Research findings
 
-Research date: 23 October 2026. Purpose: select an implementable, testable capstone scope. Recommendations below are project design choices and inferences, not claims of novel algorithms or established business outcomes.
+Research date: 23 October 2026. Purpose: select an implementable, testable product scope. Recommendations below are project design choices and inferences, not claims of novel algorithms or established business outcomes.
 
 ## Recommended project scope
 
-Build an **Evidence-Aware Customer Issue Prioritization and Decision Support System** for an enterprise selling laptop products. Reviews and support tickets become product/aspect issue groups; each issue has a transparent priority breakdown, original supporting records, uncertainty indicators, and a manager-controlled action record. Keep the title used in the approved proposal if needed, while labeling the implemented subset precisely.
+Build an **Evidence-Aware Customer Issue Prioritization and Decision Support System** for an enterprise selling laptop products. Reviews and support tickets become product/aspect issue groups; each issue has a transparent priority breakdown, original supporting records, uncertainty indicators, and a manager-controlled action record. The implemented text analysis is distinct from possible multimodal extensions.
 
-For Review II, complete the text pipeline and the enterprise workflow. Represent images, audio, and video as typed evidence attachments unless the implementation actually analyses them. Do not present the aspirational cross-attention architecture in the supplied image as an already-trained model. A user-written transcript is text evidence; it is not a successful speech-recognition evaluation.
+For this application, complete the text pipeline and the enterprise workflow. Represent images, audio, and video as typed evidence attachments unless the implementation actually analyses them. Do not present the aspirational cross-attention architecture in the supplied image as an already-trained model. A user-written transcript is text evidence; it is not a successful speech-recognition evaluation.
 
 Suggested implemented modules: (1) CSV/JSON ingestion and validation; (2) aspect detection and aspect sentiment; (3) duplicate-aware issue grouping; (4) configurable priority scoring; (5) evidence-linked explanation; (6) dashboard, report export, and manager-reviewed action status. Put learned fusion, causal root-cause diagnosis, verified image-defect detection, and fully automated enterprise integrations into remaining work if absent.
 
-## Three research gaps preserved from Review I
+## Three research questions
 
-The attached Review I presentation explicitly identifies the following gaps. Preserve them in Review II. Explainability is a **design requirement**, as the original presentation states, rather than a replacement fourth gap.
+The project investigates the following bounded questions. Explainability is a design requirement across the workflow.
 
-| Review I gap | Review II response | Evidence and claim boundary |
+| Research question | Project response | Evidence and claim boundary |
 |---|---|---|
 | **1. Inconsistent Grounding of Priority Labels** | Publish a reproducible priority rubric, criterion definitions, weights, thresholds, and evidence links. Separate policy-derived labels from independent annotations. | Accessibility Rank uses context-specific usability/accessibility criteria [12]; the 2026 practitioner study reports business value, cost, technical risk and contextual factors [13]. These demonstrate varying rationales; they do not imply all prior work lacks grounding. |
 | **2. Limited Consistency in Prioritization Evaluation** | Use one protocol covering predictive performance, ranking quality, robustness and sensitivity; distinguish NLP metrics from priority metrics. | The task-prioritization SLR reports commonly used classification measures [14]. This motivates adding rank measures and robustness checks; it does not prove no previous paper uses them together. |
@@ -55,7 +55,7 @@ For a learned upgrade, SetFitABSA supplies candidate extraction, candidate filte
 | [BERTopic](https://github.com/MaartenGr/BERTopic) | Topic discovery and representative terms. | MIT code; optional embedding downloads. |
 | [MAspectX](https://github.com/20118/MAspectX) | Closely related author's dataset samples for multimodal complaint analysis. | No explicit repository license observed; not a drop-in enterprise priority system. |
 
-These are references and potential dependencies, not evidence that their code is implemented in this capstone.
+These are references and potential dependencies, not evidence that their code is implemented in this application.
 
 ## Verified references
 

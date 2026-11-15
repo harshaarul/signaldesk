@@ -29,11 +29,8 @@
     "artifacts/real_corpus_benchmark.json",
     "artifacts/metrics_v2_real_corpus.json",
     "artifacts/metrics_review_sentiment.json",
-    "artifacts/portable_startup_verification.json",
-    "artifacts/build/deliverables-qa.json",
-    "artifacts/build/presentation-validation-v6.json"
+    "artifacts/portable_startup_verification.json"
   ],
-  "ui_screenshot": "artifacts/screenshots/dashboard-v2.png",
   "scope": "Tests and actual local corpus verification. No claim of end-to-end NLP accuracy, concurrent user load capacity or production availability.",
   "portable_startup": {
     "status": "passed",

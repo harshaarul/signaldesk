@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "active_models_unchanged": true,
+  "aspect_accuracy_delta": 0.0,
+  "aspect_macro_f1_delta": 0.0,
+  "review_accuracy_delta": 0.0,
+  "review_macro_f1_delta": 0.0,
+  "interpretation": "Exact same-data reproduction; no improvement and no candidate activation."
+}

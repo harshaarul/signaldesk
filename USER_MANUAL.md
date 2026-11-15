@@ -2,13 +2,13 @@
 
 ## 1. What you receive
 
-SignalDesk analyzes customer reviews, groups reported issues by product, explains their priority scores, and keeps a record of investigation decisions. The complete ZIP contains the application, two trained models, the normalized Amazon Electronics review corpus, research results, and Review II presentation/report.
+SignalDesk analyzes customer reviews, groups reported issues by product, explains their priority scores, and keeps a record of investigation decisions. The complete ZIP contains the application, two trained models, the normalized Amazon Electronics review corpus, research results, and a one-page quick guide.
 
 The corpus contains 100,500 historical public reviews across 2,448 products. Source dates are preserved. These are research observations, not a live connection to Amazon or independently verified defects. The application currently analyzes English text.
 
 ## 2. First-time setup on macOS
 
-1. Extract `SignalDesk_Review_II_Complete.zip` to a normal writable folder, such as Documents. Open the extracted `SignalDesk` folder. Keep its files together.
+1. Extract `SignalDesk_Complete.zip` to a normal writable folder, such as Documents. Open the extracted `SignalDesk` folder. Keep its files together.
 2. Install Python 3.9–3.12 if you do not have a supported interpreter. Python 3.11 or 3.12 is suitable. The pinned packages do not support Python 3.13 or later.
 3. In Terminal, type `cd `, drag the extracted SignalDesk folder onto the Terminal window, and press Return. The space after `cd` matters.
 4. Run the following commands in that folder:
@@ -73,14 +73,7 @@ The saved evaluation records describe these completed experiments:
 
 Recorded results and limitations are in `artifacts/metrics_review_sentiment.json`, `artifacts/metrics_v2_real_corpus.json`, `artifacts/real_corpus_benchmark.json` and `engine/EVALUATION_AUDIT.md`. The aspect model can make mistakes on electronics reviews, and neutral whole-review predictions are weak. Review evidence before acting.
 
-**Optional: reproduce review-model training.** Stop the app first, preserve the existing model/results if you need the original experiment, and run these commands from the project folder:
-
-```sh
-.venv/bin/python -m pip install -r scripts/requirements-eval.txt
-.venv/bin/python scripts/train_review_sentiment.py
-```
-
-This uses the included corpus and overwrites the review model, model card, split/prediction exports and corresponding metrics. It does not refresh saved dashboard analysis automatically. Restart the application and request analysis again to use the newly saved model for existing datasets. To reproduce the broader experiments, inspect `scripts/README.md` and `scripts/run_evaluation.sh` before running them; they write experiment outputs.
+**Optional training is for study, not a promised improvement.** A checked same-data run reproduced the current accuracy and macro F1. You do not need to train anything to run or deploy the application. If you want to reproduce the method, run `./Train_Project.command --check` and then `./Train_Project.command`. Candidate models and their comparison report are saved in a new `artifacts/training_runs/` folder; the working models remain unchanged. See the root README for training sizes, limitations and requirements for a valid improvement experiment.
 
 **Optional: reprocess the existing Amazon corpus.** Stop the server, then run:
 
@@ -96,7 +89,7 @@ The portable ZIP includes the normalized review corpus and models, but excludes 
 
 Your running application's database is `data/signaldesk.sqlite3`. For a consistent manual backup, stop the server and copy the database and any companion `-wal` / `-shm` files together to a private backup folder. Retain a copy of the project and its model artifacts too. Do not publish this database to GitHub.
 
-The normalized corpus is intentionally ignored by Git: it is about 105 MiB and retains upstream research-data terms. A GitHub source checkout therefore needs the corpus copied from the complete ZIP into `data/public/amazon_100k/` before first launch for the same 100,500-review workspace. Models belong in `artifacts/`. Alternatively, `scripts/acquire_real_reviews.py` can acquire data from the recorded publisher source when network access and upstream availability permit. A new acquisition is not guaranteed to be byte-identical; check provenance rather than substituting old evaluation results.
+The normalized corpus is intentionally ignored by Git: it is about 105 MiB and retains upstream research-data terms. A GitHub checkout includes a compressed corpus; extract it using the README command, or copy the extracted corpus from the complete ZIP before first launch. Models belong in `artifacts/`. Alternatively, `scripts/acquire_real_reviews.py` can acquire data from the recorded publisher source when network access and upstream availability permit. A new acquisition is not guaranteed to be byte-identical; check provenance rather than substituting old evaluation results.
 
 ## 8. Troubleshooting
 

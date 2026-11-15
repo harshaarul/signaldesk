@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "Local Linux ARM64 Docker verification; not a live Render deployment, cloud memory or concurrent-user test.",
+  "checks": {
+    "anonymous_app_rejected": true,
+    "anonymous_api_rejected": true,
+    "wrong_password_rejected": true,
+    "cross_origin_post_rejected": true,
+    "authenticated_api_works": true,
+    "corpus_imported": true,
+    "configured_origin_accepted": true,
+    "authenticated_import_works": true,
+    "import_persisted_after_restart": true
+  },
+  "image_id": "sha256:7ad9673ae6d6efac8d0eeed748c0c54e0d02cadd45168303470e94407c5286fa"
+}

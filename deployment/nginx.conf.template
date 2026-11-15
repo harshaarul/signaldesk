@@ -1,0 +1,38 @@
+user www-data;
+worker_processes auto;
+pid /tmp/signaldesk-nginx.pid;
+error_log /dev/stderr warn;
+events { worker_connections 256; }
+http {
+  include /etc/nginx/mime.types;
+  access_log off;
+  map $http_origin $origin_allowed {
+    default 0;
+    "" 1;
+    "https://${RENDER_EXTERNAL_HOSTNAME}" 1;
+  }
+  server {
+    listen ${PORT};
+    server_name _;
+    client_max_body_size 128m;
+    auth_basic "SignalDesk workspace";
+    auth_basic_user_file /tmp/signaldesk.htpasswd;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+    add_header X-Frame-Options DENY always;
+    location = /healthz {
+      auth_basic off;
+      proxy_pass http://127.0.0.1:8765/api/health;
+      proxy_set_header Host 127.0.0.1:8765;
+    }
+    location / {
+      if ($origin_allowed = 0) { return 403; }
+      proxy_pass http://127.0.0.1:8765;
+      proxy_set_header Host 127.0.0.1:8765;
+      proxy_set_header Origin http://127.0.0.1:8765;
+      proxy_set_header Authorization "";
+      proxy_read_timeout 600s;
+      proxy_send_timeout 600s;
+    }
+  }
+}

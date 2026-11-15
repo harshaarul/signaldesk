@@ -70,7 +70,7 @@ class CachedRangeReader:
             if total is not None:
                 end = min(end, total - 1)
             request = urllib.request.Request(self.url, headers={
-                'User-Agent': 'CSI4901-academic-research/1.0',
+                'User-Agent': 'SignalDesk-research/1.0',
                 'Range': f'bytes={start}-{end}', 'Accept-Encoding': 'identity'})
             for attempt in range(4):
                 try:

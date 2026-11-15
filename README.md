@@ -1,99 +1,213 @@
-# SignalDesk
+<div align="center">
 
-**Explainable Enterprise Decision Intelligence Framework for Business Issue Prioritization from Unstructured Enterprise Data**  
-Harsha A · 22MID0111 · CSI4901 · Guide: Dr. Srihari Mandava
+<img src="docs/banner.svg" width="100%" alt="SignalDesk - turn customer feedback into an evidence-backed investigation queue" />
 
-SignalDesk is a local customer-feedback analysis application. It processes **100,500 globally distinct real Amazon review texts across 2,448 products**, extracts product issues, runs two trained sentiment classifiers and a transparent priority policy, retrieves source evidence, and stores investigation decisions. The main workspace uses the acquired Amazon corpus. Historical review dates are preserved; the dashboard does not claim live store monitoring.
+**Read the feedback. Understand the issue. Decide what to investigate.**
 
-## Run
+[Start here](#run-on-a-laptop) · [Architecture](#how-the-system-works) · [Models and results](#models-and-results) · [Training](#does-more-training-help) · [Deployment](DEPLOYMENT.md) · [Simple guide](deliverables/SignalDesk_Quick_Guide.pdf)
 
-For the complete distribution including the 100,500-review corpus, download `SignalDesk_Review_II_Complete.zip` from the [private GitHub release](https://github.com/harshaarul/signaldesk/releases/tag/review-ii-v2). A source clone omits the large corpus; copy it from that ZIP before launch to reproduce the Amazon workspace.
+![Python](https://img.shields.io/badge/Python-3.9–3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-persistent_workspace-003B57?style=flat-square&logo=sqlite)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-two_local_models-F7931E?style=flat-square)
+![Data](https://img.shields.io/badge/real_reviews-100%2C500-3554C5?style=flat-square)
 
-Start with [USER_MANUAL.html](USER_MANUAL.html) (printable) or [USER_MANUAL.md](USER_MANUAL.md) for setup, daily use, imports, backups and optional retraining.
+</div>
 
-Double-click **Start_Project.command**, or run `./run.sh` and open **http://127.0.0.1:8765** after setup. Keep the server terminal open. Use `./run.sh --port 8766` if the default port is occupied.
+## What SignalDesk does
 
-On a fresh Mac with Python 3.9–3.12, run **Setup_Project.command** once. It creates an isolated `.venv` and installs the pinned model dependencies in `requirements.txt`. After that, analysis needs no paid API or internet connection. The saved model is loaded locally. The service listens only on the local computer.
+A manager has hundreds of reviews describing battery problems, delivery complaints and minor cosmetic issues. Reading a sentiment chart does not tell them which product issue to investigate first. SignalDesk turns that feedback into a product-specific queue, explains each score, links back to the original reviews and records the person's investigation decision.
 
-If the database is absent, the launcher imports the bundled normalized Amazon reviews and analyzes them. Progress is visible in the app. The first analysis takes longer than subsequent starts. Importing a corpus never deletes existing datasets or action decisions.
+| Capability | What a user can do |
+|---|---|
+| Import feedback | Upload customer reviews or support tickets as a CSV file |
+| Investigate recurring issues | Search and filter grouped issues by product, brand and priority |
+| Read the reason | Inspect each score contribution and every supporting review |
+| Keep a decision history | Save an owner, due date, status and investigation note |
+| Share findings | Download a brand report, issue table or complete evidence bundle |
+| Run locally | Use saved models and SQLite without a paid AI service |
 
-## Main workflow
+**For a recruiter:** the implementation includes two evaluated machine-learning models, batched inference, transactional imports, database-backed pagination, persistent jobs, report exports and an auditable investigation workflow. The historical corpus contains **100,500 distinct review texts across 2,448 products**. Its recorded analysis produced **13,431 issue groups and 137,331 evidence links**. Those are operational counts, not proof that every detected issue is correct.
 
-1. Open **Overview** with the Amazon Electronics corpus selected. Counts, product IDs, dates and issue rankings come from the SQLite database.
-2. Open **Issue queue**. Search products or issue names; filter and compare priority, complaint count and negative-sentiment ordering. Results are paginated on the server.
-3. Select an issue to inspect every score contribution, extracted complaint snippets and full original review text. The drawer starts with eight evidence records and retrieves additional pages on demand.
-4. Assign a status, owner, due date and investigation note. The **Action tracker** uses the same persisted decisions; the audit trail records each change.
-5. Export all issues as CSV, a brand-specific action report as printable HTML, a complete JSON evidence bundle, or source reviews as CSV. Reports are generated from stored analysis and decisions.
-6. Import new enterprise feedback as CSV. Use the downloadable template for the schema. HTTP imports support up to 250,000 rows and 128 MiB; invalid rows reject the entire import. Larger JSONL corpora use the command-line loader.
-7. Change policy weights in **Method & scoring** and run a new analysis. Background jobs save progress and completion history in SQLite. Interrupted jobs are retried on normal server startup.
+## Run on a laptop
 
-The small fictional enterprise scenario and SemEval benchmark remain available as explicitly named supplemental datasets. They are not the default source of the main results.
+**Use the complete ZIP for the easiest setup.** Download `SignalDesk_Complete.zip` from the [latest release](https://github.com/harshaarul/signaldesk/releases/latest), then extract it. It includes the review dataset and trained models. Do not run inside the ZIP preview.
 
-## Real data and reproducibility
+On macOS with **Python 3.9–3.12**, open Terminal in the extracted `SignalDesk` folder:
 
-Acquisition script: `scripts/acquire_real_reviews.py`  
-Normalized corpus: `data/public/amazon_100k/normalized_reviews.jsonl`  
-Provenance, exact counts, sampling method, source URLs and checksums: `data/public/amazon_100k/provenance.json`  
-Acquisition notes: `research/real_corpus.md`  
-Measured import, analysis, persisted evidence and dashboard size: `artifacts/real_corpus_benchmark.json`
-
-The source is the public Amazon Electronics research dataset released by McAuley Lab. Reviews are real; metadata comes from the corresponding publisher data. Missing metadata is left missing. The selected corpus is a convenience sample of a product-ordered historical dataset, not a representative sample of today's electronics market. Reviews are observations and allegations, not independently verified defects. No synthetic priority labels, sales counts, revenue estimates or live timestamps are substituted.
-
-To load a separately acquired corpus while the app is stopped:
-
-```bash
-.venv/bin/python scripts/load_corpus.py data/public/amazon_100k/normalized_reviews.jsonl \
-  --metadata data/public/amazon_100k/provenance.json --id amazon-100k
+```sh
+chmod +x Setup_Project.command Start_Project.command run.sh
+./Setup_Project.command
+./Start_Project.command
 ```
 
-Use `--reanalyze` only to recompute an already imported corpus. The loader writes an actual run receipt to `artifacts/real_corpus_benchmark.json`. Original source files and the persisted normalized text remain separately identifiable. Email addresses and phone-like strings are redacted during import; this is not comprehensive anonymization.
+Open **http://127.0.0.1:8765**. Keep the Terminal window open; stop the application with **Control+C**. Setup downloads the pinned Python packages once. Later launches only need `Start_Project.command`. No API key is needed for local operation.
 
-## Implementation
+The first launch imports the bundled reviews into a local database and analyzes them. Later launches reopen the saved workspace. Wait for the dataset to show Ready. A recorded local import-and-analysis run took 142 seconds; laptop performance varies.
 
-- Python HTTP application with SQLite WAL transactions, indexed issue tables, paginated evidence and source records.
-- Atomic CSV/JSON ingestion and a chunked JSONL importer; product-specific text deduplication.
-- Automatic electronics-aspect detection, batched TF-IDF/logistic-regression aspect sentiment and an electronics whole-review classifier for general feedback; explicit negation, direct sentiment and physical-incident guards.
-- Six-factor additive priority policy with an explicitly disclosed safety escalation floor. Factor weights and contributions are inspectable.
-- Persistent analysis jobs, complete evidence storage, server-side filtering and bounded dashboard responses.
-- Human investigation workflow and an append-only decision audit trail.
-- Portable local launch/setup scripts and pinned numerical dependencies.
+On Linux, create `.venv` with a supported Python, install `requirements.txt` and run `./run.sh`. Native Windows is not supported by the current Unix file-lock implementation; use Windows Subsystem for Linux (WSL). Do not transfer a virtual environment between operating systems.
 
-Priority scores are policy outputs, not learned probabilities or root-cause diagnoses. Metadata completeness describes availability of fields, not whether a claim is true. Complaint prevalence uses reviews as its denominator, never units sold. Safety wording creates a review flag; it does not establish a safety incident. The system exports reports but does not send messages, delist brands or impose sanctions.
+<details>
+<summary><strong>Prefer a Git clone?</strong></summary>
 
-## Evaluation
+```sh
+git clone https://github.com/harshaarul/signaldesk.git
+cd signaldesk
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
 
-The saved sentiment model was trained on the official SemEval laptop training split, with the exact train/test text overlap removed from training. The unchanged test split contains 638 non-conflict annotated aspect terms. Gold-aspect sentiment accuracy is **66.93%**, macro F1 **0.6050**. These are conditional sentiment results; they are not automatic issue-extraction accuracy on the Amazon corpus. Deployment detects its own aspects and combines model predictions with explicit language rules.
+The repository includes a compressed copy of the normalized corpus for deployment. Extract it before the first local start:
 
-A second model handles general reviews that do not contain a supported aspect. It learns electronics review polarity from star-rating proxy labels: 1–2 negative, 3 neutral, 4–5 positive. Its fixed split uses **78,049 training reviews from 1,958 products** and **22,451 held-out reviews from 490 different products**, with no product overlap and no test tuning or refit. Held-out accuracy is **87.36%**, macro F1 **0.6469**; neutral-class F1 is only **0.3216**. Ratings and product IDs are never input features. These labels are weak supervision, not independent aspect or business-priority annotations. The operational corpus includes training reviews, so aggregate dashboard counts do not constitute another accuracy test.
+```sh
+.venv/bin/python -c "import gzip,shutil; from pathlib import Path; p=Path('data/public/amazon_100k'); shutil.copyfileobj(gzip.open(p/'normalized_reviews.jsonl.gz','rb'),(p/'normalized_reviews.jsonl').open('wb'))"
+./run.sh
+```
 
-The independent accessibility-priority experiment is a separate domain: text-model macro F1 **0.5417**, NDCG@10 **0.8078**; the rating baseline performs better at **0.6785** and **0.8868** respectively. These results remain disclosed rather than being presented as evidence that the business priority policy is validated.
+The complete ZIP already contains the extracted file. Dataset provenance and upstream terms remain in `data/public/amazon_100k/`.
 
-Run regression tests with:
+</details>
 
-```bash
+## A first walkthrough
+
+1. Select the Amazon Electronics dataset on Overview.
+2. Open Issue queue and select a product issue.
+3. Read the original evidence and score breakdown. Use Load more for additional reviews.
+4. Save an investigation owner, status, due date and note.
+5. Find that decision in Action tracker and inspect its audit history.
+6. Export a brand action report, priority CSV, JSON evidence bundle or source-review CSV.
+
+Use Data sources to inspect provenance or import feedback. Use Model evaluation to understand the benchmarks and Scoring policy to inspect the ranking rules. Fictional demonstration data are explicitly labelled.
+
+## How the system works
+
+```mermaid
+flowchart TB
+    A[CSV imports or bundled review corpus] --> B[Validate, redact contacts and deduplicate]
+    B --> C[(SQLite: original records and metadata)]
+    C --> D[Detect supported product aspects]
+    D --> E[Aspect sentiment model]
+    D -->|No supported aspect| F[Whole-review sentiment model]
+    E --> G[Language guards and product/issue grouping]
+    F --> G
+    G --> H[Transparent six-factor priority policy]
+    H --> I[(SQLite: issues, evidence links and analysis jobs)]
+    I --> J[Browser dashboard and report downloads]
+    J --> K[Human investigation decision]
+    K --> L[(Saved actions and append-only audit history)]
+```
+
+**Browser:** HTML, CSS and JavaScript render the workspace. **Server:** Python receives requests through a local Hypertext Transfer Protocol (HTTP) service. **Storage:** SQLite stores feedback, ranked issues, complete evidence, jobs and decisions. **Analysis:** scikit-learn loads two saved models; reviews are processed in batches. A background job saves progress while the browser remains usable.
+
+The application uses indexed database queries to page through issues and evidence. It does not send the entire corpus to the browser. Imports validate all rows before committing, so a bad row does not leave a partly imported dataset. Analysis jobs can recover after an interrupted process.
+
+### What the priority score means
+
+The default policy combines severity (30%), complaint prevalence (25%), recent growth (10%), negative sentiment (10%), evidence completeness (15%) and customer reach (10%). Explicit physical-incident wording can trigger a disclosed safety escalation floor of 95/100. Every contribution is visible.
+
+This policy helps decide what to **investigate**. It is not a learned defect probability, a physical root-cause diagnosis or an instruction to remove a brand. Complaint prevalence uses reviews, not products sold. Evidence completeness measures available fields, not whether a claim is true.
+
+## Models and results
+
+Two models handle different tasks. Their numbers cannot be merged into one overall accuracy.
+
+| Model | Training data actually used | Held-out evaluation | Accuracy | Macro F1 |
+|---|---|---|---:|---:|
+| Aspect sentiment | 2,312 labelled laptop aspects from SemEval-2014 | 638 labelled aspects | 66.93% | 0.6050 |
+| Whole-review fallback | 78,049 Amazon Electronics reviews, 1,958 products | 22,451 reviews, 490 different products | 87.36% | 0.6469 |
+
+The aspect benchmark provides the correct aspect term to the classifier. Deployment detects aspects automatically, so 66.93% is **not** the accuracy of the complete extraction pipeline. The whole-review model uses star-derived labels: 1–2 stars negative, 3 neutral, 4–5 positive. These are imperfect proxy labels rather than independent linguistic judgments. Ratings are not input features.
+
+### Why accuracy is higher than macro F1
+
+Accuracy counts all correct predictions together. The review test set is heavily positive: a model predicting positive for everything would already reach **82.43% accuracy**, but only **0.3012 macro F1**. Macro F1 gives positive, neutral and negative classes equal weight. The trained model's F1 scores are **0.9403 positive**, **0.6787 negative** and **0.3216 neutral**, averaging **0.6469**. Neutral classification is the clearest weakness.
+
+The **100,500** reviews were all processed by the application; they were not all held out from training. The separate Accessibility Rank experiment concerns app-accessibility priorities, not electronics issue priorities. Its rating baseline outperformed its text classifier; full results remain available rather than being presented as a successful validation of this policy.
+
+### Data and evaluation boundaries
+
+- The current corpus is a convenience sample of the historical Amazon Reviews 2018 Electronics 5-Core dataset, with review dates from 1999–2018. It is not today's market or a random sample.
+- The whole-review split holds out products, not just random rows. Training and test products do not overlap.
+- SemEval conflict-labelled aspects are excluded; an exact train/test sentence overlap is removed from training.
+- There are no independent electronics issue-priority labels, calibrated defect probabilities or sales denominators.
+- Source reviews may discuss other products; sentiment, issue grouping and safety flags need human verification.
+
+Read [data provenance](data/public/amazon_100k/provenance.json), [evaluation audit](engine/EVALUATION_AUDIT.md) and [research sources](research/research_findings.md) for the detailed boundaries.
+
+## Does more training help?
+
+**Repeating the same training is not an improvement strategy.** A checked reproduction returned the same review accuracy and macro F1 as the bundled model. The active models were unchanged. Routine startup performs inference (applying models), not training.
+
+There is no pool of unused labelled examples in the complete ZIP waiting to be consumed. The 22,451 held-out reviews are deliberately reserved for testing; folding them into training would invalidate the reported test comparison. The remaining reviews in the upstream public dataset have not been downloaded, cleaned or evaluated here.
+
+Meaningful improvement work would require better-labelled electronics aspect examples, more informative neutral examples, a training-only validation split for model choices, and an untouched final test set. Human-labelled product issues and their priority would be needed to evaluate the business ranking itself. More data may help, but the amount and metric gain are unknown until tested; no percentage improvement is promised.
+
+<details>
+<summary><strong>Advanced: reproduce training without changing the working models</strong></summary>
+
+The optional command exists for studying and verifying the method. It is not needed to run or deploy the app:
+
+```sh
+./Train_Project.command --check
+./Train_Project.command
+```
+
+It trains both models in a new `artifacts/training_runs/<timestamp>/` folder, saves candidate models and `training_report.json`, and compares them with the saved baseline. Active files in `artifacts/` are checked for unchanged hashes. Use `--model review` or `--model aspect` to limit the run. A new `--output-dir` can be supplied; existing folders are refused.
+
+Do not select a winner by repeatedly tuning on the final test results. This command deliberately does not activate candidates or update the dashboard. The legacy commands in `scripts/README.md` overwrite results and are intended for full research reproduction only.
+
+</details>
+
+## Deployment
+
+The working laptop application and trained models remain the reference version. The Render deployment packages the same application behind a password-protected reverse proxy (a small service that accepts web requests and forwards them to the local application). A persistent disk keeps SQLite data across restarts. See [DEPLOYMENT.md](DEPLOYMENT.md) for the exact setup, required account access, costs to approve and validation steps. Preparing files is not a claim that a public deployment is live.
+
+## Where to study the code
+
+| Path | What to read there |
+|---|---|
+| `app/static/` | Browser layout, filters, dialogs and downloads |
+| `app/server.py` | Request handling, imports, SQLite queries, jobs and actions |
+| `engine/pipeline.py` | Aspect detection, issue grouping, guards and priority policy |
+| `engine/sentiment_model.py` | Loading saved models and batched predictions |
+| `scripts/train_models.py` | Safe candidate training and baseline comparison |
+| `scripts/train_review_sentiment.py` | Review-model features, product split and labels |
+| `scripts/evaluate.py` | Aspect-model training and benchmark experiments |
+| `tests/` | Analysis and HTTP integration regression tests |
+| `artifacts/` | Saved models, model cards, predictions and measured results |
+| `data/public/` | Research datasets, sampling details, source links and terms |
+| `USER_MANUAL.html` | Detailed printable operating instructions |
+| `deliverables/SignalDesk_Quick_Guide.pdf` | One-page, plain-language handover guide |
+
+## Terms in plain English
+
+| Term | Meaning here |
+|---|---|
+| ML — Machine Learning | Learning text patterns from labelled examples |
+| NLP — Natural Language Processing | Software methods for analyzing human language |
+| Aspect | A product part or topic, such as battery or screen |
+| Sentiment / polarity | Whether the text expresses positive, neutral or negative opinion |
+| TF-IDF — Term Frequency–Inverse Document Frequency | A way to turn words into numerical features based on their frequency and distinctiveness |
+| SGD — Stochastic Gradient Descent | The optimization method used to fit the review classifier |
+| Macro F1 | The average class F1 score; each sentiment class counts equally |
+| Precision / recall | How often a predicted class is right / how much of that class the model finds |
+| ASIN — Amazon Standard Identification Number | The product identifier used to separate products in the review split |
+| API — Application Programming Interface | The request endpoints used by the browser to communicate with the server |
+| CSV — Comma-Separated Values | A table stored as text, suitable for spreadsheet imports |
+| JSON / JSONL | JavaScript Object Notation / one JSON record per line |
+| SQLite / SQL | An embedded database / Structured Query Language used to query it |
+| Inference | Applying an already trained model to new records |
+| Holdout / data leakage | Examples reserved for testing / test information leaking into training |
+| WAL — Write-Ahead Logging | SQLite's transaction log for reliable database updates |
+
+## Verify the software
+
+```sh
+.venv/bin/python -m pip install -r scripts/requirements-eval.txt
 .venv/bin/python -m pytest tests -q
 ```
 
-Install `scripts/requirements-eval.txt` to reproduce the full experiments with `./scripts/run_evaluation.sh`. Numerical protocols and predictions are in `artifacts/metrics.json`, `engine/EVALUATION_AUDIT.md`, and `research/research_findings.md`. The real-corpus receipt describes actual local performance; it is not a concurrent-user or production availability guarantee.
+The current regression run passed 106 tests. Performance figures describe one local process, not concurrent enterprise capacity.
 
-Reproduce the electronics model with `.venv/bin/python scripts/train_review_sentiment.py` and the full automatic pipeline benchmark with `.venv/bin/python scripts/evaluate_deployment_v2.py`. With the server running, `.venv/bin/python scripts/verify_real_application.py` checks every issue page, all 100,500 source-export records, the source checksum, scoped exports and evidence pagination. The regression suite currently contains **106 passing tests**.
+## Current limits
 
-## Project files
-
-| Folder | Contents |
-|---|---|
-| `app/` | HTTP service and browser interface |
-| `engine/` | Aspect extraction, deployed sentiment model adapter, scoring |
-| `data/public/` | Acquired reviews, benchmark corpora and provenance |
-| `data/demo/` | Explicit fictional test scenarios |
-| `scripts/` | Acquisition, loading, evaluation and document builds |
-| `tests/` | Engine and HTTP integration regressions |
-| `artifacts/` | Trained model, actual results and validation receipts |
-| `research/` | Primary sources, comparable systems and research gaps |
-| `deliverables/` | Review II presentation, report and presenter materials |
-
-## Scope
-
-This is a working single-user application running on this Mac. Shared enterprise deployment would additionally require access control, backups, workload isolation and a representative enterprise acceptance study. Independent product-priority annotation, Tamil/multilingual NLP, and visual/audio/video evidence analysis are separate work; the application does not claim those capabilities. Guide approval and paper submission status remain pending unless genuine evidence is supplied.
-
-Upstream datasets retain their original terms and attribution. Public access is not a blanket commercial redistribution license. No confidential enterprise data has been acquired or published. Existing source documents and previous user files are preserved.
+English text only; a single shared workspace; no per-user roles; no image/audio/video analysis; no verified causal diagnosis; no automatic emails or brand sanctions. Public research data keep their original attribution and terms. Private uploads and the live SQLite database are excluded from the portable ZIP and GitHub.

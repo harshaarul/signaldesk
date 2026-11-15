@@ -729,7 +729,7 @@ def report_html(data,issues,brand):
         for e in i.get('evidence',[])[:5]:
             parts.append(f'<blockquote>{esc(e.get("text"))}<br><small>{esc(e.get("record_id"))} · {esc(e.get("source"))}</small></blockquote>')
         w=i['workflow']; parts.append(f'<p><strong>Action:</strong> {esc(w["status"])}. Owner: {esc(w.get("owner")) or "Unassigned"}. Due: {esc(w.get("due_date")) or "Not set"}.<br>{esc(w.get("note"))}</p></section>')
-    parts.append('<hr><small>SignalDesk · Harsha A · 22MID0111. Correlation in feedback does not establish root cause. Source data and evaluation limitations accompany the project.</small></body></html>')
+    parts.append('<hr><small>SignalDesk. Correlation in feedback does not establish root cause. Source data and evaluation limitations accompany the project.</small></body></html>')
     return ''.join(parts)
 
 

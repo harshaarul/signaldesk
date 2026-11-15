@@ -80,9 +80,11 @@ def bootstrap_sentence_ci(rows, pred, labels):
     return {'macro_f1_percentile_95': [float(low),float(high)], 'resamples':400,'resampling_unit':'sentence (all aspect terms kept together)','seed':42}
 
 
-def sentiment_benchmark():
+def sentiment_benchmark(output_dir=None):
     import joblib
     import sklearn
+    output_dir=Path(output_dir) if output_dir is not None else ROOT/'artifacts'
+    output_dir.mkdir(parents=True,exist_ok=True)
     folder = ROOT / 'data/public/semeval2014'
     train_sentences = read_jsonl(folder/'train.jsonl')
     test_sentences = read_jsonl(folder/'test.jsonl')
@@ -100,12 +102,12 @@ def sentiment_benchmark():
                'domain_lexicon_rules':measures([r['label'] for r in test],rule_pred,labels),
                'tfidf_logistic_regression':measures([r['label'] for r in test],predicted,labels)}
     methods['tfidf_logistic_regression']['bootstrap'] = bootstrap_sentence_ci(test,predicted,labels)
-    out_path = ROOT / 'artifacts/model_sentiment.joblib'
+    out_path = output_dir / 'model_sentiment.joblib'
     joblib.dump(model,out_path)
     errors = []
     for r,pred,rule in zip(test,predicted,rule_pred):
         errors.append({'sentence_id':r['sentence_id'],'text':r['text'],'aspect':r['term'],'gold':r['label'],'tfidf_prediction':pred,'rules_prediction':rule})
-    with (ROOT/'artifacts/evaluation_sentiment_predictions.csv').open('w',newline='') as f:
+    with (output_dir/'evaluation_sentiment_predictions.csv').open('w',newline='') as f:
         writer = csv.DictWriter(f,fieldnames=list(errors[0])); writer.writeheader();writer.writerows(errors)
     # Predeclared transfer: laptop train -> restaurant test, no restaurant training.
     restaurants = examples(read_jsonl(ROOT/'data/public/semeval2014_restaurants/test.jsonl'))
@@ -126,7 +128,7 @@ def sentiment_benchmark():
                 'deployment':'Version2 deploys this classifier on automatically extracted aspect contexts. Its gold-aspect benchmark is conditional polarity evaluation, not end-to-end deployment accuracy. A separate weak-star-label electronics model handles general-review fallback.',
                 'methods':methods,'cross_domain_restaurants':cross,
                 'model_file':'artifacts/model_sentiment.joblib','model_sha256':hashlib.sha256(out_path.read_bytes()).hexdigest(),'scikit_learn_version':sklearn.__version__}
-    (ROOT/'artifacts/model_sentiment_card.json').write_text(json.dumps(metadata,indent=2))
+    (output_dir/'model_sentiment_card.json').write_text(json.dumps(metadata,indent=2))
     return metadata
 
 
